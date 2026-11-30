@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Plateform: String, Identifiable, CaseIterable {
+enum Plateform: String, Identifiable, CaseIterable, Codable {
     case ps5 = "PS5"
     case ps4 = "PS4"
     case xboxseries = "XboxSeries"
@@ -22,7 +22,7 @@ enum Plateform: String, Identifiable, CaseIterable {
     }
 }
 
-enum Genre: String, Identifiable, CaseIterable {
+enum Genre: String, Identifiable, CaseIterable, Codable {
     case adventure = "Aventure/Action"
     case narative = "NArratif"
     case rpg = "RPG"
@@ -41,7 +41,7 @@ enum Genre: String, Identifiable, CaseIterable {
     }
 }
 
-enum Title: String, Identifiable, CaseIterable {
+enum Title: String, Identifiable, CaseIterable, Codable {
     case beginner = "Débutant"
     case mentor = "Mentor"
     case chill = "Chill"
