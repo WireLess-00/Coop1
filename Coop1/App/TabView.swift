@@ -45,5 +45,5 @@ struct TabuView: View {
 
 #Preview {
     TabuView()
-        //.preferredColorScheme(.dark)
+        .preferredColorScheme(.dark)
 }
