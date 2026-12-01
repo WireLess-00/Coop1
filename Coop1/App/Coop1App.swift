@@ -13,7 +13,7 @@ struct Coop1App: App {
     var body: some Scene {
         WindowGroup {
             TabuView()
-//                .preferredColorScheme(.dark)
+                .preferredColorScheme(.dark)
         }
     }
 }
