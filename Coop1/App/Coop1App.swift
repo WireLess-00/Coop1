@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct Coop1App: App {
+    
     var body: some Scene {
         WindowGroup {
-            HubView()
+            TabuView()
+//                .preferredColorScheme(.dark)
         }
     }
 }
