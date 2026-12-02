@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct Coop1App: App {
@@ -15,5 +16,6 @@ struct Coop1App: App {
             TabuView()
                 .preferredColorScheme(.dark)
         }
+        .modelContainer(for: User.self) // Permet à toute les vues d'avoir accès à la base données, À mettre aussi dans les preview
     }
 }
