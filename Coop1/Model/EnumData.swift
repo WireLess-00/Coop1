@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Plateform: String, Identifiable, CaseIterable, Codable {
+enum Platform: String, Identifiable, CaseIterable, Codable {
     case ps5 = "PS5"
     case ps4 = "PS4"
     case xboxseries = "XboxSeries"
@@ -20,11 +20,29 @@ enum Plateform: String, Identifiable, CaseIterable, Codable {
     var id: String {
         rawValue
     }
+    
+    var group : PlatformGroup { // propriété calculée de type PlateformGroup
+        switch self { // on regarde la valeur de self et on prend le cas approprié
+        case .pc: return .pc
+        case .mobile: return .mobile
+        case .ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .nintendoswitch2: return .console
+        }
+    }
+}
+
+enum PlatformGroup: String, Identifiable, CaseIterable, Codable {
+    case pc = "PC"
+    case console = "Console"
+    case mobile = "Mobile"
+    
+    var id: String {
+        rawValue
+    }
 }
 
 enum Genre: String, Identifiable, CaseIterable, Codable {
     case adventure = "Aventure/Action"
-    case narative = "NArratif"
+    case narative = "Narratif"
     case rpg = "RPG"
     case cozy = "Cozy"
     case strategy = "Stratégie"
@@ -59,4 +77,24 @@ enum Title: String, Identifiable, CaseIterable, Codable {
      case comp return ""
      }
      */
+}
+
+enum Mood: String, Identifiable, CaseIterable, Codable {
+    case chill = "Chill"
+    case challenge = "Défi"
+    case fun = "Fun"
+    case immersive = "Immersion"
+    
+    var id: String {
+        rawValue
+    }
+}
+
+enum PlayMode: String, Identifiable, CaseIterable, Codable {
+    case solo = "Solo"
+    case multi = "Multijoueur"
+    
+    var id:String {
+        rawValue
+    }
 }
