@@ -6,17 +6,132 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct SocialView: View {
-    var body: some View {
-        ZStack {
-            Color.bg
-                .ignoresSafeArea()
-            Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+    @Query private var salons: [Salon]
+    @State private var searchText = ""
+        
+        var body: some View {
+            
+            NavigationStack {
+                
+                ZStack {
+                    
+                    Color.bg
+                        .ignoresSafeArea()
+                    
+                    VStack {
+                        
+                        HStack (spacing: 12){
+                            
+                            HStack {
+                                
+                                //searchbar
+                                Image(systemName: "magnifyingglass")
+                                
+                                ZStack(alignment: .leading) {
+                                    
+                                    if searchText.isEmpty {
+                                        Text("Rechercher un salon...")
+                                            .foregroundStyle(.darkwhite)
+                                    }
+                                    
+                                    TextField("", text: $searchText)
+                                        .foregroundStyle(.darkwhite)
+                                }
+                                
+                            }//fin de ma hstack searchbar
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .foregroundStyle(.darkwhite)
+                            .clipShape(Capsule())
+                            
+                            //historique
+                            NavigationLink {
+                                
+                                HistoryView()
+                                
+                            } label: {
+                                
+                                Image(systemName: "clock.arrow.circlepath")
+                                    .font(.title2)
+                                    .foregroundStyle(.darkwhite)
+                                    .padding()
+                                    .background(Color.gray.opacity(0.25))
+                                    .clipShape(Circle())
+                            }
+                            
+                        }//fin de ma hstack
+                        .padding(.horizontal)
+                        
+                        ScrollView {
+                            
+                            VStack(spacing: 12) {
+                                
+                                ForEach(salons, id: \.salonID) {salon in
+                                    
+                                    SalonCardView(salon: salon)
+                                    
+                                }
+                            }
+                            .padding()
+                        }
+                        
+                    }//fin de ma vstack
+                    
+                }//fin de ma zstack
+                
+            }//fin de ma navstack
+            
         }
     }
-}
 
 #Preview {
-    SocialView()
+    let schema = Schema([
+        Salon.self,
+        Game.self,
+        User.self
+    ])
+
+    let configuration = ModelConfiguration(
+        isStoredInMemoryOnly: true
+    )
+
+    let container = try! ModelContainer(
+        for: schema,
+        configurations: [configuration]
+    )
+
+    // Création du jeu de test
+    let jeuTest = Game(
+        gameName: "Minecraft",
+        gamePlateforms: [.pc],
+        gameImage: "minecraft",
+        gameDescription: "Jeu de construction",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang",
+        gameMood: "Détente",
+        gameMultiOrSolo: "Multijoueur",
+        gameEstimatedTime: 60
+    )
+
+    // Création du salon de test
+    let salonTest = Salon(
+        salonName: "Soirée Minecraft",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 5,
+        salonUsers: [],
+        salonGame: jeuTest
+    )
+
+    // Enregistrement des données dans le contexte
+    container.mainContext.insert(jeuTest)
+    container.mainContext.insert(salonTest)
+
+    return SocialView()
+        .modelContainer(container)
 }
