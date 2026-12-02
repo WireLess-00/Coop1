@@ -121,30 +121,30 @@ struct SalonCardView: View {
     }
 }
 
-#Preview {
-    let jeuTest = Game(
-        gameName: "Minecraft",
-        gamePlateforms: [.pc],
-        gameImage: "minecraft",
-        gameDescription: "Jeu de construction",
-        gameGenres: [.adventure],
-        gameReleaseYear: 2011,
-        gameStudio: "Mojang",
-        gameMood: "Détente",
-        gameMultiOrSolo: "Multijoueur",
-        gameEstimatedTime: 60
-    )
-
-    let salonTest = Salon(
-        salonName: "Soirée Minecraft",
-        salonLanguage: "Français",
-        salonMood: "Chill",
-        salonMaxPlayers: 5,
-        salonUsers: [],
-        salonGame: jeuTest
-    )
-
-        SalonCardView(salon: salonTest)
-            .padding()
-
-}
+//#Preview {
+//    let jeuTest = Game(
+//        gameName: "Minecraft",
+//        gamePlateforms: [.pc],
+//        gameImage: "minecraft",
+//        gameDescription: "Jeu de construction",
+//        gameGenres: [.adventure],
+//        gameReleaseYear: 2011,
+//        gameStudio: "Mojang",
+//        gameMood: "Détente",
+//        gameMultiOrSolo: "Multijoueur",
+//        gameEstimatedTime: 60
+//    )
+//
+//    let salonTest = Salon(
+//        salonName: "Soirée Minecraft",
+//        salonLanguage: "Français",
+//        salonMood: "Chill",
+//        salonMaxPlayers: 5,
+//        salonUsers: [],
+//        salonGame: jeuTest
+//    )
+//
+//        SalonCardView(salon: salonTest)
+//            .padding()
+//
+//}

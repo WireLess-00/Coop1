@@ -88,50 +88,50 @@ struct SocialView: View {
         }
     }
 
-#Preview {
-    let schema = Schema([
-        Salon.self,
-        Game.self,
-        User.self
-    ])
-
-    let configuration = ModelConfiguration(
-        isStoredInMemoryOnly: true
-    )
-
-    let container = try! ModelContainer(
-        for: schema,
-        configurations: [configuration]
-    )
-
-    // Création du jeu de test
-    let jeuTest = Game(
-        gameName: "Minecraft",
-        gamePlateforms: [.pc],
-        gameImage: "minecraft",
-        gameDescription: "Jeu de construction",
-        gameGenres: [.adventure],
-        gameReleaseYear: 2011,
-        gameStudio: "Mojang",
-        gameMood: "Détente",
-        gameMultiOrSolo: "Multijoueur",
-        gameEstimatedTime: 60
-    )
-
-    // Création du salon de test
-    let salonTest = Salon(
-        salonName: "Soirée Minecraft",
-        salonLanguage: "Français",
-        salonMood: "Chill",
-        salonMaxPlayers: 5,
-        salonUsers: [],
-        salonGame: jeuTest
-    )
-
-    // Enregistrement des données dans le contexte
-    container.mainContext.insert(jeuTest)
-    container.mainContext.insert(salonTest)
-
-    return SocialView()
-        .modelContainer(container)
-}
+//#Preview {
+//    let schema = Schema([
+//        Salon.self,
+//        Game.self,
+//        User.self
+//    ])
+//
+//    let configuration = ModelConfiguration(
+//        isStoredInMemoryOnly: true
+//    )
+//
+//    let container = try! ModelContainer(
+//        for: schema,
+//        configurations: [configuration]
+//    )
+//
+//    // Création du jeu de test
+//    let jeuTest = Game(
+//        gameName: "Minecraft",
+//        gamePlateforms: [.pc],
+//        gameImage: "minecraft",
+//        gameDescription: "Jeu de construction",
+//        gameGenres: [.adventure],
+//        gameReleaseYear: 2011,
+//        gameStudio: "Mojang",
+//        gameMood: "Détente",
+//        gameMultiOrSolo: "Multijoueur",
+//        gameEstimatedTime: 60
+//    )
+//
+//    // Création du salon de test
+//    let salonTest = Salon(
+//        salonName: "Soirée Minecraft",
+//        salonLanguage: "Français",
+//        salonMood: "Chill",
+//        salonMaxPlayers: 5,
+//        salonUsers: [],
+//        salonGame: jeuTest
+//    )
+//
+//    // Enregistrement des données dans le contexte
+//    container.mainContext.insert(jeuTest)
+//    container.mainContext.insert(salonTest)
+//
+//    return SocialView()
+//        .modelContainer(container)
+//}
