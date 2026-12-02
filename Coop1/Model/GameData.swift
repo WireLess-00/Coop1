@@ -12,20 +12,20 @@ import SwiftData
 final class Game: Identifiable {
     var gameId = UUID()
     var gameName : String
-    var gamePlateforms : [Plateform]
+    var gamePlatforms : [Platform]
     var gameImage : String
     var gameDescription : String
     var gameGenres : [Genre]
     var gameReleaseYear : Int
     var gameStudio : String
-    var gameMood : String
-    var gameMultiOrSolo : String
-    var gameEstimatedTime : Int
+    var gameMood : [Mood]
+    var gameMultiOrSolo : [PlayMode]
+    var gameEstimatedTime : Int // durée moyenne d'une session de jeu
     
-    init(gameId: UUID = UUID(), gameName: String, gamePlateforms: [Plateform], gameImage: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: String, gameMultiOrSolo: String, gameEstimatedTime: Int) {
+    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int) {
         self.gameId = gameId
         self.gameName = gameName
-        self.gamePlateforms = gamePlateforms
+        self.gamePlatforms = gamePlatforms
         self.gameImage = gameImage
         self.gameDescription = gameDescription
         self.gameGenres = gameGenres
