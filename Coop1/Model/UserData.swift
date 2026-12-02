@@ -35,3 +35,18 @@ final class User: Identifiable {
         self.userBio = userBio
     }
 }
+
+let testUsers: [User] = [
+    User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill en général, mais parfois je fait du compétitif !"
+    )
+]

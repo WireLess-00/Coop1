@@ -9,37 +9,48 @@ import SwiftUI
 import UIKit
 
 struct TabuView: View {
-    
-    var body: some View {
+    @State private var selectedTab = 2 // Affiche Hub en 1er
 
-            TabView {
-                DiscoverView()
-                    .tabItem {
-                        Image(systemName: "magnifyingglass")
-                        Text("Découvrir")
-                    }
-                SocialView()
-                    .tabItem {
-                        Image(systemName: "person.3")
-                        Text("Social")
-                    }
-                HubView()
-                    .tabItem {
-                        Image(systemName: "house")
-                        Text("Hub")
-                    }
-                LibraryView()
-                    .tabItem {
-                        Image(systemName: "gamecontroller")
-                        Text("Jeux")
-                    }
-                ProfileView()
-                    .tabItem {
-                        Image(systemName: "person")
-                        Text("Profil")
-                    }
-            }
-            .tint(.darkpurple)
+    var body: some View {
+        //Relie l'onglet selectionné à la variable : selectedTab
+        TabView(selection: $selectedTab) {
+            DiscoverView()
+                .tabItem {
+                    Image(systemName: "magnifyingglass")
+                    Text("Découvrir")
+                }
+                .tag(0)
+            // Associe une valeur unique, permet d'identitifier chaque vue
+
+            SocialView()
+                .tabItem {
+                    Image(systemName: "person.3")
+                    Text("Social")
+                }
+                .tag(1)
+            // Ici je passe selectedTab à HubView pour quelle puisse l'utiliser et le transmettre
+            HubView(selectedTab: $selectedTab)
+                .tabItem {
+                    Image(systemName: "house")
+                    Text("Hub")
+                }
+                .tag(2)
+
+            LibraryView()
+                .tabItem {
+                    Image(systemName: "gamecontroller")
+                    Text("Jeux")
+                }
+                .tag(3)
+
+            ProfileView()
+                .tabItem {
+                    Image(systemName: "person")
+                    Text("Profil")
+                }
+                .tag(4)
+        }
+        .tint(.darkpurple)
     }
 }
 
