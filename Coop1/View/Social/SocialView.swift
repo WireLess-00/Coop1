@@ -10,6 +10,7 @@ import SwiftData
 
 struct SocialView: View {
 
+    //recupère les données de salons et création d'une variable qui va recup ce que l'utilisateur recherche
     @Query private var salons: [Salon]
     @State private var searchText = ""
         
@@ -68,7 +69,7 @@ struct SocialView: View {
                         
                         ScrollView {
                             
-                            VStack(spacing: 12) {
+                            VStack(spacing: 8) {
                                 
                                 ForEach(salons, id: \.salonID) {salon in
                                     
@@ -88,50 +89,59 @@ struct SocialView: View {
         }
     }
 
-//#Preview {
-//    let schema = Schema([
-//        Salon.self,
-//        Game.self,
-//        User.self
-//    ])
-//
-//    let configuration = ModelConfiguration(
-//        isStoredInMemoryOnly: true
-//    )
-//
-//    let container = try! ModelContainer(
-//        for: schema,
-//        configurations: [configuration]
-//    )
-//
-//    // Création du jeu de test
-//    let jeuTest = Game(
-//        gameName: "Minecraft",
-//        gamePlateforms: [.pc],
-//        gameImage: "minecraft",
-//        gameDescription: "Jeu de construction",
-//        gameGenres: [.adventure],
-//        gameReleaseYear: 2011,
-//        gameStudio: "Mojang",
-//        gameMood: "Détente",
-//        gameMultiOrSolo: "Multijoueur",
-//        gameEstimatedTime: 60
-//    )
-//
-//    // Création du salon de test
-//    let salonTest = Salon(
-//        salonName: "Soirée Minecraft",
-//        salonLanguage: "Français",
-//        salonMood: "Chill",
-//        salonMaxPlayers: 5,
-//        salonUsers: [],
-//        salonGame: jeuTest
-//    )
-//
-//    // Enregistrement des données dans le contexte
-//    container.mainContext.insert(jeuTest)
-//    container.mainContext.insert(salonTest)
-//
-//    return SocialView()
-//        .modelContainer(container)
-//}
+#Preview {
+    let schema = Schema([
+        Salon.self,
+        Game.self,
+        User.self
+    ])
+
+    let configuration = ModelConfiguration(
+        isStoredInMemoryOnly: true
+    )
+
+    let container = try! ModelContainer(
+        for: schema,
+        configurations: [configuration]
+    )
+
+    let minecraft = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.pc],
+        gameImage: "minecraft",
+        gameDescription: "Jeu de construction",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang",
+        gameMood: [.chill],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 60
+    )
+
+    let lulu = User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "avatar",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill !"
+    )
+
+    let salonMinecraft = Salon(
+        salonName: "Soirée Minecraft",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 2,
+        salonUsers: [lulu],
+        salonGame: minecraft
+    )
+
+    container.mainContext.insert(salonMinecraft)
+
+    return SocialView()
+        .modelContainer(container)
+}
