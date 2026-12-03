@@ -90,6 +90,13 @@ struct SignUpView: View {
         
         context.insert(newUser)
         try? context.save()
+        //si il y a une erreur ça ne s'affiche pas alors fait plutot do {
+//              try context.save()
+//                   print("Utilisateur enregistré dans SwiftData")
+//               } catch {
+//                  errorMessage = "Erreur lors de l'enregistrement : \(error.localizedDescription)"
+//                  print(error)
+//                 }
         
         print("USER CREE : \(newUser.userPseudo) - \(newUser.userMail)")
         print("NOMBRE TOTAL DE USERS : \(allUsers.count)")

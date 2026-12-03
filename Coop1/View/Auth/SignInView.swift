@@ -68,6 +68,7 @@ struct SignInView: View {
         }
         
         allUsers.forEach { $0.userIsConnected = false }
+        //attention ici ça veut dire que si qqn entre un mauvais mot de passe tout le monde est deco
         
         if let user = allUsers.first(where: {
             $0.userMail.lowercased() == mail.lowercased() &&
