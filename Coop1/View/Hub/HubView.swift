@@ -18,6 +18,13 @@ struct HubView: View {
             ZStack {
                 Color.bg
                     .ignoresSafeArea()
+                VStack {
+                Button("affihcher les users") {
+                print(users)
+                }
+                }
+
+                
                 HStack {
                     Text("Hub")
                         .font(.system(size: 35, weight: .bold))
@@ -55,3 +62,4 @@ struct HubView: View {
         .modelContainer(for: User.self) // Récupère les données swift Data User
     // (user: testUsers[0], selectedTab: .constant(2))
 }
+
