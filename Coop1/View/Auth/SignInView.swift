@@ -46,6 +46,14 @@ struct SignInView: View {
                 showSignUp = true
             }
             .foregroundColor(.blue)
+            
+            Button("Afficher les users") {
+                for user in allUsers {
+                    print(user.userPseudo, user.userMail, user.userPassword)
+                }
+            }
+            .foregroundColor(.gray)
+            .font(.caption)
         }
         .padding()
         .sheet(isPresented: $showSignUp) {
@@ -67,12 +75,19 @@ struct SignInView: View {
         }) {
             user.userIsConnected = true
             errorMessage = ""
+            print("CONNEXION REUSSIE : \(user.userPseudo)")
         } else {
             errorMessage = "Email ou mot de passe incorrect"
+            print("ECHEC. Users dans la BDD : \(allUsers.map { $0.userMail })")
         }
         
         try? context.save()
     }
+}
+
+#Preview {
+    SignInView()
+        .modelContainer(for: [User.self, Game.self])
 }
 
 #Preview {

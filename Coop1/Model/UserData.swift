@@ -36,19 +36,39 @@ final class User: Identifiable {
     }
 }
 
-let testUsers: [User] = [
-    User(
-        userMail: "lulu@mail.com",
-        userPseudo: "Lulubellule",
-        userPassword: "1234",
-        userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
-        userIsConnected: true,
-        userGames: [],
-        userFriends: [],
-        userTitle: [.chill],
-        userEndorse: 12,
-        userBio: "Joueuse chill en général, mais parfois je fait du compétitif !"
-    )
-]
 
+// AJOUT d'une struct userdata avec les defaults pour vos partie !!
 
+// car avec swiftdata on ne peut pas instancier des @modle en dehors d'un modelcontext (ce qui a au dessus)
+
+struct UserData {
+    static let defaultUsers: [(mail: String, pseudo: String, password: String, avatar: String, title: Title, endorse: Int, bio: String)] = [
+        (
+            mail: "lulu@mail.com",
+            pseudo: "Lulubellule",
+            password: "1234",
+            avatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+            title: .chill,
+            endorse: 12,
+            bio: "Joueuse chill en général, mais parfois je fait du compétitif !"
+        ),
+        (
+            mail: "audrey@mail.com",
+            pseudo: "audrey",
+            password: "1234",
+            avatar: "",
+            title: .comp,
+            endorse: 45,
+            bio: ""
+        ),
+        (
+            mail: "lucie@mail.com",
+            pseudo: "lucie",
+            password: "1234",
+            avatar: "",
+            title: .mentor,
+            endorse: 89,
+            bio: ""
+        )
+    ]
+}

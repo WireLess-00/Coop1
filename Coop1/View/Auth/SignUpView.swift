@@ -90,6 +90,10 @@ struct SignUpView: View {
         
         context.insert(newUser)
         try? context.save()
+        
+        print("USER CREE : \(newUser.userPseudo) - \(newUser.userMail)")
+        print("NOMBRE TOTAL DE USERS : \(allUsers.count)")
+        
         dismiss()
     }
 }
@@ -97,8 +101,4 @@ struct SignUpView: View {
 #Preview {
     SignUpView()
         .modelContainer(for: [User.self, Game.self])
-}
-
-#Preview {
-    SignUpView()
 }
