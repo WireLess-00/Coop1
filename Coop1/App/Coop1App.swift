@@ -13,7 +13,7 @@ struct Coop1App: App {
     
     var body: some Scene {
         WindowGroup {
-            TabuView()
+            RootView()
                 .preferredColorScheme(.dark)
         }
         .modelContainer(for: [User.self, Game.self, Salon.self]) // Permet à toute les vues d'avoir accès à la base données, À mettre aussi dans les preview
