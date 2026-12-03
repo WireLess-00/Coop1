@@ -14,7 +14,7 @@ struct SalonCardView: View {
     
     var body: some View {
         
-        VStack (alignment: .leading, spacing: 8) {
+        VStack (alignment: .leading, spacing: 4) {
             
             HStack {
                 
@@ -26,7 +26,7 @@ struct SalonCardView: View {
                 
                 Text(salon.isOpen ? "Ouvert" : "Fermé")
                     .font(.caption)
-                    .padding(8)
+                    .padding(.horizontal)
                     .background(salon.isOpen ? Color.green.opacity(0.25) : Color.red.opacity(0.25))
                     .foregroundStyle(salon.isOpen ? Color.green : Color.red)
                     .clipShape(Capsule())
@@ -47,13 +47,8 @@ struct SalonCardView: View {
                         .font(.subheadline)
                         .foregroundStyle(.bg)
                     
-                    Text(salon.salonLanguage)
-                        .font(.caption)
-                        .foregroundStyle(.bg.opacity(0.75))
-                    
-                    Text(salon.salonMood)
-                        .font(.caption)
-                        .foregroundStyle(.bg.opacity(0.75))
+                    Text("\(salon.salonLanguage) - \(salon.salonMood)")
+                        .font(.caption2)
                     
                 }//fin de vstack descrip
                 
@@ -61,32 +56,16 @@ struct SalonCardView: View {
             
             HStack {
                 
-                Text("Joueurs")
-                    .font(.caption)
+                Text("\(salon.salonUsers.count) / \(salon.salonMaxPlayers) Joueurs")
+                    .font(.caption2)
                     .bold()
-                    .foregroundStyle(.bg)
                 
                 Spacer()
                 
-                Text("\(salon.salonUsers.count) / \(salon.salonMaxPlayers)")
+                Text("\(salon.placesDisponibles) places disponibles")
                     .font(.caption2)
-                    .foregroundStyle(.bg)
                 
             }//fin de hstack joueurs
-            
-            HStack {
-                
-                Text("Places disponibles")
-                    .font(.caption)
-                    .bold()
-                    .foregroundStyle(.bg)
-                
-                Spacer()
-                
-                Text("\(salon.placesDisponibles) places")
-                    .font(.caption2)
-                
-            }//fin de ma hstack infos
             
             //barre de progress
             ProgressView(
@@ -94,12 +73,12 @@ struct SalonCardView: View {
                 total: Double(max(1, salon.salonMaxPlayers))
             )
             .tint(.darkpurple)
-            
-            NavigationLink {
                 
-                SocialDetailView()
-                
-            } label: {
+                NavigationLink {
+                    
+                    SocialDetailView(salon: salon)
+                    
+                } label: {
                 
                 Text("Rejoindre")
                     .font(.headline)
@@ -112,6 +91,7 @@ struct SalonCardView: View {
             }
             .disabled(!salon.isOpen)
             .opacity(salon.isOpen ? 1 : 0.5)
+            .padding(.top, 5)
             
         }//fin de ma vstack card
         .padding()
@@ -121,30 +101,43 @@ struct SalonCardView: View {
     }
 }
 
-//#Preview {
-//    let jeuTest = Game(
-//        gameName: "Minecraft",
-//        gamePlateforms: [.pc],
-//        gameImage: "minecraft",
-//        gameDescription: "Jeu de construction",
-//        gameGenres: [.adventure],
-//        gameReleaseYear: 2011,
-//        gameStudio: "Mojang",
-//        gameMood: "Détente",
-//        gameMultiOrSolo: "Multijoueur",
-//        gameEstimatedTime: 60
-//    )
-//
-//    let salonTest = Salon(
-//        salonName: "Soirée Minecraft",
-//        salonLanguage: "Français",
-//        salonMood: "Chill",
-//        salonMaxPlayers: 5,
-//        salonUsers: [],
-//        salonGame: jeuTest
-//    )
-//
-//        SalonCardView(salon: salonTest)
-//            .padding()
-//
-//}
+#Preview {
+    let jeuTest = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.pc],
+        gameImage: "minecraft",
+        gameDescription: "Jeu de construction",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang",
+        gameMood: [.chill],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 60
+    )
+
+    let lulu = User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "avatar",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill !"
+    )
+
+    let salonTest = Salon(
+        salonName: "Soirée Minecraft",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 5,
+        salonUsers: [lulu],
+        salonGame: jeuTest
+    )
+
+    return SalonCardView(salon: salonTest)
+        .padding()
+}
+

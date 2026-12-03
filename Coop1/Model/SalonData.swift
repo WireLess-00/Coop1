@@ -37,10 +37,12 @@ final class Salon: Identifiable {
     //variable calculée nombre de places restantes
     var placesDisponibles: Int {
         max(0, salonMaxPlayers - salonUsers.count)
+        //on évite les nombres négatifs
     }
     
     //variable calculée pour la disponibilité de notre salon
     var isOpen: Bool {
-        placesDisponibles > 0
+        !salonUsers.isEmpty && placesDisponibles > 0
+        //le salon est open si et seulement si le salon n'est pas vide (pas possible faut bien que qqn l'ait créer) et qu'il reste de la place
     }
 }
