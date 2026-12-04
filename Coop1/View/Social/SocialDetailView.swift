@@ -155,7 +155,8 @@ struct SocialDetailView: View {
         gameStudio: "Mojang",
         gameMood: [.chill],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 60
+        gameEstimatedTime: 60,
+        gameRating: 30
     )
 
     let lulu = User(
