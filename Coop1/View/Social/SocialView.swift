@@ -107,7 +107,21 @@ struct SocialView: View {
                                 }
                             }
                             .padding()
+                        }//fin de ma scrollview
+                        
+                        NavigationLink {
+                            CreateSalonView()
+                        } label: {
+                            Image(systemName: "plus")
+                                .font(.headline)
+                                .foregroundStyle(.darkwhite)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(.darkpurple)
+                                .clipShape(Capsule())
                         }
+                        .padding(.horizontal)
+                        .padding(.bottom, 10)
                         
                     }//fin de ma vstack
                     
