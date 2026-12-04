@@ -103,9 +103,60 @@ struct SalonCardView: View {
             .padding(.top, 5)
             
         }//fin de ma vstack card
-        .padding()
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.darkwhite)
         .clipShape(RoundedRectangle(cornerRadius: 24))
     }
+}
+
+#Preview {
+    let game = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.ps5, .ps4, .pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+        gameDescription: "Jeu de construction et d'aventure.",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang Studios",
+        gameMood: [.fun, .chill],
+        gameMultiOrSolo: [.solo, .multi],
+        gameEstimatedTime: 90
+    )
+
+    let user = User(
+        userMail: "test@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill !"
+    )
+
+    let salon = Salon(
+        salonName: "Survie entre amis",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 8,
+        salonUsers: [user, user],
+        salonCreator: user,
+        salonGame: game
+    )
+
+    NavigationStack {
+        ZStack {
+            Color.bg.ignoresSafeArea()
+
+            SalonCardView(salon: salon)
+                .padding()
+        }
+    }
+    .modelContainer(
+        for: [Salon.self, Game.self, User.self],
+        inMemory: true
+    )
 }

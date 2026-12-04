@@ -1,136 +1,226 @@
-//
-//  SocialView.swift
-//  Coop1
-//
-//  Created by Apprenant 102 on 30/11/2026.
-//
 
 import SwiftUI
 import SwiftData
 
 struct SocialView: View {
 
-    //recupère les données de salons et création d'une variable qui va recup ce que l'utilisateur recherche
+    // Récupération des données SwiftData
+    @Environment(\.modelContext) private var context
     @Query private var salons: [Salon]
+
     @State private var searchText = ""
-    
-    //filtrer les salons selon la recherche
+
+    // Filtrer les salons selon la recherche
     var salonsFiltres: [Salon] {
         salons.filter { salon in
-            searchText.isEmpty || salon.salonName.localizedCaseInsensitiveContains(searchText) || salon.salonGame.gameName.localizedCaseInsensitiveContains(searchText)
+            searchText.isEmpty ||
+            salon.salonName.localizedCaseInsensitiveContains(searchText) ||
+            salon.salonGame.gameName.localizedCaseInsensitiveContains(searchText)
         }
     }
-    
-    //regrouper les salons par jeu
+
+    // Regrouper les salons par jeu
     var salonsParJeu: [String: [Salon]] {
         Dictionary(grouping: salonsFiltres) {
             $0.salonGame.gameName
         }
     }
+
+    // Création des données de démonstration
+    func creerSalonsDemo() {
+
+        if !salons.isEmpty {
+            return
+        }
+
+        // Création des jeux
+        let minecraft = Game(
+            gameName: "Minecraft",
+            gamePlatforms: [.ps5, .ps4, .pc],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+            gameDescription: "Jeu de construction et d'aventure.",
+            gameGenres: [.adventure],
+            gameReleaseYear: 2011,
+            gameStudio: "Mojang Studios",
+            gameMood: [.fun, .chill],
+            gameMultiOrSolo: [.solo, .multi],
+            gameEstimatedTime: 90
+        )
+
+        let overwatch = Game(
+            gameName: "Overwatch 2",
+            gamePlatforms: [.ps5, .pc],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+            gameDescription: "Jeu de tir en équipe.",
+            gameGenres: [.fps],
+            gameReleaseYear: 2022,
+            gameStudio: "Blizzard Entertainment",
+            gameMood: [.challenge, .fun],
+            gameMultiOrSolo: [.multi],
+            gameEstimatedTime: 45
+        )
+
+        let stardew = Game(
+            gameName: "Stardew Valley",
+            gamePlatforms: [.ps4, .pc],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
+            gameDescription: "Simulation de vie à la ferme.",
+            gameGenres: [.rpg, .adventure],
+            gameReleaseYear: 2016,
+            gameStudio: "ConcernedApe",
+            gameMood: [.fun, .chill],
+            gameMultiOrSolo: [.solo, .multi],
+            gameEstimatedTime: 30
+        )
+
+        // Insertion des jeux
+        context.insert(minecraft)
+        context.insert(overwatch)
+        context.insert(stardew)
+
+        // Création des salons
+        let salon1 = Salon(
+            salonName: "Vient papoter de nos crush :)",
+            salonLanguage: "Français",
+            salonMood: "Chill",
+            salonMaxPlayers: 8,
+            salonUsers: [marjorie],
+            salonCreator: marjorie,
+            salonGame: stardew
+        )
+
+        let salon2 = Salon(
+            salonName: "Hardcore mode cause we are stronger",
+            salonLanguage: "English",
+            salonMood: "Défi",
+            salonMaxPlayers: 2,
+            salonUsers: [audrey],
+            salonCreator: audrey,
+            salonGame: minecraft
+        )
+
+        let salon3 = Salon(
+            salonName: "Emeraude / Diams player",
+            salonLanguage: "Français",
+            salonMood: "Compétitif",
+            salonMaxPlayers: 5,
+            salonUsers: [lulu],
+            salonCreator: lulu,
+            salonGame: overwatch
+        )
         
-        var body: some View {
-            
-            NavigationStack {
-                
-                ZStack {
-                    
-                    Color.bg
-                        .ignoresSafeArea()
-                    
-                    VStack {
-                        
-                        HStack (spacing: 12){
-                            
-                            HStack {
-                                
-                                //searchbar
-                                Image(systemName: "magnifyingglass")
-                                
-                                ZStack(alignment: .leading) {
-                                    
-                                    if searchText.isEmpty {
-                                        Text("Rechercher un salon...")
-                                            .foregroundStyle(.darkwhite)
-                                    }
-                                    
-                                    TextField("", text: $searchText)
-                                        .foregroundStyle(.darkwhite)
-                                }
-                                
-                            }//fin de ma hstack searchbar
-                            .padding()
-                            .background(Color.gray.opacity(0.25))
-                            .foregroundStyle(.darkwhite)
-                            .clipShape(Capsule())
-                            
-                            //historique
-                            NavigationLink {
-                                
-                                HistoryView()
-                                
-                            } label: {
-                                
-                                Image(systemName: "clock.arrow.circlepath")
-                                    .font(.title2)
-                                    .foregroundStyle(.darkwhite)
-                                    .padding()
-                                    .background(Color.gray.opacity(0.25))
-                                    .clipShape(Circle())
-                            }
-                            
-                        }//fin de ma hstack
-                        .padding(.horizontal)
-                        
-                        Text("Salons trouvés : \(salons.count)")
-                            .foregroundStyle(.white)
-                        
-                        ScrollView {
-                            
-                            VStack(spacing: 8) {
-                                
-                                ForEach(salonsParJeu.keys.sorted(), id: \.self) {jeu in
-                                    
-                                    VStack {
-                                        
-                                        Text(jeu)
-                                            .font(.title2)
-                                            .bold()
-                                            .foregroundStyle(.darkwhite)
-                                        
-                                        ForEach(salonsParJeu[jeu] ?? [], id: \.salonID) { salon in
-                                        
-                                            SalonCardView(salon: salon)
-                                            
-                                        }
-                                    }
-                                    
-                                }
-                            }
-                            .padding()
-                        }//fin de ma scrollview
-                        
-                        NavigationLink {
-                            CreateSalonView()
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.headline)
-                                .foregroundStyle(.darkwhite)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(.darkpurple)
-                                .clipShape(Capsule())
-                        }
-                        .padding(.horizontal)
-                        .padding(.bottom, 10)
-                        
-                    }//fin de ma vstack
-                    
-                }//fin de ma zstack
-                
-            }//fin de ma navstack
-            
+        let salon4 = Salon(
+            salonName: "On cheat sur minecraft",
+            salonLanguage: "Français",
+            salonMood: "Incognito",
+            salonMaxPlayers: 10,
+            salonUsers: [ben],
+            salonCreator: ben,
+            salonGame: minecraft
+        )
+
+        // Insertion des salons
+        context.insert(salon1)
+        context.insert(salon2)
+        context.insert(salon3)
+        context.insert(salon4)
+
+        do {
+            try context.save()
+            print("Jeux et salons enregistrés !")
+        } catch {
+            print("Erreur : \(error)")
         }
     }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.bg.ignoresSafeArea()
+
+                VStack {
+                    
+                    // Barre de recherche et historique
+                    HStack(spacing: 12) {
+                        HStack {
+                            Image(systemName: "magnifyingglass")
+
+                            ZStack(alignment: .leading) {
+                                if searchText.isEmpty {
+                                    Text("Rechercher un salon...")
+                                        .foregroundStyle(.darkwhite)
+                                }
+
+                                TextField("", text: $searchText)
+                                    .foregroundStyle(.darkwhite)
+                            }
+                        }
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
+                        .foregroundStyle(.darkwhite)
+                        .clipShape(Capsule())
+
+                        NavigationLink {
+                            HistoryView()
+                        } label: {
+                            Image(systemName: "clock.arrow.circlepath")
+                                .font(.title2)
+                                .foregroundStyle(.darkwhite)
+                                .padding()
+                                .background(Color.gray.opacity(0.25))
+                                .clipShape(Circle())
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    // Test pour voir le nombre de salons trouvés
+//                    Text("Salons trouvés : \(salonsFiltres.count)")
+//                        .foregroundStyle(.white)
+
+                    // Liste des salons regroupés par jeu
+                    ScrollView {
+                        VStack(spacing: 8) {
+                            ForEach(salonsParJeu.keys.sorted(), id: \.self) { jeu in
+
+                                VStack (alignment: .leading, spacing: 6){
+                                    Text(jeu)
+                                        .font(.headline)
+                                        .bold()
+                                        .foregroundStyle(.darkwhite)
+
+                                    ForEach(salonsParJeu[jeu] ?? [], id: \.salonID) { salon in
+                                        SalonCardView(salon: salon)
+                                            .padding(.bottom, 8)
+                                    }
+                                }
+                            }
+                        }
+                        .padding()
+                        .shadow(color: .darkpurple.opacity(0.8), radius: 8, x: 0, y: 6)
+                    }
+
+                    // Bouton de création
+                    NavigationLink {
+                        CreateSalonView()
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.headline)
+                            .foregroundStyle(.darkwhite)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.darkpurple)
+                            .clipShape(Capsule())
+                    }
+                    .padding(.horizontal)
+                    .padding(.bottom, 10)
+                }
+            }
+        }
+        .task {
+            creerSalonsDemo()
+        }
+    }
+}
 
 #Preview {
     SocialView()

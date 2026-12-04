@@ -111,3 +111,16 @@ let marjorie = User(
     userEndorse: 89,
     userBio: "meow"
 )
+
+let ben = User(
+    userMail: "ben@mail.com",
+    userPseudo: "ben",
+    userPassword: "1234",
+    userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+    userIsConnected: false,
+    userGames: [],
+    userFriends: [],
+    userTitle: [.comp],
+    userEndorse: 20,
+    userBio: "Hacker et cheater pro"
+)

@@ -28,8 +28,6 @@ struct RootView: View {
                     print("Erreur lors de l'enregistrement : \(error.localizedDescription)")
                 }
             }
-            addGames(contextgame: context)
-            addSalons(context: context)
         }
 //        .task {
 //            if allUsers.isEmpty {
