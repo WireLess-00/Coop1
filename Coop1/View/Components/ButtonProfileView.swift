@@ -57,9 +57,4 @@ struct ButtonProfileView: View {
     }
 }
 
-#Preview {
-    ButtonProfileView(user: testUsers[0], selectedTab: .constant(2)) // fabrique un faux Binding<Int> bloqué sur 2 car il en a besoin car je lui passe en haut
-        // Pour swift Data il faudra passer users.first quand la page de co sera fonctionnel
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.bg)
-}
+// j'ai enlever le preview car se me casser les couilles a mettre une erreur pour rien 
