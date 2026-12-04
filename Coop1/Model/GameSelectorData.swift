@@ -29,10 +29,18 @@ import Foundation
 }
 
  
-// Une deuxième struct pour la recommandation de jeu :
+/* Une deuxième struct pour la recommandation de jeu :
 
-// D'abord vérifier si les jeux sont compatibles avec les critères éliminatoires : le mode de jeu (multi ou solo), la plateforme, si le temps de jeu moyen est supérieur au temps renseigné par l'utilisateur (sauf si c'est 4h et +).
-// Ensuite vérifier si le jeu correspond aux préférences : il faut qu'il ait le plus de moods et de genres en commun possibles 
+Etape 1 :
+D'abord vérifier si les jeux sont compatibles avec les critères éliminatoires : le mode de jeu (multi ou solo), la plateforme, si le temps de jeu moyen est supérieur au temps renseigné par l'utilisateur (sauf si c'est 4h et +).
+Ensuite vérifier si le jeu correspond aux préférences : il faut qu'il ait le plus de moods et de genres en commun possibles : on lui donne un score de compatibilité ?
+
+Etape 2 :
+Une fois qu'on a éliminé les jeux pas compatibles et calculé le score, on va trier les jeux du plus compatible au moins compatible (ordre décroissant).
+
+Etape 3 :
+On prend les meilleurs résultats dispos dans la bibliothèque de l'utilisateur + les meilleurs résultats dans le catalogue de l'app que l'utilisateur ne possède pas encore (il faudra comparer les gameId de tous les jeux avec les gameId des jeux dans la bibliothèque).
+*/
 
 struct GameRecommender {
     
