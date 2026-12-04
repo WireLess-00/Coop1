@@ -56,7 +56,7 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Blizzard Entertainment",
         gameMood: [.challenge, .fun],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 45
+        gameEstimatedTime: 20
     )
 
     let stardewValley = Game(
@@ -69,7 +69,7 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "ConcernedApe",
         gameMood: [.fun, .immersive],
         gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 30
+        gameEstimatedTime: 90
         )
 
     let rocketLeague = Game(
@@ -82,7 +82,7 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Psyonix",
         gameMood: [.fun, .challenge],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 20
+        gameEstimatedTime: 15
         )
     
     let minecraft = Game(
