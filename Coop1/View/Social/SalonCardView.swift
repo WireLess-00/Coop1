@@ -83,24 +83,24 @@ struct SalonCardView: View {
             )
             .tint(.darkpurple)
                 
-                NavigationLink {
-                    
-                    SocialDetailView(salon: salon)
-                    
-                } label: {
+//                NavigationLink {
+//                    
+//                    SocialDetailView(salon: salon)
+//                    
+//                } label: {
+//                
+//                Text("Rejoindre")
+//                    .font(.headline)
+//                    .foregroundStyle(.darkwhite)
+//                    .frame(maxWidth: .infinity)
+//                    .padding(.vertical, 4)
+//                    .background(Color.darkpurple)
+//                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 
-                Text("Rejoindre")
-                    .font(.headline)
-                    .foregroundStyle(.darkwhite)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-                    .background(Color.darkpurple)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                
-            }
-            .disabled(!salon.isOpen)
-            .opacity(salon.isOpen ? 1 : 0.5)
-            .padding(.top, 5)
+//            }
+//            .disabled(!salon.isOpen)
+//            .opacity(salon.isOpen ? 1 : 0.5)
+//            .padding(.top, 5)
             
         }//fin de ma vstack card
         .padding(12)
