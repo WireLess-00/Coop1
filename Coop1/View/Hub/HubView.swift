@@ -51,28 +51,15 @@ struct HubView: View {
                         }
                     }
                     .padding()
-                    
                     Spacer()
-                    
-                    Button("Se déconnecter") {
-                        users.forEach { $0.userIsConnected = false }
-                        try? context.save()                     // boutton déconnexion :D
-                        print("DÉCONNEXION - Tous les users sont maintenant déconnectés")
-                    }
-                    .foregroundColor(.red)
-                    
-                    Spacer()
-                    
-                    Button("Afficher les users") {
-                        for user in users {
-                            print(user.userPseudo, user.userMail, user.userPassword)
-                        }
-                    }
-                    .foregroundColor(.gray)
-                    .font(.caption)
-                    .padding(.bottom, 20)
                 }
             }
         }
     }
+}
+
+#Preview {
+    @Previewable @State var selectedTab = 0
+    HubView(selectedTab: $selectedTab)
+        .modelContainer(for: [User.self, Game.self])
 }
