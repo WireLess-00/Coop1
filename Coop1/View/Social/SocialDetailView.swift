@@ -39,12 +39,20 @@ struct SocialDetailView: View {
                                     .foregroundStyle(.bg)
                             }
 
-                            
-                            Image(salon.salonGame.gameImage)
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 60, height: 60)
-                                .clipShape(Circle())
+                            //Coucou Lucie je t'ai justes mise ton image en mode Async car j'ai changer le DataGameimage en URL <3
+                            //J'ai aussi mise dans ta préview L'URL Du Jeu
+                            AsyncImage(url: salon.salonGame.gameImage) { image in
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                            } placeholder: {
+                                Image(systemName: "gamecontroller.fill")
+                                    .foregroundStyle(.darkpurple)
+                            }
+                            .frame(width: 60, height: 60)
+                            .background(Color.white)
+                            .clipped()
+                            .clipShape(Circle())
                             
                             VStack (alignment: .leading, spacing: 4) {
                                 
@@ -140,7 +148,7 @@ struct SocialDetailView: View {
     let jeuTest = Game(
         gameName: "Minecraft",
         gamePlatforms: [.pc],
-        gameImage: "minecraft",
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
         gameDescription: "Jeu de construction",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
