@@ -56,7 +56,7 @@ struct SalonCardView: View {
                         .font(.subheadline)
                         .foregroundStyle(.bg)
                     
-                    Text("\(salon.salonLanguage) - \(salon.salonMood)")
+                    Text("\(salon.salonLanguage) - \(salon.salonMood) - Créé par \(salon.salonCreator.userPseudo)")
                         .font(.caption2)
                     
                 }//fin de vstack descrip
@@ -109,44 +109,3 @@ struct SalonCardView: View {
         .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 }
-
-#Preview {
-    let jeuTest = Game(
-        gameName: "Minecraft",
-        gamePlatforms: [.pc],
-        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
-        gameDescription: "Jeu de construction",
-        gameGenres: [.adventure],
-        gameReleaseYear: 2011,
-        gameStudio: "Mojang",
-        gameMood: [.chill],
-        gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 60
-    )
-
-    let lulu = User(
-        userMail: "lulu@mail.com",
-        userPseudo: "Lulubellule",
-        userPassword: "1234",
-        userAvatar: "avatar",
-        userIsConnected: true,
-        userGames: [],
-        userFriends: [],
-        userTitle: [.chill],
-        userEndorse: 12,
-        userBio: "Joueuse chill !"
-    )
-
-    let salonTest = Salon(
-        salonName: "Soirée Minecraft",
-        salonLanguage: "Français",
-        salonMood: "Chill",
-        salonMaxPlayers: 5,
-        salonUsers: [lulu],
-        salonGame: jeuTest
-    )
-
-    return SalonCardView(salon: salonTest)
-        .padding()
-}
-

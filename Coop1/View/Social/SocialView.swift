@@ -13,6 +13,20 @@ struct SocialView: View {
     //recupère les données de salons et création d'une variable qui va recup ce que l'utilisateur recherche
     @Query private var salons: [Salon]
     @State private var searchText = ""
+    
+    //filtrer les salons selon la recherche
+    var salonsFiltres: [Salon] {
+        salons.filter { salon in
+            searchText.isEmpty || salon.salonName.localizedCaseInsensitiveContains(searchText) || salon.salonGame.gameName.localizedCaseInsensitiveContains(searchText)
+        }
+    }
+    
+    //regrouper les salons par jeu
+    var salonsParJeu: [String: [Salon]] {
+        Dictionary(grouping: salonsFiltres) {
+            $0.salonGame.gameName
+        }
+    }
         
         var body: some View {
             
@@ -67,13 +81,28 @@ struct SocialView: View {
                         }//fin de ma hstack
                         .padding(.horizontal)
                         
+                        Text("Salons trouvés : \(salons.count)")
+                            .foregroundStyle(.white)
+                        
                         ScrollView {
                             
                             VStack(spacing: 8) {
                                 
-                                ForEach(salons, id: \.salonID) {salon in
+                                ForEach(salonsParJeu.keys.sorted(), id: \.self) {jeu in
                                     
-                                    SalonCardView(salon: salon)
+                                    VStack {
+                                        
+                                        Text(jeu)
+                                            .font(.title2)
+                                            .bold()
+                                            .foregroundStyle(.darkwhite)
+                                        
+                                        ForEach(salonsParJeu[jeu] ?? [], id: \.salonID) { salon in
+                                        
+                                            SalonCardView(salon: salon)
+                                            
+                                        }
+                                    }
                                     
                                 }
                             }
@@ -90,58 +119,9 @@ struct SocialView: View {
     }
 
 #Preview {
-    let schema = Schema([
-        Salon.self,
-        Game.self,
-        User.self
-    ])
-
-    let configuration = ModelConfiguration(
-        isStoredInMemoryOnly: true
-    )
-
-    let container = try! ModelContainer(
-        for: schema,
-        configurations: [configuration]
-    )
-
-    let minecraft = Game(
-        gameName: "Minecraft",
-        gamePlatforms: [.pc],
-        gameImage: "minecraft",
-        gameDescription: "Jeu de construction",
-        gameGenres: [.adventure],
-        gameReleaseYear: 2011,
-        gameStudio: "Mojang",
-        gameMood: [.chill],
-        gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 60
-    )
-
-    let lulu = User(
-        userMail: "lulu@mail.com",
-        userPseudo: "Lulubellule",
-        userPassword: "1234",
-        userAvatar: "avatar",
-        userIsConnected: true,
-        userGames: [],
-        userFriends: [],
-        userTitle: [.chill],
-        userEndorse: 12,
-        userBio: "Joueuse chill !"
-    )
-
-    let salonMinecraft = Salon(
-        salonName: "Soirée Minecraft",
-        salonLanguage: "Français",
-        salonMood: "Chill",
-        salonMaxPlayers: 2,
-        salonUsers: [lulu],
-        salonGame: minecraft
-    )
-
-    container.mainContext.insert(salonMinecraft)
-
-    return SocialView()
-        .modelContainer(container)
+    SocialView()
+        .modelContainer(
+            for: [Salon.self, Game.self, User.self],
+            inMemory: true
+        )
 }
