@@ -60,6 +60,21 @@ struct HubView: View {
 
 #Preview {
     @Previewable @State var selectedTab = 0
+
     HubView(selectedTab: $selectedTab)
-        .modelContainer(for: [User.self, Game.self])
+        .modelContainer(for: [User.self, Game.self], inMemory: true) { result in
+            guard case .success(let container) = result else { return }
+            container.mainContext.insert(User(
+                userMail: "a@b.com",
+                userPseudo: "Test",
+                userPassword: "123",
+                userAvatar: "https://static.nationalgeographic.fr/files/styles/image_3200/public/frog01_0.webp?w=760&h=505",
+                userIsConnected: true,
+                userGames: [],
+                userFriends: [],
+                userTitle: [],
+                userEndorse: 0,
+                userBio: ""
+            ))
+        }
 }
