@@ -61,14 +61,28 @@ struct GameRecommender {
         // filtres de préférences
         var score = 0
         
-        // il faut que je compte combien de moods en commun entre le jeu et ce qu'a sélectionné l'utilisateur, on peut juste ajouter 0, 1 ou 2 pas besoin de if
-        // peut être donner un poids plus important à la correspondance de mood (obligatoire) qu'à celle des genres ? (dans ce cas là on utilise un multiplicateur différent avant d'ajouter le résultat au score) Ou alors leur donner un poids équivalent
-        // éliminer les jeux avec un score de 0 ? ou au moins ceux qui n'ont aucun mood en commun ?
+        score += Set(game.gameMood).intersection(criteria.selectedMoods).count * 4 // je transforme les paramètres du jeu en Set pour utiliser intersection qui va retourner uniquement les éléments en commun. Le mood étant obligatoire, il "pèse" 2x plus lourd dans le score que les genres (d'où le *4 et *2)
         
-       // let sharedMoods 
+        score += Set(game.gameGenres).intersection(criteria.selectedGenres).count * 2
         
-        return score
+        // éliminer les jeux avec un score de 0 (penser à prévoir un message dans la vue si aucun jeu ne correspond à la combinaison de critères de l'utilisateur)
+        if score == 0 {
+            return nil
+        }
+        else {
+            return score
+        }
     }
     
+   /* func rankedGames(games: [Game], criteria: GameCriteria) -> [Game] {
+        
+    } */
 }
+
+// Déplacer le test de calcul de score dans une vue
+let recommender = GameRecommender()
+
+let testForm1 = GameCriteria(selectedMoods: [.chill, .fun], selectedPlayMode: .solo, selectedPlatformGroup: .console, selectedAvailableTime: 120, selectedGenres: [.adventure])
+
+// let score
 
