@@ -149,6 +149,7 @@ struct SocialDetailView: View {
         gameName: "Minecraft",
         gamePlatforms: [.pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+        gameLogo: "",
         gameDescription: "Jeu de construction",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
