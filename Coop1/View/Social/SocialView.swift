@@ -109,13 +109,15 @@ struct SocialView: View {
         gameName: "Minecraft",
         gamePlatforms: [.pc],
         gameImage: "minecraft",
+        gameLogo: ",",
         gameDescription: "Jeu de construction",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
         gameStudio: "Mojang",
         gameMood: [.chill],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 60
+        gameEstimatedTime: 60,
+        gameRating: 10
     )
 
     let lulu = User(
