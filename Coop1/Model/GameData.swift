@@ -22,8 +22,9 @@ final class Game: Identifiable {
     var gameMood : [Mood]
     var gameMultiOrSolo : [PlayMode]
     var gameEstimatedTime : Int // durée moyenne d'une session de jeu
+    var gameRating : Int
     
-    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameLogo: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int) {
+    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameLogo: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int, gameRating: Int) {
         self.gameId = gameId
         self.gameName = gameName
         self.gamePlatforms = gamePlatforms
@@ -36,6 +37,7 @@ final class Game: Identifiable {
         self.gameMood = gameMood
         self.gameMultiOrSolo = gameMultiOrSolo
         self.gameEstimatedTime = gameEstimatedTime
+        self.gameRating = gameRating
     }
 }
 
@@ -59,7 +61,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Blizzard Entertainment",
         gameMood: [.challenge, .fun],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 45
+        gameEstimatedTime: 45,
+        gameRating: 30
     )
 
     let stardewValley = Game(
@@ -73,7 +76,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "ConcernedApe",
         gameMood: [.fun, .immersive],
         gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 30
+        gameEstimatedTime: 30,
+        gameRating: 30
         )
 
     let rocketLeague = Game(
@@ -87,7 +91,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Psyonix",
         gameMood: [.fun, .challenge],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 20
+        gameEstimatedTime: 20,
+        gameRating: 30
         )
     
     let minecraft = Game(
@@ -101,12 +106,15 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Mojang Studios",
         gameMood: [.fun, .chill],
         gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 90
+        gameEstimatedTime: 90,
+        gameRating: 30
     )
     // On insère chaque jeu créé dans le contexte SwiftData
     contextgame.insert(overwatch)
     contextgame.insert(stardewValley)
     contextgame.insert(rocketLeague)
     contextgame.insert(minecraft)
+    
+    try? contextgame.save()
 }
 
