@@ -38,39 +38,45 @@ struct SocialView: View {
             gameName: "Minecraft",
             gamePlatforms: [.ps5, .ps4, .pc],
             gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
             gameDescription: "Jeu de construction et d'aventure.",
             gameGenres: [.adventure],
             gameReleaseYear: 2011,
             gameStudio: "Mojang Studios",
             gameMood: [.fun, .chill],
             gameMultiOrSolo: [.solo, .multi],
-            gameEstimatedTime: 90
+            gameEstimatedTime: 90,
+            gameRating: 10
         )
 
         let overwatch = Game(
             gameName: "Overwatch 2",
             gamePlatforms: [.ps5, .pc],
             gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
             gameDescription: "Jeu de tir en équipe.",
             gameGenres: [.fps],
             gameReleaseYear: 2022,
             gameStudio: "Blizzard Entertainment",
             gameMood: [.challenge, .fun],
             gameMultiOrSolo: [.multi],
-            gameEstimatedTime: 45
+            gameEstimatedTime: 45,
+            gameRating: 10
         )
 
         let stardew = Game(
             gameName: "Stardew Valley",
             gamePlatforms: [.ps4, .pc],
             gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
             gameDescription: "Simulation de vie à la ferme.",
             gameGenres: [.rpg, .adventure],
             gameReleaseYear: 2016,
             gameStudio: "ConcernedApe",
             gameMood: [.fun, .chill],
             gameMultiOrSolo: [.solo, .multi],
-            gameEstimatedTime: 30
+            gameEstimatedTime: 30,
+            gameRating: 10
         )
 
         // Insertion des jeux

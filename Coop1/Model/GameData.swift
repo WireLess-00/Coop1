@@ -14,6 +14,7 @@ final class Game: Identifiable {
     var gameName : String
     var gamePlatforms : [Platform]
     var gameImage : URL?
+    var gameLogo : URL?
     var gameDescription : String
     var gameGenres : [Genre]
     var gameReleaseYear : Int
@@ -21,12 +22,14 @@ final class Game: Identifiable {
     var gameMood : [Mood]
     var gameMultiOrSolo : [PlayMode]
     var gameEstimatedTime : Int // durée moyenne d'une session de jeu
+    var gameRating : Int
     
-    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int) {
+    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameLogo: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int, gameRating: Int) {
         self.gameId = gameId
         self.gameName = gameName
         self.gamePlatforms = gamePlatforms
         self.gameImage = URL(string: gameImage)
+        self.gameLogo = URL(string: gameLogo)
         self.gameDescription = gameDescription
         self.gameGenres = gameGenres
         self.gameReleaseYear = gameReleaseYear
@@ -34,6 +37,7 @@ final class Game: Identifiable {
         self.gameMood = gameMood
         self.gameMultiOrSolo = gameMultiOrSolo
         self.gameEstimatedTime = gameEstimatedTime
+        self.gameRating = gameRating
     }
 }
 
@@ -45,62 +49,72 @@ func addGames(contextgame: ModelContext) {
     if !existingGames.isEmpty {
         return
     }
-
-    let overwatch = Game(
-        gameName: "Overwatch 2",
-        gamePlatforms: [.ps5, .pc],
-        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
-        gameDescription: "Jeu de tir en équipe rapide.",
-        gameGenres: [.fps],
-        gameReleaseYear: 2022,
-        gameStudio: "Blizzard Entertainment",
-        gameMood: [.challenge, .fun],
-        gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 45
-    )
-
-    let stardewValley = Game(
-        gameName: "Stardew Valley",
-        gamePlatforms: [.ps4, .xboxone, .nintendoswitch1, .pc],
-        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
-        gameDescription: "Gestion de ferme paisible, pêche, exploration de mines et vie de village.",
-        gameGenres: [.rpg, .adventure],
-        gameReleaseYear: 2016,
-        gameStudio: "ConcernedApe",
-        gameMood: [.fun, .immersive],
-        gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 30
-        )
-
-    let rocketLeague = Game(
-        gameName: "Rocket League",
-        gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
-        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
-        gameDescription: "Matches de football arcade ultra-rapides au volant de voitures propulsées.",
-        gameGenres: [.partygame],
-        gameReleaseYear: 2015,
-        gameStudio: "Psyonix",
-        gameMood: [.fun, .challenge],
-        gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 20
-        )
     
-    let minecraft = Game(
-        gameName: "Minecraft",
-        gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
-        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
-        gameDescription: "Jeu bac à sable de construction et de survie dans un monde entièrement composé de blocs.",
-        gameGenres: [.adventure],
-        gameReleaseYear: 2011,
-        gameStudio: "Mojang Studios",
-        gameMood: [.fun, .chill],
-        gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 90
-    )
-    // On insère chaque jeu créé dans le contexte SwiftData
-    contextgame.insert(overwatch)
-    contextgame.insert(stardewValley)
-    contextgame.insert(rocketLeague)
-    contextgame.insert(minecraft)
-}
+    // Liste 50 jeux
+    let initialGames: [Game] = [
+        Game(
+            gameName: "GTA6",
+            gamePlatforms: [.ps5, .xboxseries],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
+            gameDescription: "Explorez l'État ensoleillé de Leonida et les rues vibrantes de Vice City dans un monde ouvert plus vivant que jamais. Entre braquages audacieux, courses-poursuites effrénées et liberté totale, tracez votre propre chemin dans la ville.",
+            gameGenres: [.adventure],
+            gameReleaseYear: 2026,
+            gameStudio: "Rockstar Games",
+            gameMood: [.immersive, .fun],
+            gameMultiOrSolo: [.solo, .multi],
+            gameEstimatedTime: 90,
+            gameRating: 10
+        ),
+        Game(
+            gameName: "Baldur's Gate 3",
+            gamePlatforms: [.ps5, .xboxseries, .pc],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar3n2t.jpg",
+            gameDescription: "Rassemblez votre groupe d'aventuriers dans les Royaumes Oubliés et vivez une épopée RPG d'une liberté rare. Chaque dialogue, jet de dé et combat tactique ouvre des possibilités inattendues, en solo comme en coopération.",
+            gameGenres: [.rpg, .narative],
+            gameReleaseYear: 2023,
+            gameStudio: "Larian Studios",
+            gameMood: [.immersive, .challenge],
+            gameMultiOrSolo: [.solo, .multi],
+            gameEstimatedTime: 90,
+            gameRating: 9
+        ),
+        Game(
+            gameName: "Zelda: Tears of the Kingdom",
+            gamePlatforms: [.nintendoswitch1],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar3m45.jpg",
+            gameDescription: "Explorez les terres d'Hyrule, les îles flottant dans les cieux et les mystérieuses profondeurs souterraines. Grâce à vos nouveaux pouvoirs, assemblez vos propres véhicules et trouvez des solutions créatives à chaque obstacle.",
+            gameGenres: [.adventure, .enigma],
+            gameReleaseYear: 2023,
+            gameStudio: "Nintendo",
+            gameMood: [.immersive, .fun],
+            gameMultiOrSolo: [.solo],
+            gameEstimatedTime: 90,
+            gameRating: 9
+        ),
+        Game(
+            gameName: "Red Dead Redemption 2",
+            gamePlatforms: [.ps4, .xboxone, .pc],
+            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/l0kjrldascktx2kzqhbi.jpg",
+            gameDescription: "Vivez la fin de l'ère des hors-la-loi dans l'Amérique de 1899 aux côtés d'Arthur Morgan et de la bande de Van der Linde. Entre chevauchées grandioses, braquages et rencontres mémorables, chaque détail rend ce monde saisissant.",
+            gameGenres: [.adventure, .narative],
+            gameReleaseYear: 2018,
+            gameStudio: "Rockstar Games",
+            gameMood: [.immersive, .chill],
+            gameMultiOrSolo: [.solo, .multi],
+            gameEstimatedTime: 90,
+            gameRating: 9
+        )
+        ]
+    
+    // Insère chaque jeu créé dans le contexte SwiftData
+      for game in initialGames {
+          contextgame.insert(game)
+      }
 
+      // Enregistre dans Swift Data
+      try? contextgame.save()
+}
