@@ -38,7 +38,8 @@ struct LibraryDetailView: View {
                 gameStudio: "Mojang Studios",
                 gameMood: [.fun, .chill],
                 gameMultiOrSolo: [.solo, .multi],
-                gameEstimatedTime: 90
+                gameEstimatedTime: 90,
+                gameRating: 9
             )
         )
         .modelContainer(for: Game.self, inMemory: true)
