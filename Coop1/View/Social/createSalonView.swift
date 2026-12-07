@@ -1,18 +1,18 @@
 //
-//  HubBlogDetailView.swift
+//  createSalonView.swift
 //  Coop1
 //
-//  Created by Apprenant 102 on 30/11/2026.
+//  Created by Apprenant 29 on 04/12/2026.
 //
 
 import SwiftUI
 
-struct HubBlogDetailView: View {
+struct CreateSalonView: View {
     var body: some View {
         Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
     }
 }
 
 #Preview {
-    HubBlogDetailView()
+    CreateSalonView()
 }

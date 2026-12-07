@@ -53,6 +53,7 @@ enum Genre: String, Identifiable, CaseIterable, Codable {
     case simulation = "Simulation/Gestion"
     case fps = "Tir"
     case partygame = "Arcade"
+    case survival = "Survie"
     
     var id: String {
         rawValue
@@ -96,5 +97,21 @@ enum PlayMode: String, Identifiable, CaseIterable, Codable {
     
     var id:String {
         rawValue
+    }
+}
+
+enum NewsBadge: String, Identifiable, CaseIterable, Codable {
+    case new = "Nouveau"
+    case preorder = "Précommande"
+    case update = "Mise à jour"
+
+    var id: String { rawValue }
+// Fait directe un bouton selon le badge ajouter à la nouveauté
+    var defaultButtonTitle: String {
+        switch self {
+        case .new: return "Commander"
+        case .preorder: return "Précommander"
+        case .update: return "Découvrir"
+        }
     }
 }

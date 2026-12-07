@@ -14,7 +14,7 @@ struct CardNotifView: View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color(white: 0.4))
-                .shadow(color: .darkpurple, radius: 4, y: 4)
+                .shadow(color: .darkpurple, radius: 2, y: 4)
 
             HStack(alignment: .top, spacing: 6) {
                 Image(notif.notifTmage)
