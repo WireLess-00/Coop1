@@ -61,8 +61,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Blizzard Entertainment",
         gameMood: [.challenge, .fun],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 45,
-        gameRating: 30
+        gameEstimatedTime: 20,
+        gameRating: 8
     )
 
     let stardewValley = Game(
@@ -76,8 +76,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "ConcernedApe",
         gameMood: [.fun, .immersive, .chill],
         gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 30,
-        gameRating: 30
+        gameEstimatedTime: 90,
+        gameRating: 9
         )
 
     let rocketLeague = Game(
@@ -91,8 +91,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Psyonix",
         gameMood: [.fun, .challenge],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 20,
-        gameRating: 30
+        gameEstimatedTime: 15,
+        gameRating: 7
         )
     
     let minecraft = Game(
@@ -107,7 +107,7 @@ func addGames(contextgame: ModelContext) {
         gameMood: [.fun, .chill],
         gameMultiOrSolo: [.solo, .multi],
         gameEstimatedTime: 90,
-        gameRating: 30
+        gameRating: 8
     )
     // On insère chaque jeu créé dans le contexte SwiftData
     contextgame.insert(overwatch)
