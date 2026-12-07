@@ -1,10 +1,3 @@
-//
-//  SignInView.swift
-//  Coop1
-//
-//  Created by Apprenant 102 on 30/11/2026.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -18,44 +11,87 @@ struct SignInView: View {
     @State private var showSignUp = false
     
     var body: some View {
-        VStack(spacing: 16) {
-            Text("Connexion")
-                .font(.largeTitle)
-                .bold()
+        ZStack {
+            Color.bg
+                .ignoresSafeArea()
             
-            TextField("Email", text: $mail)
-                .textFieldStyle(.roundedBorder)
-                .autocapitalization(.none)
-                .keyboardType(.emailAddress)
-            
-            SecureField("Mot de passe", text: $password)
-                .textFieldStyle(.roundedBorder)
-            
-            if !errorMessage.isEmpty {
-                Text(errorMessage)
-                    .foregroundColor(.red)
-                    .font(.caption)
-            }
-            
-            Button("Se connecter") {
-                signIn()
-            }
-            .buttonStyle(.borderedProminent)
-            
-            Button("Pas de compte ? S'inscrire") {
-                showSignUp = true
-            }
-            .foregroundColor(.blue)
-            
-            Button("Afficher les users") {
-                for user in allUsers {
-                    print(user.userPseudo, user.userMail, user.userPassword)
+            VStack {
+                Spacer()
+                
+                VStack(spacing: 20) {
+                    Text("Se connecter")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundColor(.black)
+                        .padding(.top, 24)
+                    
+                    VStack(spacing: 14) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Identifiants")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            TextField("adresse mail/téléphone", text: $mail)
+                                .autocapitalization(.none)
+                                .keyboardType(.emailAddress)
+                                .padding()
+                                .background(Color.gray.opacity(0.25))
+                                .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Mots de passe")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            SecureField("", text: $password)
+                                .padding()
+                                .background(Color.gray.opacity(0.25))
+                                .cornerRadius(10)
+                            
+                            Button("Mots de passe oublié ?") {}
+                                .font(.system(size: 12))
+                                .foregroundColor(.accentColor)
+                                .padding(.leading, 6)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    
+                    if !errorMessage.isEmpty {
+                        Text(errorMessage)
+                            .foregroundColor(.red)
+                            .font(.caption)
+                    }
+                    
+                    HStack(spacing: 16) {
+                        Button("S'inscrire") {
+                            showSignUp = true
+                        }
+                        .buttonStyle(PurpleButtonStyle())
+                        
+                        Button("Connecter") {
+                            signIn()
+                        }
+                        .buttonStyle(PurpleButtonStyle())
+                    }
+                    
+                    Text("Se connecter avec :")
+                        .font(.system(size: 14))
+                        .foregroundColor(.black)
+                        .padding(.top, 8)
+                        .padding(.bottom, 24)
                 }
+                .background(Color.darkwhite)
+                .cornerRadius(20)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.darkpurple, lineWidth: 3)
+                )
+                .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
+                .padding(.horizontal, 28)
+                
+                Spacer()
             }
-            .foregroundColor(.gray)
-            .font(.caption)
         }
-        .padding()
         .sheet(isPresented: $showSignUp) {
             SignUpView()
         }
@@ -67,35 +103,36 @@ struct SignInView: View {
             return
         }
         
-        allUsers.forEach { $0.userIsConnected = false }
-        //attention ici ça veut dire que si qqn entre un mauvais mot de passe tout le monde est deco
-        
-        if let user = allUsers.first(where: {
+        guard let user = allUsers.first(where: {
             $0.userMail.lowercased() == mail.lowercased() &&
             $0.userPassword == password
-        }) {
-            user.userIsConnected = true
-            errorMessage = ""
-            print("CONNEXION REUSSIE : \(user.userPseudo)")
-        } else {
+        }) else {
             errorMessage = "Email ou mot de passe incorrect"
-            print("ECHEC. Users dans la BDD : \(allUsers.map { $0.userMail })")
+            return
         }
         
+        allUsers.forEach { $0.userIsConnected = false }
+        user.userIsConnected = true
+        errorMessage = ""
+        
         try? context.save()
+    }
+}
+
+struct PurpleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundColor(.darkwhite)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 12)
+            .background(Color.darkpurple)
+            .cornerRadius(25)
+            .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 
 #Preview {
     SignInView()
         .modelContainer(for: [User.self, Game.self])
-}
-
-#Preview {
-    SignInView()
-        .modelContainer(for: User.self)
-}
-
-#Preview {
-    SignInView()
 }

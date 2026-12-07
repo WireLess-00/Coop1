@@ -1,10 +1,3 @@
-//
-//  SignUpView.swift
-//  Coop1
-//
-//  Created by Apprenant 102 on 30/11/2026.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -18,43 +11,81 @@ struct SignUpView: View {
     @State private var password = ""
     @State private var confirmPassword = ""
     @State private var errorMessage = ""
+    @State private var showQuestionnaire = false
     
     var body: some View {
-        VStack(spacing: 16) {
-            Text("Inscription")
-                .font(.largeTitle)
-                .bold()
+        ZStack {
+            Color.bg
+                .ignoresSafeArea()
             
-            TextField("Pseudo", text: $pseudo)
-                .textFieldStyle(.roundedBorder)
-            
-            TextField("Email", text: $mail)
-                .textFieldStyle(.roundedBorder)
-                .autocapitalization(.none)
-                .keyboardType(.emailAddress)
-            
-            SecureField("Mot de passe", text: $password)
-                .textFieldStyle(.roundedBorder)
-            
-            SecureField("Confirmer mot de passe", text: $confirmPassword)
-                .textFieldStyle(.roundedBorder)
-            
-            if !errorMessage.isEmpty {
-                Text(errorMessage)
-                    .foregroundColor(.red)
-                    .font(.caption)
+            VStack(spacing: 20) {
+                Text("Inscription")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundColor(.bg)
+                    .padding(.top, 30)
+                
+                VStack(spacing: 14) {
+                    TextField("Pseudo", text: $pseudo)
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
+                        .cornerRadius(10)
+                    
+                    TextField("Email", text: $mail)
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
+                        .cornerRadius(10)
+                        .autocapitalization(.none)
+                        .keyboardType(.emailAddress)
+                    
+                    SecureField("Mot de passe", text: $password)
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
+                        .cornerRadius(10)
+                    
+                    SecureField("Confirmer mot de passe", text: $confirmPassword)
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
+                        .cornerRadius(10)
+                }
+                .padding(.horizontal, 24)
+                
+                if !errorMessage.isEmpty {
+                    Text(errorMessage)
+                        .foregroundColor(.red)
+                        .font(.caption)
+                }
+                
+                HStack(spacing: 16) {
+                    Button("Annuler") {
+                        dismiss()
+                    }
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(.darkwhite)
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 12)
+                    .background(Color.gray)
+                    .cornerRadius(25)
+                    
+                    Button("S'inscrire") {
+                        signUp()
+                    }
+                    .buttonStyle(PurpleButtonStyle())
+                }
+                
+                Spacer()
             }
-            
-            Button("S'inscrire") {
-                signUp()
-            }
-            .buttonStyle(.borderedProminent)
-            
-            Button("Annuler") {
-                dismiss()
-            }
+            .background(Color.darkwhite)
+            .cornerRadius(20)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(Color.darkpurple, lineWidth: 3)
+            )
+            .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
+            .padding(.horizontal, 28)
         }
-        .padding()
+        .fullScreenCover(isPresented: $showQuestionnaire) {
+            QuestionnaireView()
+        }
     }
     
     private func signUp() {
@@ -89,19 +120,14 @@ struct SignUpView: View {
         )
         
         context.insert(newUser)
-        try? context.save()
-        //si il y a une erreur ça ne s'affiche pas alors fait plutot do {
-//              try context.save()
-//                   print("Utilisateur enregistré dans SwiftData")
-//               } catch {
-//                  errorMessage = "Erreur lors de l'enregistrement : \(error.localizedDescription)"
-//                  print(error)
-//                 }
         
-        print("USER CREE : \(newUser.userPseudo) - \(newUser.userMail)")
-        print("NOMBRE TOTAL DE USERS : \(allUsers.count)")
-        
-        dismiss()
+        do {
+            try context.save()
+            dismiss()
+            showQuestionnaire = true
+        } catch {
+            errorMessage = "Erreur lors de l'enregistrement"
+        }
     }
 }
 

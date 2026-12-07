@@ -64,3 +64,34 @@ struct RootView: View {
 //        }
     }
 }
+
+#Preview("Déconnecté") {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: User.self, Game.self, configurations: config)
+    return RootView()
+        .modelContainer(container)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Connecté (Fake User)") {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: User.self, Game.self, configurations: config)
+    
+    let fakeUser = User(
+        userMail: "test@mail.com",
+        userPseudo: "Testeur",
+        userPassword: "1234",
+        userAvatar: "",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 5,
+        userBio: "Fake user pour tester"
+    )
+    container.mainContext.insert(fakeUser)
+    
+    return RootView()
+        .modelContainer(container)
+        .preferredColorScheme(.dark)
+}
