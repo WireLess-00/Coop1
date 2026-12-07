@@ -14,6 +14,7 @@ final class Game: Identifiable {
     var gameName : String
     var gamePlatforms : [Platform]
     var gameImage : URL?
+    var gameLogo : URL?
     var gameDescription : String
     var gameGenres : [Genre]
     var gameReleaseYear : Int
@@ -23,11 +24,12 @@ final class Game: Identifiable {
     var gameEstimatedTime : Int // durée moyenne d'une session de jeu
     var gameRating : Int
     
-    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int, gameRating: Int) {
+    init(gameId: UUID = UUID(), gameName: String, gamePlatforms: [Platform], gameImage: String, gameLogo: String, gameDescription: String, gameGenres: [Genre], gameReleaseYear: Int, gameStudio: String, gameMood: [Mood], gameMultiOrSolo: [PlayMode], gameEstimatedTime: Int, gameRating: Int) {
         self.gameId = gameId
         self.gameName = gameName
         self.gamePlatforms = gamePlatforms
         self.gameImage = URL(string: gameImage)
+        self.gameLogo = URL(string: gameLogo)
         self.gameDescription = gameDescription
         self.gameGenres = gameGenres
         self.gameReleaseYear = gameReleaseYear
@@ -52,6 +54,7 @@ func addGames(contextgame: ModelContext) {
         gameName: "Overwatch 2",
         gamePlatforms: [.ps5, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+        gameLogo: "",
         gameDescription: "Jeu de tir en équipe rapide.",
         gameGenres: [.fps],
         gameReleaseYear: 2022,
@@ -66,6 +69,7 @@ func addGames(contextgame: ModelContext) {
         gameName: "Stardew Valley",
         gamePlatforms: [.ps4, .xboxone, .nintendoswitch1, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
+        gameLogo: "",
         gameDescription: "Gestion de ferme paisible, pêche, exploration de mines et vie de village.",
         gameGenres: [.rpg, .adventure],
         gameReleaseYear: 2016,
@@ -80,6 +84,7 @@ func addGames(contextgame: ModelContext) {
         gameName: "Rocket League",
         gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+        gameLogo: "",
         gameDescription: "Matches de football arcade ultra-rapides au volant de voitures propulsées.",
         gameGenres: [.partygame],
         gameReleaseYear: 2015,
@@ -94,6 +99,7 @@ func addGames(contextgame: ModelContext) {
         gameName: "Minecraft",
         gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+        gameLogo: "",
         gameDescription: "Jeu bac à sable de construction et de survie dans un monde entièrement composé de blocs.",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,

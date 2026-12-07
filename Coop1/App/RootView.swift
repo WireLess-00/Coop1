@@ -1,3 +1,10 @@
+//
+//  TabView.swift
+//  Coop1
+//
+//  Created by Apprenant 29 on 01/12/2026.
+//
+
 import SwiftUI
 import SwiftData
 
@@ -15,12 +22,14 @@ struct RootView: View {
                 TabuView()
             }
         }
-        .task {
+        .task { //Remplit Swift Data
+            addGames(contextgame: context) // Charge tout les jeux
+            
             if allUsers.isEmpty {
                 context.insert(audrey)
                 context.insert(lulu)
                 context.insert(marjorie)
-
+                
                 do {
                     try context.save()
                     print("Utilisateurs de démonstration enregistrés !")
@@ -32,7 +41,7 @@ struct RootView: View {
 //        .task {
 //            if allUsers.isEmpty {
 //                print("BDD vide") // j'en avais besoin pour vérifier si ça marche dans la console
-//                
+//
 //                for data in UserData.defaultUsers {
 //                    let user = User(
 //                        userMail: data.mail,
@@ -48,7 +57,7 @@ struct RootView: View {
 //                    )
 //                    context.insert(user)
 //                }
-//                
+//
 //                try? context.save()
 //                print("Users injectés")  // j'en avais besoin pour vérifier si ça marche dans la console
 //            }

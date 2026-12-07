@@ -109,6 +109,7 @@ struct SocialView: View {
         gameName: "Minecraft",
         gamePlatforms: [.pc],
         gameImage: "minecraft",
+        gameLogo: "",
         gameDescription: "Jeu de construction",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
