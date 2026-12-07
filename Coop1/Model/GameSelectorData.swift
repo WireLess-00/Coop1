@@ -9,7 +9,7 @@ import Foundation
 
 // On ne veut pas stocker les réponses du formulaire ni la recommandation de manière durable donc pas besoin de faire des class, ni d'utiliser SwiftData ici
 
-// Une première struct pour stocker les réponses de l'utilisateur au formulaire, ses critères pour le choix du jeu :
+// Une struct pour stocker les réponses de l'utilisateur au formulaire, ses critères pour le choix du jeu :
 
  struct GameCriteria {
      var selectedMoods : Set<Mood> = [] // // un set pour éviter les doublons et problèmes d'ordre, le set est vide au départ et l'utilisateur peut en choisir un ou plusieurs : par exemple Chill et Immersion, ou Défi & Fun (RocketLeague?)
@@ -28,24 +28,19 @@ import Foundation
      }
 }
 
+// Une struct pour les résultats de la recommandation de jeu :
+
+struct GameRecommendationResult {
+    var fromLibrary: [Game] // les meilleurs jeux que l'utilisateur possède dans sa bibliothèque
+    var toDiscover: [Game] // les meilleurs jeux qu'il ne possède pas encore, dans notre catalogue
+}
+
  
-/* Une deuxième struct pour la recommandation de jeu :
-
-Etape 1 :
-D'abord vérifier si les jeux sont compatibles avec les critères éliminatoires : le mode de jeu (multi ou solo), la plateforme, si le temps de jeu moyen est supérieur au temps renseigné par l'utilisateur (sauf si c'est 4h et +).
-Ensuite vérifier si le jeu correspond aux préférences : il faut qu'il ait le plus de moods et de genres en commun possibles : on va lui attribuer un score de compatibilité.
-
-Etape 2 :
-Une fois qu'on a éliminé les jeux pas compatibles et calculé le score, on va trier les jeux du plus compatible au moins compatible (ordre décroissant).
-
-Etape 3 :
-On prend les meilleurs résultats dispos dans la bibliothèque de l'utilisateur + les meilleurs résultats dans le catalogue de l'app que l'utilisateur ne possède pas encore (il faudra comparer les gameId de tous les jeux avec les gameId des jeux dans la bibliothèque).
-*/
-
+// Une struct pour la recommandation de jeu :
 
 struct GameRecommender {
     
-    // La fonction pour calculer le score (plus il est haut, mieux c'est), elle doit renvoyer un Int ou bien nil si le jeu est éliminé
+    // La fonction pour calculer le score de compatibilité (plus il est haut, mieux c'est), elle doit renvoyer un Int ou bien nil si le jeu est éliminé
     func gameScore (game : Game, criteria : GameCriteria) -> Int? {
         
         // selectedPlayMode et selectedPlatformGroup sont des optionnels, donc il faut les déballer pour que le compilateur puisse utiliser leurs valeurs. Avec guard let on vérifie que les deux réponses existent, sinon on renvoie nil tout de suite
@@ -74,15 +69,42 @@ struct GameRecommender {
         }
     }
     
-   /* func rankedGames(games: [Game], criteria: GameCriteria) -> [Game] {
+    // La fonction pour trier les jeux en fonction de leur score : du plus compatible au moins compatible
+   func rankedGames(games: [Game], criteria: GameCriteria) -> [Game] {
+       
+       // Associer chaque jeu à son score
+       let scoredGames = games.compactMap { game -> (game: Game, score: Int)? in // compactMap transforme chaque jeu en une paire jeu et score (qui sera un Int ou nil), et élimine ceux qui sont nil
+           guard let score = gameScore(game: game, criteria: criteria) else { // on calcule le score de chaque jeu
+               return nil } // si le score est nil, il sera éliminé par compactMap
+           return (game, score) // on renvoie la paire jeu et score
+       }
+       
+       // Trier les paires jeu & score
+       let sortedGames = scoredGames.sorted { gameA, gameB in // pour savoir si gameA doit passer devant gameB, le sorted va reposer cette question autant de fois que nécéssaire jusqu'à ce que l'ordre soit juste
+           if gameA.score != gameB.score {
+               return gameA.score > gameB.score
+           }
+           return gameA.game.gameRating > gameB.game.gameRating // si les deux jeux ont le même score (égalité), mets celui avec le meilleur rating en premier. Si les jeux ont une égalité parfaite même avec le ranking, l'ordre sera aléatoire pour l'instant
+       }
+       return sortedGames.map { $0.game } // map permet de ne garder que le jeu (dans la paire jeu & score)
+    }
+    
+   /* Etape 3 :
+    On prend les meilleurs résultats dispos dans la bibliothèque de l'utilisateur + les meilleurs résultats dans le catalogue de l'app que l'utilisateur ne possède pas encore (il faudra comparer les gameId de tous les jeux avec les gameId des jeux dans la bibliothèque).
+    */
+    
+    func recommendGames(library: [Game], catalog: [Game], criteria: GameCriteria) -> GameRecommendationResult {
         
-    } */
+        // Garder les 2 meilleurs jeux de la bibliothèque
+        let bestOwnedGames = Array(rankedGames(games: library, criteria: criteria).prefix(2)) // Array convertit une suite d'éléments en tableau (ici la suite de jeux que va me donner la fonction rankedGames), prefix permet de garder seulement les 2 premiers jeux du classement
+        
+        // Définir quels jeux du catalogue l'utilisateur ne possède pas
+        let ownedGamesIDs = Set(library.map { $0.gameId }) // map permet de ne garder que les Id des jeux de la librairie
+        let notOwnedGames = catalog.filter { !ownedGamesIDs.contains($0.gameId) } // filter garde uniquement les éléments pour lesquels la condition est vraie, ici garde le jeu si son identifiant n'est pas dans ownedGamesIDs
+        
+        //Garder les 2 meilleurs jeux à découvrir pour l'utilisateur
+        let bestNewGames = Array(rankedGames(games: notOwnedGames, criteria: criteria).prefix(2))
+        
+        return GameRecommendationResult(fromLibrary: bestOwnedGames, toDiscover: bestNewGames)
+    }
 }
-
-// Déplacer le test de calcul de score dans une vue
-let recommender = GameRecommender()
-
-let testForm1 = GameCriteria(selectedMoods: [.chill, .fun], selectedPlayMode: .solo, selectedPlatformGroup: .console, selectedAvailableTime: 120, selectedGenres: [.adventure])
-
-// let score
-
