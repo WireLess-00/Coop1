@@ -56,7 +56,7 @@ struct SalonCardView: View {
                         .font(.subheadline)
                         .foregroundStyle(.bg)
                     
-                    Text("\(salon.salonLanguage) - \(salon.salonMood)")
+                    Text("\(salon.salonLanguage) - \(salon.salonMood) - Créé par \(salon.salonCreator.userPseudo)")
                         .font(.caption2)
                     
                 }//fin de vstack descrip
@@ -83,27 +83,27 @@ struct SalonCardView: View {
             )
             .tint(.darkpurple)
                 
-                NavigationLink {
-                    
-                    SocialDetailView(salon: salon)
-                    
-                } label: {
+//                NavigationLink {
+//                    
+//                    SocialDetailView(salon: salon)
+//                    
+//                } label: {
+//                
+//                Text("Rejoindre")
+//                    .font(.headline)
+//                    .foregroundStyle(.darkwhite)
+//                    .frame(maxWidth: .infinity)
+//                    .padding(.vertical, 4)
+//                    .background(Color.darkpurple)
+//                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 
-                Text("Rejoindre")
-                    .font(.headline)
-                    .foregroundStyle(.darkwhite)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-                    .background(Color.darkpurple)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                
-            }
-            .disabled(!salon.isOpen)
-            .opacity(salon.isOpen ? 1 : 0.5)
-            .padding(.top, 5)
+//            }
+//            .disabled(!salon.isOpen)
+//            .opacity(salon.isOpen ? 1 : 0.5)
+//            .padding(.top, 5)
             
         }//fin de ma vstack card
-        .padding()
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.darkwhite)
         .clipShape(RoundedRectangle(cornerRadius: 24))
@@ -111,9 +111,9 @@ struct SalonCardView: View {
 }
 
 #Preview {
-    let jeuTest = Game(
+    let game = Game(
         gameName: "Minecraft",
-        gamePlatforms: [.pc],
+        gamePlatforms: [.ps5, .ps4, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
         gameLogo: "",
         gameDescription: "Jeu de construction",
@@ -126,11 +126,11 @@ struct SalonCardView: View {
         gameRating: 30
     )
 
-    let lulu = User(
-        userMail: "lulu@mail.com",
+    let user = User(
+        userMail: "test@mail.com",
         userPseudo: "Lulubellule",
         userPassword: "1234",
-        userAvatar: "avatar",
+        userAvatar: "",
         userIsConnected: true,
         userGames: [],
         userFriends: [],
@@ -139,16 +139,26 @@ struct SalonCardView: View {
         userBio: "Joueuse chill !"
     )
 
-    let salonTest = Salon(
-        salonName: "Soirée Minecraft",
+    let salon = Salon(
+        salonName: "Survie entre amis",
         salonLanguage: "Français",
         salonMood: "Chill",
-        salonMaxPlayers: 5,
-        salonUsers: [lulu],
-        salonGame: jeuTest
+        salonMaxPlayers: 8,
+        salonUsers: [user, user],
+        salonCreator: user,
+        salonGame: game
     )
 
-    return SalonCardView(salon: salonTest)
-        .padding()
-}
+    NavigationStack {
+        ZStack {
+            Color.bg.ignoresSafeArea()
 
+            SalonCardView(salon: salon)
+                .padding()
+        }
+    }
+    .modelContainer(
+        for: [Salon.self, Game.self, User.self],
+        inMemory: true
+    )
+}
