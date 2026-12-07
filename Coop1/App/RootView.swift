@@ -29,6 +29,7 @@ struct RootView: View {
                 context.insert(audrey)
                 context.insert(lulu)
                 context.insert(marjorie)
+                context.insert(ben)
                 
                 do {
                     try context.save()

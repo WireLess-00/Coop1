@@ -18,70 +18,119 @@ struct SignUpView: View {
             Color.bg
                 .ignoresSafeArea()
             
-            VStack(spacing: 20) {
-                Text("Inscription")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundColor(.bg)
-                    .padding(.top, 30)
+            VStack {
+                Spacer()
                 
-                VStack(spacing: 14) {
-                    TextField("Pseudo", text: $pseudo)
-                        .padding()
-                        .background(Color.gray.opacity(0.25))
-                        .cornerRadius(10)
+                VStack(spacing: 20) {
+                    Text("Inscription")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundColor(.black)
+                        .padding(.top, 24)
                     
-                    TextField("Email", text: $mail)
-                        .padding()
-                        .background(Color.gray.opacity(0.25))
-                        .cornerRadius(10)
-                        .autocapitalization(.none)
-                        .keyboardType(.emailAddress)
-                    
-                    SecureField("Mot de passe", text: $password)
-                        .padding()
-                        .background(Color.gray.opacity(0.25))
-                        .cornerRadius(10)
-                    
-                    SecureField("Confirmer mot de passe", text: $confirmPassword)
-                        .padding()
-                        .background(Color.gray.opacity(0.25))
-                        .cornerRadius(10)
-                }
-                .padding(.horizontal, 24)
-                
-                if !errorMessage.isEmpty {
-                    Text(errorMessage)
-                        .foregroundColor(.red)
-                        .font(.caption)
-                }
-                
-                HStack(spacing: 16) {
-                    Button("Annuler") {
-                        dismiss()
+                    VStack(spacing: 14) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Pseudo")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            TextField(
+                                "",
+                                text: $pseudo,
+                                prompt: Text("ton pseudo").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Email")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            TextField(
+                                "",
+                                text: $mail,
+                                prompt: Text("adresse mail").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .autocapitalization(.none)
+                            .keyboardType(.emailAddress)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Mot de passe")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            SecureField(
+                                "",
+                                text: $password,
+                                prompt: Text("Votre mot de passe").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Confirmer mot de passe")
+                                .font(.system(size: 14))
+                                .foregroundColor(.black.opacity(0.6))
+                            
+                            SecureField(
+                                "",
+                                text: $confirmPassword,
+                                prompt: Text("Confirmez votre mot de passe").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
+                        }
                     }
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.darkwhite)
-                    .padding(.horizontal, 28)
-                    .padding(.vertical, 12)
-                    .background(Color.gray)
-                    .cornerRadius(25)
+                    .padding(.horizontal, 20)
                     
-                    Button("S'inscrire") {
-                        signUp()
+                    if !errorMessage.isEmpty {
+                        Text(errorMessage)
+                            .foregroundColor(.red)
+                            .font(.caption)
                     }
-                    .buttonStyle(PurpleButtonStyle())
+                    
+                    HStack(spacing: 16) {
+                        Button("Annuler") {
+                            dismiss()
+                        }
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.darkwhite)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 12)
+                        .background(Color.gray)
+                        .cornerRadius(25)
+                        
+                        Button("S'inscrire") {
+                            signUp()
+                        }
+                        .buttonStyle(PurpleButtonStyle())
+                    }
+                    .padding(.bottom, 24)
                 }
+                .background(Color.darkwhite)
+                .cornerRadius(20)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.darkpurple, lineWidth: 3)
+                )
+                .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
+                .padding(.horizontal, 28)
                 
                 Spacer()
             }
-            .background(Color.darkwhite)
-            .cornerRadius(20)
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.darkpurple, lineWidth: 3)
-            )
-            .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
-            .padding(.horizontal, 28)
         }
         .fullScreenCover(isPresented: $showQuestionnaire) {
             QuestionnaireView()
@@ -93,19 +142,15 @@ struct SignUpView: View {
             errorMessage = "Tous les champs sont obligatoires"
             return
         }
-        
         if password != confirmPassword {
             errorMessage = "Les mots de passe ne correspondent pas"
             return
         }
-        
         if allUsers.contains(where: { $0.userMail.lowercased() == mail.lowercased() }) {
             errorMessage = "Cet email est déjà utilisé"
             return
         }
-        
         allUsers.forEach { $0.userIsConnected = false }
-        
         let newUser = User(
             userMail: mail,
             userPseudo: pseudo,
@@ -118,9 +163,7 @@ struct SignUpView: View {
             userEndorse: 0,
             userBio: ""
         )
-        
         context.insert(newUser)
-        
         do {
             try context.save()
             dismiss()

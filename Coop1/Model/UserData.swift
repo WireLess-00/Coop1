@@ -78,6 +78,6 @@ let ben = User(
     userGames: [],
     userFriends: [],
     userTitle: [.comp],
-    userEndorse: 20,
+    userEndorse: -5,
     userBio: "Hacker et cheater pro"
 )

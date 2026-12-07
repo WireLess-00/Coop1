@@ -30,12 +30,17 @@ struct SignInView: View {
                                 .font(.system(size: 14))
                                 .foregroundColor(.black.opacity(0.6))
                             
-                            TextField("adresse mail/téléphone", text: $mail)
-                                .autocapitalization(.none)
-                                .keyboardType(.emailAddress)
-                                .padding()
-                                .background(Color.gray.opacity(0.25))
-                                .cornerRadius(10)
+                            TextField(
+                                "",
+                                text: $mail,
+                                prompt: Text("adresse mail/téléphone").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .autocapitalization(.none)
+                            .keyboardType(.emailAddress)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
                         }
                         
                         VStack(alignment: .leading, spacing: 4) {
@@ -43,10 +48,15 @@ struct SignInView: View {
                                 .font(.system(size: 14))
                                 .foregroundColor(.black.opacity(0.6))
                             
-                            SecureField("", text: $password)
-                                .padding()
-                                .background(Color.gray.opacity(0.25))
-                                .cornerRadius(10)
+                            SecureField(
+                                "",
+                                text: $password,
+                                prompt: Text("Votre mot de passe").foregroundStyle(.gray)
+                            )
+                            .foregroundStyle(.black)
+                            .padding()
+                            .background(Color.gray.opacity(0.25))
+                            .cornerRadius(10)
                             
                             Button("Mots de passe oublié ?") {}
                                 .font(.system(size: 12))
@@ -73,12 +83,7 @@ struct SignInView: View {
                         }
                         .buttonStyle(PurpleButtonStyle())
                     }
-                    
-                    Text("Se connecter avec :")
-                        .font(.system(size: 14))
-                        .foregroundColor(.black)
-                        .padding(.top, 8)
-                        .padding(.bottom, 24)
+                    .padding(.bottom, 24)
                 }
                 .background(Color.darkwhite)
                 .cornerRadius(20)
@@ -102,7 +107,6 @@ struct SignInView: View {
             errorMessage = "Email et mot de passe requis"
             return
         }
-        
         guard let user = allUsers.first(where: {
             $0.userMail.lowercased() == mail.lowercased() &&
             $0.userPassword == password
@@ -110,11 +114,9 @@ struct SignInView: View {
             errorMessage = "Email ou mot de passe incorrect"
             return
         }
-        
         allUsers.forEach { $0.userIsConnected = false }
         user.userIsConnected = true
         errorMessage = ""
-        
         try? context.save()
     }
 }
