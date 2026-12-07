@@ -53,6 +53,7 @@ enum Genre: String, Identifiable, CaseIterable, Codable {
     case simulation = "Simulation/Gestion"
     case fps = "Tir"
     case partygame = "Arcade"
+    case survival = "Survie"
     
     var id: String {
         rawValue

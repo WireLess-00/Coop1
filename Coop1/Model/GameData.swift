@@ -61,8 +61,8 @@ func addGames(contextgame: ModelContext) {
         gameStudio: "Blizzard Entertainment",
         gameMood: [.challenge, .fun],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 45,
-        gameRating: 30
+        gameEstimatedTime: 20,
+        gameRating: 8
     )
 
     let stardewValley = Game(
@@ -71,13 +71,13 @@ func addGames(contextgame: ModelContext) {
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
         gameLogo: "",
         gameDescription: "Gestion de ferme paisible, pêche, exploration de mines et vie de village.",
-        gameGenres: [.rpg, .adventure],
+        gameGenres: [.rpg, .adventure, .cozy, .simulation],
         gameReleaseYear: 2016,
         gameStudio: "ConcernedApe",
-        gameMood: [.fun, .immersive],
+        gameMood: [.fun, .immersive, .chill],
         gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 30,
-        gameRating: 30
+        gameEstimatedTime: 90,
+        gameRating: 9
         )
 
     let rocketLeague = Game(
@@ -86,13 +86,13 @@ func addGames(contextgame: ModelContext) {
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
         gameLogo: "",
         gameDescription: "Matches de football arcade ultra-rapides au volant de voitures propulsées.",
-        gameGenres: [.partygame],
+        gameGenres: [.partygame, .sport],
         gameReleaseYear: 2015,
         gameStudio: "Psyonix",
         gameMood: [.fun, .challenge],
         gameMultiOrSolo: [.multi],
-        gameEstimatedTime: 20,
-        gameRating: 30
+        gameEstimatedTime: 15,
+        gameRating: 7
         )
     
     let minecraft = Game(
@@ -101,13 +101,13 @@ func addGames(contextgame: ModelContext) {
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
         gameLogo: "",
         gameDescription: "Jeu bac à sable de construction et de survie dans un monde entièrement composé de blocs.",
-        gameGenres: [.adventure],
+        gameGenres: [.adventure, .survival],
         gameReleaseYear: 2011,
         gameStudio: "Mojang Studios",
         gameMood: [.fun, .chill],
         gameMultiOrSolo: [.solo, .multi],
         gameEstimatedTime: 90,
-        gameRating: 30
+        gameRating: 8
     )
     // On insère chaque jeu créé dans le contexte SwiftData
     contextgame.insert(overwatch)
