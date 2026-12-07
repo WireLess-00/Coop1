@@ -143,3 +143,45 @@
 //
 //    }
 //}
+
+/* #Preview {
+    let jeuTest = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+        gameLogo: "",
+        gameDescription: "Jeu de construction",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang",
+        gameMood: [.chill],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 60,
+        gameRating: 30
+    )
+
+    let lulu = User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "avatar",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill !"
+    )
+
+    let salonTest = Salon(
+        salonName: "Soirée Minecraft",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 5,
+        salonUsers: [lulu],
+        salonGame: jeuTest
+    )
+
+    return SocialDetailView(salon: salonTest)
+}*/
+

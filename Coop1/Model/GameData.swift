@@ -49,64 +49,35 @@ func addGames(contextgame: ModelContext) {
     if !existingGames.isEmpty {
         return
     }
-    
-    // Liste 50 jeux
-    let initialGames: [Game] = [
-        Game(
-            gameName: "GTA6",
-            gamePlatforms: [.ps5, .xboxseries],
-            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
-            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
-            gameDescription: "Explorez l'État ensoleillé de Leonida et les rues vibrantes de Vice City dans un monde ouvert plus vivant que jamais. Entre braquages audacieux, courses-poursuites effrénées et liberté totale, tracez votre propre chemin dans la ville.",
-            gameGenres: [.adventure],
-            gameReleaseYear: 2026,
-            gameStudio: "Rockstar Games",
-            gameMood: [.immersive, .fun],
-            gameMultiOrSolo: [.solo, .multi],
-            gameEstimatedTime: 90,
-            gameRating: 10
-        ),
-        Game(
-            gameName: "Baldur's Gate 3",
-            gamePlatforms: [.ps5, .xboxseries, .pc],
-            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
-            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar3n2t.jpg",
-            gameDescription: "Rassemblez votre groupe d'aventuriers dans les Royaumes Oubliés et vivez une épopée RPG d'une liberté rare. Chaque dialogue, jet de dé et combat tactique ouvre des possibilités inattendues, en solo comme en coopération.",
-            gameGenres: [.rpg, .narative],
-            gameReleaseYear: 2023,
-            gameStudio: "Larian Studios",
-            gameMood: [.immersive, .challenge],
-            gameMultiOrSolo: [.solo, .multi],
-            gameEstimatedTime: 90,
-            gameRating: 9
-        ),
-        Game(
-            gameName: "Zelda: Tears of the Kingdom",
-            gamePlatforms: [.nintendoswitch1],
-            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
-            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar3m45.jpg",
-            gameDescription: "Explorez les terres d'Hyrule, les îles flottant dans les cieux et les mystérieuses profondeurs souterraines. Grâce à vos nouveaux pouvoirs, assemblez vos propres véhicules et trouvez des solutions créatives à chaque obstacle.",
-            gameGenres: [.adventure, .enigma],
-            gameReleaseYear: 2023,
-            gameStudio: "Nintendo",
-            gameMood: [.immersive, .fun],
-            gameMultiOrSolo: [.solo],
-            gameEstimatedTime: 90,
-            gameRating: 9
-        ),
-        Game(
-            gameName: "Red Dead Redemption 2",
-            gamePlatforms: [.ps4, .xboxone, .pc],
-            gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
-            gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/l0kjrldascktx2kzqhbi.jpg",
-            gameDescription: "Vivez la fin de l'ère des hors-la-loi dans l'Amérique de 1899 aux côtés d'Arthur Morgan et de la bande de Van der Linde. Entre chevauchées grandioses, braquages et rencontres mémorables, chaque détail rend ce monde saisissant.",
-            gameGenres: [.adventure, .narative],
-            gameReleaseYear: 2018,
-            gameStudio: "Rockstar Games",
-            gameMood: [.immersive, .chill],
-            gameMultiOrSolo: [.solo, .multi],
-            gameEstimatedTime: 90,
-            gameRating: 9
+
+    let overwatch = Game(
+        gameName: "Overwatch 2",
+        gamePlatforms: [.ps5, .pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+        gameLogo: "",
+        gameDescription: "Jeu de tir en équipe rapide.",
+        gameGenres: [.fps],
+        gameReleaseYear: 2022,
+        gameStudio: "Blizzard Entertainment",
+        gameMood: [.challenge, .fun],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 45,
+        gameRating: 30
+    )
+
+    let stardewValley = Game(
+        gameName: "Stardew Valley",
+        gamePlatforms: [.ps4, .xboxone, .nintendoswitch1, .pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
+        gameLogo: "",
+        gameDescription: "Gestion de ferme paisible, pêche, exploration de mines et vie de village.",
+        gameGenres: [.rpg, .adventure],
+        gameReleaseYear: 2016,
+        gameStudio: "ConcernedApe",
+        gameMood: [.fun, .immersive],
+        gameMultiOrSolo: [.solo, .multi],
+        gameEstimatedTime: 30,
+        gameRating: 30
         )
         ]
     

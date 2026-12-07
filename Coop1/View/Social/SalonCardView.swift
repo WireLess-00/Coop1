@@ -115,15 +115,15 @@ struct SalonCardView: View {
         gameName: "Minecraft",
         gamePlatforms: [.ps5, .ps4, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
-        gameLogo: "https://images.igdb.com/igdb/image/upload/t_1080p/ar6w51.jpg",
-        gameDescription: "Jeu de construction et d'aventure.",
+        gameLogo: "",
+        gameDescription: "Jeu de construction",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
-        gameStudio: "Mojang Studios",
-        gameMood: [.fun, .chill],
-        gameMultiOrSolo: [.solo, .multi],
-        gameEstimatedTime: 90,
-        gameRating: 10
+        gameStudio: "Mojang",
+        gameMood: [.chill],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 60,
+        gameRating: 30
     )
 
     let user = User(
