@@ -79,13 +79,41 @@ func addGames(contextgame: ModelContext) {
         gameEstimatedTime: 30,
         gameRating: 30
         )
-        ]
-    
-    // Insère chaque jeu créé dans le contexte SwiftData
-      for game in initialGames {
-          contextgame.insert(game)
-      }
 
-      // Enregistre dans Swift Data
-      try? contextgame.save()
+    let rocketLeague = Game(
+        gameName: "Rocket League",
+        gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+        gameLogo: "",
+        gameDescription: "Matches de football arcade ultra-rapides au volant de voitures propulsées.",
+        gameGenres: [.partygame],
+        gameReleaseYear: 2015,
+        gameStudio: "Psyonix",
+        gameMood: [.fun, .challenge],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 20,
+        gameRating: 30
+        )
+    
+    let minecraft = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.ps5, .ps4, .xboxseries, .xboxone, .nintendoswitch1, .pc],
+        gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+        gameLogo: "",
+        gameDescription: "Jeu bac à sable de construction et de survie dans un monde entièrement composé de blocs.",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang Studios",
+        gameMood: [.fun, .chill],
+        gameMultiOrSolo: [.solo, .multi],
+        gameEstimatedTime: 90,
+        gameRating: 30
+    )
+    // On insère chaque jeu créé dans le contexte SwiftData
+    contextgame.insert(overwatch)
+    contextgame.insert(stardewValley)
+    contextgame.insert(rocketLeague)
+    contextgame.insert(minecraft)
+    
+    try? contextgame.save()
 }
