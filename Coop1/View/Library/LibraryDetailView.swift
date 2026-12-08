@@ -16,11 +16,26 @@ struct LibraryDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(game.gameName)
                     .font(.title.bold())
+                    .foregroundStyle(.darkwhite)
                 Text(game.gameDescription)
+                    .foregroundStyle(.darkwhite)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
-        .navigationTitle(game.gameName)
+        .background(Color.bg.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                HStack {
+                    Text(game.gameName)
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(.darkwhite)
+                    Spacer()
+                }
+                .padding(.trailing, 150)
+            }
+        }
     }
 }
 

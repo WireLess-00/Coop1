@@ -1,3 +1,10 @@
+//
+//  UserData.swift
+//  Coop1
+//
+//  Created by Apprenant 102 on 30/11/2026.
+//
+
 import Foundation
 import SwiftData
 
@@ -10,18 +17,20 @@ final class User: Identifiable {
     var userAvatar: String
     var userIsConnected: Bool
     var userGames: [Game]
+    var userConnectedGame: [Game]
     var userFriends: [User]
     var userTitle: [Title]
     var userEndorse: Int
     var userBio: String
     
-    init(userMail: String, userPseudo: String, userPassword: String, userAvatar: String, userIsConnected: Bool, userGames: [Game], userFriends: [User], userTitle: [Title], userEndorse: Int, userBio: String) {
+    init(userMail: String, userPseudo: String, userPassword: String, userAvatar: String, userIsConnected: Bool, userGames: [Game], userConnectedGame: [Game] = [], userFriends: [User], userTitle: [Title], userEndorse: Int, userBio: String) {
         self.userMail = userMail
         self.userPseudo = userPseudo
         self.userPassword = userPassword
         self.userAvatar = userAvatar
         self.userIsConnected = userIsConnected
         self.userGames = userGames
+        self.userConnectedGame = userConnectedGame
         self.userFriends = userFriends
         self.userTitle = userTitle
         self.userEndorse = userEndorse
@@ -29,7 +38,6 @@ final class User: Identifiable {
     }
 }
 
-// Tes users par défaut
 let audrey = User(
     userMail: "audrey@mail.com",
     userPseudo: "audrey",
@@ -37,6 +45,7 @@ let audrey = User(
     userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
     userIsConnected: false,
     userGames: [],
+    userConnectedGame: [],
     userFriends: [],
     userTitle: [.comp],
     userEndorse: 45,
@@ -50,6 +59,7 @@ let lulu = User(
     userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
     userIsConnected: false,
     userGames: [],
+    userConnectedGame: [],
     userFriends: [],
     userTitle: [.chill],
     userEndorse: 12,
@@ -63,6 +73,7 @@ let marjorie = User(
     userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
     userIsConnected: false,
     userGames: [],
+    userConnectedGame: [],
     userFriends: [],
     userTitle: [.mentor],
     userEndorse: 89,
@@ -76,6 +87,7 @@ let ben = User(
     userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
     userIsConnected: false,
     userGames: [],
+    userConnectedGame: [],
     userFriends: [],
     userTitle: [.comp],
     userEndorse: -5,
