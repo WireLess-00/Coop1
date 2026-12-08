@@ -229,9 +229,60 @@ struct SocialView: View {
 }
 
 #Preview {
-    SocialView()
-        .modelContainer(
-            for: [Salon.self, Game.self, User.self],
-            inMemory: true
-        )
+    let schema = Schema([
+        Salon.self,
+        Game.self,
+        User.self
+    ])
+
+    let configuration = ModelConfiguration(
+        isStoredInMemoryOnly: true
+    )
+
+    let container = try! ModelContainer(
+        for: schema,
+        configurations: [configuration]
+    )
+
+    let minecraft = Game(
+        gameName: "Minecraft",
+        gamePlatforms: [.pc],
+        gameImage: "minecraft",
+        gameLogo: ",",
+        gameDescription: "Jeu de construction",
+        gameGenres: [.adventure],
+        gameReleaseYear: 2011,
+        gameStudio: "Mojang",
+        gameMood: [.chill],
+        gameMultiOrSolo: [.multi],
+        gameEstimatedTime: 60,
+        gameRating: 10
+    )
+
+    let lulu = User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "avatar",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill !"
+    )
+
+    let salonMinecraft = Salon(
+        salonName: "Soirée Minecraft",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 2,
+        salonUsers: [lulu],
+        salonGame: minecraft
+    )
+
+    container.mainContext.insert(salonMinecraft)
+
+    return SocialView()
+        .modelContainer(container)
 }
