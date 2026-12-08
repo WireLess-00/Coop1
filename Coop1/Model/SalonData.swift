@@ -10,17 +10,24 @@ import SwiftData
 
 @Model
 final class Salon: Identifiable {
+    
     var salonID = UUID()
     var salonName: String
     var salonLanguage: String
     var salonMood: String
     var salonMaxPlayers: Int
-    //participants du salon
+    
+    //Participants du salon
     var salonUsers: [User]
-    //créateur du salon
+    
+    //Créateur du salon
     var salonCreator: User
-    //jeu associé au salon
+    
+    //Jeu associé au salon
     var salonGame: Game
+    
+    //Stockage des id des users dans chaque salon sinon probleme de multi salon
+    var salonUserIDs: [UUID] = []
     
     init (
         salonName: String,
@@ -38,11 +45,14 @@ final class Salon: Identifiable {
         self.salonUsers = salonUsers
         self.salonCreator = salonCreator
         self.salonGame = salonGame
+        
+        // Initialisation des identifiants des participants
+        self.salonUserIDs = salonUsers.map { $0.userId }
     }
     
     //Variable calculée nombre de places restantes
     var placesDisponibles: Int {
-        max(0, salonMaxPlayers - salonUsers.count)
+        max(0, salonMaxPlayers - salonUserIDs.count)
         //on évite les nombres négatifs
     }
     
@@ -52,8 +62,6 @@ final class Salon: Identifiable {
         //le salon est open si et seulement si le salon n'est pas vide (pas possible faut bien que qqn l'ait créer) et qu'il reste de la place
     }
 }
-
-//Création des salons de démonstrations
 
 func addSalons(context: ModelContext) {
 
@@ -66,59 +74,77 @@ func addSalons(context: ModelContext) {
     // Vérifier si des salons existent déjà
     let salonsExistants = (try? context.fetch(FetchDescriptor<Salon>())) ?? []
 
-    if !salonsExistants.isEmpty {
+    guard salonsExistants.isEmpty else {
+        print("Les salons existent déjà")
         return
     }
 
-    // Récupérer les jeux et utilisateurs nécessaires
-    guard let overwatch = jeux.first(where: { $0.gameName == "Overwatch 2" }),
-       let stardew = jeux.first(where: { $0.gameName == "Stardew Valley" }),
-       
-       let lulu = users.first(where: { $0.userPseudo == "Lulubellule" }),
-       let audrey = users.first(where: { $0.userPseudo == "audrey" }),
-       let marjorie = users.first(where: { $0.userPseudo == "marjorie" })
-            else {
-        print("Erreur: il manque un jeu ou un utilisateur")
+    // Récupérer les jeux nécessaires
+    guard
+        let overwatch = jeux.first(where: { $0.gameName == "Overwatch" }),
+        let stardew = jeux.first(where: { $0.gameName == "Stardew Valley" })
+    else {
+        print("Erreur : jeu manquant")
         return
     }
-        
-        // Création des salons
-        let salon1 = Salon(
-            salonName: "Vient papoter de nos crush :)",
-            salonLanguage: "Anglais",
-            salonMood: "Chill",
-            salonMaxPlayers: 8,
-            salonUsers: [ben],
-            salonCreator: ben,
-            salonGame: stardew
-        )
-        
-        let salon3 = Salon(
-            salonName: "Emeraude/Diams player",
-            salonLanguage: "Français",
-            salonMood: "Compétitif",
-            salonMaxPlayers: 5,
-            salonUsers: [lulu, audrey, marjorie],
-            salonCreator: lulu,
-            salonGame: overwatch
-        )
-        
-        // Insertion des salons
-        context.insert(salon1)
-        context.insert(salon3)
-        
-        // Sauvegarde
+
+    // Récupérer les utilisateurs nécessaires
+    guard
+        let lulu = users.first(where: { $0.userPseudo == "Lulubellule" }),
+        let audrey = users.first(where: { $0.userPseudo == "audrey" }),
+        let marjorie = users.first(where: { $0.userPseudo == "marjorie" }),
+        let ben = users.first(where: { $0.userPseudo == "ben" })
+    else {
+        print("Erreur : utilisateur manquant")
+        print("Utilisateurs trouvés :", users.map { $0.userPseudo })
+        return
+    }
+
+    // Création du premier salon
+    let salon1 = Salon(
+        salonName: "Let's talk about our crushes :)",
+        salonLanguage: "Anglais",
+        salonMood: "Chill",
+        salonMaxPlayers: 8,
+        salonUsers: [ben],
+        salonCreator: ben,
+        salonGame: stardew
+    )
+
+    // Création du deuxième salon
+    let salon3 = Salon(
+        salonName: "Emeraude/Diams player",
+        salonLanguage: "Français",
+        salonMood: "Compétitif",
+        salonMaxPlayers: 5,
+        salonUsers: [lulu, audrey, marjorie],
+        salonCreator: lulu,
+        salonGame: overwatch
+    )
+
+    // Les UUID sont déjà initialisés dans l'init de Salon
+    // grâce à salonUsers.map { $0.userId }
+
+    context.insert(salon1)
+    context.insert(salon3)
+
+    // Sauvegarde
     do {
-            try context.save()
-            print("SALONS ENREGISTRÉS :",
-                  (try? context.fetch(FetchDescriptor<Salon>()))?.count ?? 0)
-        } catch {
-            print("ERREUR DE SAUVEGARDE :", error)
-        }
+        try context.save()
+
+        print("SALONS ENREGISTRÉS :",
+              (try? context.fetch(FetchDescriptor<Salon>()))?.count ?? 0)
+
+        print("JOUEURS SALON 1 :", salon1.salonUserIDs)
+        print("JOUEURS SALON 2 :", salon3.salonUserIDs)
+
+    } catch {
+        print("ERREUR DE SAUVEGARDE :", error)
+    }
 }
 
-//Func pour la création d'un salon par un utilisateur
 
+//Func pour la création d'un salon par un utilisateur
 func creerSalon (
     salonName: String,
     salonLanguage: String,
@@ -131,6 +157,9 @@ func creerSalon (
     
     //Création d'une instance de salon
     let newSalon = Salon(salonName: salonName, salonLanguage: salonLanguage, salonMood: salonMood, salonMaxPlayers: salonMaxPlayers, salonUsers: [salonCreator], salonCreator: salonCreator, salonGame: salonGame)
+    
+    //Initialisation de la liste des identifiants
+    newSalon.salonUserIDs = [salonCreator.userId]
     
     //Insertion swiftdata
     context.insert(newSalon)
@@ -146,27 +175,46 @@ func creerSalon (
     }
 }
 
-//Func pour rejoindre un salon qui existe déjà
-
 func joinSalon(
-    
     salon: Salon,
     utilisateur: User,
     context: ModelContext
 ) {
-    // Vérifie que l'utilisateur n'est pas déjà dans le salon
-    if salon.salonUsers.contains(where: { $0.userId == utilisateur.userId }) {
+
+    guard !salon.salonUserIDs.contains(utilisateur.userId) else {
+        print("Utilisateur déjà présent")
         return
     }
 
-    // Vérifie qu'il reste de la place
-    if salon.placesDisponibles <= 0 {
+    guard salon.placesDisponibles > 0 else {
+        print("Salon complet")
         return
     }
 
-    // Ajoute l'utilisateur à la liste des participants
-    salon.salonUsers.append(utilisateur)
+    salon.salonUserIDs.append(utilisateur.userId)
 
-    // Sauvegarde les modifications dans SwiftData
-    try? context.save()
+    do {
+        try context.save()
+        print("Utilisateur ajouté :", utilisateur.userPseudo)
+    } catch {
+        print("Erreur :", error)
+    }
+}
+
+func leaveSalon(
+    salon: Salon,
+    utilisateur: User,
+    context: ModelContext
+) {
+
+    salon.salonUserIDs.removeAll {
+        $0 == utilisateur.userId
+    }
+
+    do {
+        try context.save()
+        print("Utilisateur retiré :", utilisateur.userPseudo)
+    } catch {
+        print("Erreur :", error)
+    }
 }

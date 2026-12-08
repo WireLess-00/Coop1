@@ -12,6 +12,25 @@ struct SalonCardView: View {
     
     var salon: Salon
     
+    @Query private var utilisateurs: [User]
+    var joueursDuSalon: [User] {
+        salon.salonUserIDs.compactMap { id in
+            utilisateurs.first(where: { $0.userId == id })
+        }
+    }
+    
+    //Vérifier la langue du salon
+    var isFrench: Bool {
+        
+        //On recup la langue du salon sélectionné
+        let langue = salon.salonLanguage
+            .trimmingCharacters(in: .whitespacesAndNewlines) //Supprime les espaces inutiles
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "fr_FR")) //Ignore les acccents et les différences entre maj et min
+        
+        return langue == "francais"
+        //Renvoie true si c'est français
+    }
+    
     var body: some View {
         
         VStack (alignment: .leading, spacing: 4) {
@@ -26,7 +45,7 @@ struct SalonCardView: View {
                 
                 Spacer(minLength: 8)
                 
-                Text(salon.isOpen ? "Ouvert" : "Fermé")
+                Text(salon.isOpen ? (isFrench ? "Ouvert" : "Open") : (isFrench ? "Fermé" : "Closed"))
                     .font(.caption)
                     .padding(.horizontal)
                     .background(salon.isOpen ? Color.green.opacity(0.25) : Color.red.opacity(0.25))
@@ -60,7 +79,7 @@ struct SalonCardView: View {
                         .foregroundStyle(.bg)
                         .lineLimit(1)
                     
-                    Text("\(salon.salonLanguage) - \(salon.salonMood) - Créé par \(salon.salonCreator.userPseudo)")
+                    Text(isFrench ? "\(salon.salonLanguage) - \(salon.salonMood) - Créé par \(salon.salonCreator.userPseudo)" : "\(salon.salonLanguage) - \(salon.salonMood) - Created by \(salon.salonCreator.userPseudo)")
                         .font(.caption2)
                         .foregroundStyle(.bg)
                         .lineLimit(2)
@@ -71,14 +90,14 @@ struct SalonCardView: View {
             
             HStack {
                 
-                Text("\(salon.salonUsers.count) / \(salon.salonMaxPlayers) Joueurs")
+                Text("\(joueursDuSalon.count) / \(salon.salonMaxPlayers) " + (isFrench ? "Joueurs" : "Players"))
                     .font(.caption2)
                     .foregroundStyle(.bg)
                     .bold()
                 
                 Spacer()
                 
-                Text("\(salon.placesDisponibles) places disponibles")
+                Text("\(salon.placesDisponibles) " + (isFrench ? "places disponibles" : "spots available"))
                     .font(.caption2)
                     .foregroundStyle(.bg)
                 
@@ -86,7 +105,7 @@ struct SalonCardView: View {
             
             //barre de progress
             ProgressView(
-                value: Double(salon.salonUsers.count),
+                value: Double(joueursDuSalon.count),
                 total: Double(max(1, salon.salonMaxPlayers))
             )
             .tint(.darkpurple)
@@ -97,7 +116,7 @@ struct SalonCardView: View {
                     
                 } label: {
                 
-                Text("Rejoindre")
+                    Text(isFrench ? "Rejoindre" : "Join")
                     .font(.headline)
                     .foregroundStyle(.darkwhite)
                     .frame(maxWidth: .infinity)

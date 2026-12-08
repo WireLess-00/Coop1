@@ -27,6 +27,14 @@ struct SocialDetailView: View {
     //Récupérer donnée du salon sélectionné
     var salon: Salon
     
+    @Query private var utilisateurs: [User]
+
+    var joueursDuSalon: [User] {
+        salon.salonUserIDs.compactMap { id in
+            utilisateurs.first(where: { $0.userId == id })
+        }
+    }
+    
     //Bouton personnalisé de retour vers le lobby pour qu'il s'affiche a sa gauche
     @Environment(\.dismiss) private var dismiss
     
@@ -67,7 +75,7 @@ struct SocialDetailView: View {
                                 
                                 //bouton pour retourner vers la page salon différente de navstack
                                 Button {
-                                    
+
                                     dismiss()
                                     
                                 } label: {
@@ -106,7 +114,7 @@ struct SocialDetailView: View {
                                     HStack (spacing: 4){
                                         
                                         //Affichage de 3 avatars, préfix pose la limite d'affichage
-                                        ForEach(salon.salonUsers.prefix(3), id: \.userId) { user in
+                                        ForEach(joueursDuSalon.prefix(3), id: \.userId) { user in
                                             
                                             Group {
                                                 
@@ -120,6 +128,8 @@ struct SocialDetailView: View {
                                                     } placeholder: {
                                                         
                                                         Image(systemName: "person.fill")
+                                                            .resizable()
+                                                            .scaledToFit()
                                                             .foregroundStyle(.darkpurple)
                                                         
                                                     }
@@ -127,9 +137,10 @@ struct SocialDetailView: View {
                                                 } else {
                                                     
                                                     //Si l'avatar n'est pas une URL on affiche l'avatar enregistré en locale
-                                                    Image(user.userAvatar)
+                                                    Image(systemName: user.userAvatar.isEmpty ? "person.fill" : user.userAvatar)
                                                         .resizable()
-                                                        .scaledToFill()
+                                                        .scaledToFit()
+                                                        .foregroundStyle(.darkpurple)
                                                     
                                                 }
                                                 
@@ -142,10 +153,10 @@ struct SocialDetailView: View {
                                         }//Fin de mon foreach
                                         
                                         //Vérifie si le salon contient plus de trois utilisateurs
-                                        if salon.salonUsers.count > 3 {
+                                        if joueursDuSalon.count > 3 {
                                             
                                             //Calcule le nombre d'utilisateurs présents non affichés
-                                            Text("+\(salon.salonUsers.count - 3)")
+                                            Text("+\(joueursDuSalon.count - 3)")
                                                 .font(.system(size: 10, weight: .bold))
                                                 .foregroundStyle(.darkwhite)
                                                 .frame(width: 20, height: 20)
@@ -176,7 +187,40 @@ struct SocialDetailView: View {
                                         .padding(.trailing, 8)
                                     
                                 }
+                                
+                                Menu {
+                                    
+                                    //Bouton poubelle : quitte définitivement le salon
+                                    Button (role: .destructive) {
+                                        
+                                        if let utilisateur = utilisateursConnectes.first {
+                                            
+                                            leaveSalon(
+                                                salon: salon,
+                                                utilisateur: utilisateur,
+                                                context: context
+                                            )
+                                            
+                                            dismiss()
+                                            
+                                        }
+                                        
+                                    } label: {
+                                        
+                                        Label(isFrench ? "Quitter le salon" : "Leave the room", systemImage: "trash")
+                                        
+                                    }
+                                } label: {
+                                    
+                                        Image(systemName: "ellipsis")
+                                            .font(.title3)
+                                            .foregroundStyle(.darkpurple)
+                                            .padding(6)
+                                        
+                                    }
+                                
                             }
+                            
                         }//Fin de mon entete
                         
                     }//Fin de ma vstack
@@ -253,7 +297,7 @@ struct SocialDetailView: View {
                         ForEach(messages) { message in
                             
                             //Compare l'identifiant de l'auteur du message avec celui de l'utilisateur connecté dans le salon, si c'est identique c'est aligné a droite sinon aligné à gauche
-                            VStack(alignment: message.user.userId == salon.salonUsers.first(where: { $0.userIsConnected })?.userId ? .trailing : .leading, spacing: 4) {
+                            VStack(alignment: message.user.userId == joueursDuSalon.first(where: { $0.userIsConnected })?.userId ? .trailing : .leading, spacing: 4) {
                                 
                                 //Affiche le pseudo de la personne qui parle en maj
                                 Text(message.user.userPseudo.uppercased())
@@ -269,7 +313,7 @@ struct SocialDetailView: View {
                                     .shadow(color: .darkpurple, radius: 8, y: 5)
                                 
                             }
-                            .frame(maxWidth: .infinity, alignment: message.user.userId == salon.salonUsers.first(where: { $0.userIsConnected })?.userId ? .trailing : .leading)
+                            .frame(maxWidth: .infinity, alignment: message.user.userId == joueursDuSalon.first(where: { $0.userIsConnected })?.userId ? .trailing : .leading)
                             //Aligne les bulles en fonction de qui parle
                             
                         }
@@ -298,7 +342,7 @@ struct SocialDetailView: View {
                         
                         //On cherche l'user connecté dans le salon et on vérifie que le message n'est pas vide
                         if let utilisateurConnecte = utilisateursConnectes.first,
-                           salon.salonUsers.contains(where: { $0.userId == utilisateurConnecte.userId }),
+                           joueursDuSalon.contains(where: { $0.userId == utilisateurConnecte.userId }),
                            !texte.isEmpty {
                             
                             //Ajouter son message et on associe le texte à l'utilisateur qui vient de l'envoyer
@@ -308,7 +352,7 @@ struct SocialDetailView: View {
                             messageText = ""
                             
                             //Faire parler les autres utilisateurs (bon c'est pas connecté à ce qu'ils écrivent c'est du brut mais pour cet effet d'échange)
-                            for autreMembre in salon.salonUsers where autreMembre.userId != utilisateurConnecte.userId {
+                            for autreMembre in joueursDuSalon where autreMembre.userId != utilisateurConnecte.userId {
 
                                 var reponse = ""
 
@@ -391,10 +435,10 @@ struct SocialDetailView: View {
             
         }//Fin de ma zstack
         .task {
-        // Récupère l'utilisateur connecté
-        if let utilisateur = utilisateursConnectes.first {
+            guard let utilisateur = utilisateursConnectes.first else {
+                return
+            }
 
-            // Ajoute cet utilisateur au salon
             joinSalon(
                 salon: salon,
                 utilisateur: utilisateur,
@@ -402,7 +446,6 @@ struct SocialDetailView: View {
             )
         }
     }
-}
 }
 
 #Preview {
