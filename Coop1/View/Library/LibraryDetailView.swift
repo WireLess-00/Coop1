@@ -6,24 +6,42 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct LibraryDetailView: View {
-    var body: some View {
-        ZStack {
-                    Color.black.ignoresSafeArea()
+    let game: Game
 
-                    AsyncImage(url: URL(string: "https://cdn2.steamgriddb.com/logo/102b8a9760b12733e92d33d1a7d3b797.png")) { image in
-                        image
-                            .resizable()
-                            .scaledToFit()
-                    } placeholder: {
-                        ProgressView()
-                            .tint(.white)
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(game.gameName)
+                    .font(.title.bold())
+                Text(game.gameDescription)
             }
+            .padding()
         }
+        .navigationTitle(game.gameName)
     }
 }
 
 #Preview {
-    LibraryDetailView()
+    NavigationStack {
+        LibraryDetailView(
+            game: Game(
+                gameName: "Minecraft",
+                gamePlatforms: [.pc, .ps5],
+                gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+                gameLogo: "",
+                gameDescription: "Jeu bac à sable de construction et de survie.",
+                gameGenres: [.adventure],
+                gameReleaseYear: 2011,
+                gameStudio: "Mojang Studios",
+                gameMood: [.fun, .chill],
+                gameMultiOrSolo: [.solo, .multi],
+                gameEstimatedTime: 90,
+                gameRating: 9
+            )
+        )
+        .modelContainer(for: Game.self, inMemory: true)
+    }
 }
