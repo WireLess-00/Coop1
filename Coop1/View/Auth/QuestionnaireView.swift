@@ -1,10 +1,3 @@
-//
-//  QuestionnaireView.swift
-//  Coop1
-//
-//  Created by apprenant84 on 04/12/2026.
-//
-
 import SwiftUI
 
 struct QuestionnaireView: View {
@@ -15,26 +8,37 @@ struct QuestionnaireView: View {
             Color.bg
                 .ignoresSafeArea()
             
-            VStack(spacing: 20) {
-                Text("Questionnaire")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundColor(.darkwhite)
-                    .padding(.top, 40)
-                
+            VStack {
                 Spacer()
                 
-                Text("Page vide pour l'instant")
-                    .foregroundColor(.gray)
-                
-                Spacer()
-                
-                Button("Passer") {
-                    dismiss()
+                VStack(spacing: 20) {
+                    Text("Questionnaire")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundColor(.black)
+                        .padding(.top, 24)
+                    
+                    Text("Page vide pour l'instant")
+                        .font(.system(size: 15))
+                        .foregroundColor(.black.opacity(0.6))
+                        .padding(.vertical, 40)
+                    
+                    Button("Passer") {
+                        dismiss()
+                    }
+                    .buttonStyle(PurpleButtonStyle())
+                    .padding(.bottom, 24)
                 }
-                .buttonStyle(PurpleButtonStyle())
-                .padding(.bottom, 30)
+                .background(Color.darkwhite)
+                .cornerRadius(20)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.darkpurple, lineWidth: 3)
+                )
+                .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
+                .padding(.horizontal, 28)
+                
+                Spacer()
             }
-            .padding()
         }
     }
 }
