@@ -423,7 +423,7 @@ struct SocialDetailView: View {
         gameMood: [.chill],
         gameMultiOrSolo: [.multi],
         gameEstimatedTime: 60,
-        gameRating: 30
+        gameRating: 10
     )
 
     let lulu = User(
