@@ -21,8 +21,10 @@ struct SalonCardView: View {
                 Text(salon.salonName)
                     .font(.headline)
                     .foregroundStyle(.bg)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
                 
-                Spacer()
+                Spacer(minLength: 8)
                 
                 Text(salon.isOpen ? "Ouvert" : "Fermé")
                     .font(.caption)
@@ -37,27 +39,31 @@ struct SalonCardView: View {
                 
                 //Coucou Lucie je t'ai justes mise ton image en mode Async car j'ai changer le DataGameimage en URL <3
                 //J'ai aussi mise dans ta préview L'URL Du Jeu
-                AsyncImage(url: salon.salonGame.gameImage) { image in
+                AsyncImage(url: salon.salonGame.gameLogo) { image in
                     image
                         .resizable()
-                        .scaledToFill()
+                        .scaledToFit()
                 } placeholder: {
                     Image(systemName: "gamecontroller.fill")
+                        .resizable()
+                        .scaledToFit()
                         .foregroundStyle(.darkpurple)
+                        .padding(8)
                 }
-                .frame(width: 60, height: 60)
-                .background(Color.white)
+                .frame(width: 50, height: 40)
                 .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 12))
                 
                 VStack (alignment: .leading, spacing: 4) {
                     
                     Text(salon.salonGame.gameName)
                         .font(.subheadline)
                         .foregroundStyle(.bg)
+                        .lineLimit(1)
                     
                     Text("\(salon.salonLanguage) - \(salon.salonMood) - Créé par \(salon.salonCreator.userPseudo)")
                         .font(.caption2)
+                        .foregroundStyle(.bg)
+                        .lineLimit(2)
                     
                 }//fin de vstack descrip
                 
@@ -67,12 +73,14 @@ struct SalonCardView: View {
                 
                 Text("\(salon.salonUsers.count) / \(salon.salonMaxPlayers) Joueurs")
                     .font(.caption2)
+                    .foregroundStyle(.bg)
                     .bold()
                 
                 Spacer()
                 
                 Text("\(salon.placesDisponibles) places disponibles")
                     .font(.caption2)
+                    .foregroundStyle(.bg)
                 
             }//fin de hstack joueurs
             
@@ -83,30 +91,31 @@ struct SalonCardView: View {
             )
             .tint(.darkpurple)
                 
-//                NavigationLink {
-//                    
-//                    SocialDetailView(salon: salon)
-//                    
-//                } label: {
-//                
-//                Text("Rejoindre")
-//                    .font(.headline)
-//                    .foregroundStyle(.darkwhite)
-//                    .frame(maxWidth: .infinity)
-//                    .padding(.vertical, 4)
-//                    .background(Color.darkpurple)
-//                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                NavigationLink {
+                    
+                    SocialDetailView(salon: salon)
+                    
+                } label: {
                 
-//            }
-//            .disabled(!salon.isOpen)
-//            .opacity(salon.isOpen ? 1 : 0.5)
-//            .padding(.top, 5)
+                Text("Rejoindre")
+                    .font(.headline)
+                    .foregroundStyle(.darkwhite)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(Color.darkpurple)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                
+            }
+            .disabled(!salon.isOpen)
+            .opacity(salon.isOpen ? 1 : 0.5)
+            .padding(.top, 6)
             
         }//fin de ma vstack card
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.darkwhite)
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        
     }
 }
 
@@ -115,8 +124,8 @@ struct SalonCardView: View {
         gameName: "Minecraft",
         gamePlatforms: [.ps5, .ps4, .pc],
         gameImage: "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
-        gameLogo: "",
-        gameDescription: "Jeu de construction",
+        gameLogo: "https://cdn2.steamgriddb.com/logo/102b8a9760b12733e92d33d1a7d3b797.png",
+        gameDescription: "Jeu de tir en équipe rapide.",
         gameGenres: [.adventure],
         gameReleaseYear: 2011,
         gameStudio: "Mojang",
