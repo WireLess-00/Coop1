@@ -132,9 +132,6 @@ struct SignUpView: View {
                 Spacer()
             }
         }
-        .fullScreenCover(isPresented: $showQuestionnaire) {
-            QuestionnaireView()
-        }
     }
     
     private func signUp() {

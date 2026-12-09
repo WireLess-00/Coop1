@@ -44,6 +44,7 @@ struct RootView: View {
                 marjorie.userFriends = [audrey, lulu]
                 audrey.userFriends = [marjorie]
                 lulu.userFriends = [marjorie]
+                ben.userFriends = []
                 
                 // Récupère tous les jeux dans SwiftData
                 let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
