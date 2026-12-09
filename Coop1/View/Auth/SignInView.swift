@@ -85,13 +85,11 @@ struct SignInView: View {
                     }
                     .padding(.bottom, 24)
                 }
-                .background(Color.darkwhite)
-                .cornerRadius(20)
-                .overlay(
+                .background(
                     RoundedRectangle(cornerRadius: 20)
-                        .stroke(Color.darkpurple, lineWidth: 3)
+                        .fill(Color(.darkwhite))
+                        .shadow(color: .darkpurple, radius: 2, y: 4)
                 )
-                .shadow(color: Color.darkpurple.opacity(0.5), radius: 12, x: 0, y: 6)
                 .padding(.horizontal, 28)
                 
                 Spacer()
