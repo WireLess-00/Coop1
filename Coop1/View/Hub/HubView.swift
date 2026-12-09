@@ -13,10 +13,18 @@ struct HubView: View {
     @Query private var games: [Game] // Jeux chargés dans SwiftData
     @Query(filter: #Predicate<User> { $0.userIsConnected == true })
     private var connectedUsers: [User] // Users connecté
+
+    // Bouton "Voir plus" trophées
+    @State private var showAllTrophies = false
     
     // Récupérer le user connecté
     var currentUser: User? {
         connectedUsers.first
+    }
+    
+    // Trophées à afficher
+    var hubTrophies: [Trophy] {
+        trophyList.filter { $0.showInHub }
     }
     
     var body: some View {
@@ -105,6 +113,48 @@ struct HubView: View {
                                 }
                             }
                         }
+                        
+                        // Trophées récents
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text("Trophées Récents")
+                                .font(.title2)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.darkwhite)
+
+                            // 3 premiers trophées
+                            ForEach(showAllTrophies ? hubTrophies : Array(hubTrophies.prefix(1))) { trophy in
+                                if let game = games.first(where: { $0.gameName == trophy.gameName }) {
+                                    NavigationLink {
+                                        LibraryDetailView(game: game)
+                                    } label: {
+                                        CardTrophyView(trophy: trophy)
+                                    }
+                                    .buttonStyle(.plain)
+                                } else {
+                                    CardTrophyView(trophy: trophy)
+                                }
+                            }
+                            // Bouton pour afficher plus
+                            if hubTrophies.count > 1 {
+                                HStack {
+                                    Spacer()
+                                    Button(showAllTrophies ? "Voir Moins" : "Voir Plus") {
+                                        showAllTrophies.toggle()
+                                    }
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 40)
+                                    .padding(.vertical, 12)
+                                    .background(Color.darkpurple, in: Capsule())
+                                    .overlay(Capsule().stroke(.white.opacity(0.3), lineWidth: 1))
+                                    .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                        .padding(.bottom)
+                        
                         Spacer()
                     }
                 }
