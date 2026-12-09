@@ -72,8 +72,7 @@ func addGames(contextgame: ModelContext) {
     // Si la liste n'est pas vide, ça veut dire que les jeux sont déjà là : on s'arrête pour éviter les doublons
     if !existingGames.isEmpty {
         return
-    }
-    
+}
 
     // Liste 55 jeux
     let initialGames: [Game] = [

@@ -13,20 +13,28 @@ struct HubView: View {
     @Query private var games: [Game] // Jeux chargés dans SwiftData
     @Query(filter: #Predicate<User> { $0.userIsConnected == true })
     private var connectedUsers: [User] // Users connecté
-    
+
+    // Bouton "Voir plus" trophées
+    @State private var showAllTrophies = false
+
     // Récupérer le user connecté
     var currentUser: User? {
         connectedUsers.first
     }
-    
+
+    // Trophées à afficher
+    var hubTrophies: [Trophy] {
+        trophyList.filter { $0.showInHub }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.bg
                     .ignoresSafeArea()
-                
+
                 ScrollView(.vertical, showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
                             Text("Hub")
                                 .font(.system(size: 35, weight: .bold))
@@ -53,7 +61,8 @@ struct HubView: View {
                                 }
                             }
                         }
-                        //News
+
+                        // News
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Nouveautés")
                                 .font(.title2)
@@ -77,10 +86,10 @@ struct HubView: View {
                                     }
                                 }
                                 .padding(.horizontal)
-                                .padding(.vertical, 12)
+                                .padding(.vertical, 6)
                             }
                         }
-                        
+
                         // Amis en jeu
                         if let user = currentUser {
                             VStack(alignment: .leading, spacing: 4) {
@@ -101,10 +110,55 @@ struct HubView: View {
                                         }
                                     }
                                     .padding(.horizontal)
-                                    .padding(.vertical, 12)
+                                    .padding(.vertical, 6)
                                 }
                             }
                         }
+
+                        // Trophées récents
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Trophées Récents")
+                                .font(.title2)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.darkwhite)
+
+                            // 3 premiers trophées
+                            ForEach(showAllTrophies ? hubTrophies : Array(hubTrophies.prefix(2))) { trophy in
+                                if let game = games.first(where: { $0.gameName == trophy.gameName }) {
+                                    NavigationLink {
+                                        LibraryDetailView(game: game)
+                                    } label: {
+                                        CardTrophyView(trophy: trophy)
+                                    }
+                                    .buttonStyle(.plain)
+                                } else {
+                                    CardTrophyView(trophy: trophy)
+                                }
+                            }
+
+                            // Bouton pour afficher plus
+                            if hubTrophies.count > 2 {
+                                HStack {
+                                    Spacer()
+                                    Button(showAllTrophies ? "Voir Moins" : "Voir Plus") {
+                                        withAnimation(.easeInOut(duration: 0.25)) {
+                                            showAllTrophies.toggle()
+                                        }
+                                    }
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 40)
+                                    .padding(.vertical, 8)
+                                    .background(Color.darkpurple, in: Capsule())
+                                    .overlay(Capsule().stroke(.white.opacity(0.3), lineWidth: 1))
+                                    .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                        .padding(.bottom)
+
                         Spacer()
                     }
                 }
@@ -116,17 +170,17 @@ struct HubView: View {
 #Preview {
     @Previewable @State var selectedTab = 0
     let container = try! ModelContainer(for: User.self, Game.self, configurations: .init(isStoredInMemoryOnly: true))
-    
+
     addGames(contextgame: container.mainContext)
     container.mainContext.insert(audrey)
     container.mainContext.insert(lulu)
     container.mainContext.insert(marjorie)
     container.mainContext.insert(ben)
-    
+
     let allGames = (try? container.mainContext.fetch(FetchDescriptor<Game>())) ?? []
 
     marjorie.userIsConnected = true
-    
+
     if allGames.count >= 3 {
         audrey.userConnectedGame = [allGames[0]]
         lulu.userConnectedGame = [allGames[0]]
