@@ -26,7 +26,6 @@ struct DiscoverResultView: View {
     }
     
     var body: some View {
-        NavigationStack {
             ZStack {
                 Color.bg
                     .ignoresSafeArea()
@@ -56,7 +55,11 @@ struct DiscoverResultView: View {
                                     ScrollView(.horizontal, showsIndicators: false) {
                                         HStack(spacing: 16) {
                                             ForEach(result.fromLibrary) { game in
-                                                GameCardResultView(game: game)
+                                                NavigationLink {
+                                                    LibraryDetailView(game: game)
+                                                } label: {
+                                                    GameCardResultView(game: game)
+                                                }
                                             }
                                         }
                                     }
@@ -85,7 +88,11 @@ struct DiscoverResultView: View {
                                     ScrollView(.horizontal, showsIndicators: false) {
                                         HStack(spacing: 16) {
                                             ForEach(result.toDiscover) { game in
-                                                GameCardResultView(game: game)
+                                                NavigationLink {
+                                                    LibraryDetailView(game: game)
+                                                } label: {
+                                                    GameCardResultView(game: game)
+                                                }
                                             }
                                         }
                                     }
@@ -98,22 +105,10 @@ struct DiscoverResultView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
                 }
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        HStack {
-                            Text("Tes résultats")
-                                .font(.system(size: 35, weight: .bold))
-                                .foregroundStyle(.darkwhite)
-                                .fixedSize(horizontal: true, vertical: false)
-                            
-                        }
-                        .padding(.trailing, 150)
-                    }
-                }
+                .navigationTitle("Tes résultats")
+                    .navigationBarTitleDisplayMode(.large)
                 
             }
-        }
         //
         
     }

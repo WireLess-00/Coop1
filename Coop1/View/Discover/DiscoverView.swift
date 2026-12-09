@@ -124,6 +124,7 @@ struct DiscoverView: View {
                                     .padding(.vertical, 12)
                                     .background(criteria.formIsComplete ? Color.darkpurple : Color.gray.opacity(0.4)) // grise le bouton quand il est désactivé
                                     .clipShape(RoundedRectangle(cornerRadius: 25))
+                                    .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
                                     Spacer()
                                 }
                                 }
