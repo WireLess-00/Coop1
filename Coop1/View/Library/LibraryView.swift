@@ -9,81 +9,197 @@ import SwiftUI
 import SwiftData
 
 struct LibraryView: View {
-    @Environment(\.modelContext) private var modelContext // Pour save
-    @Query private var allGames: [Game] // Tous les jeux disponibles dans la base
+    @Environment(\.modelContext) private var modelContext
+    @Query private var allGames: [Game]
     @Query(filter: #Predicate<User> { $0.userIsConnected == true })
-    private var connectedUsers: [User] // User connecté
+    private var connectedUsers: [User]
     @State private var selectedSection = 0 // 0 = "Mes jeux", 1 = "Tous les jeux"
+    @State private var searchText = ""
+    @State private var filterVM = LibraryFilterViewModel()
+
     private let columns = [
-        GridItem(.flexible()),
-        GridItem(.flexible())
+        GridItem(.flexible(), spacing: 16),
+        GridItem(.flexible(), spacing: 16)
     ]
 
     var body: some View {
-        let user = connectedUsers.first // L'utilisateur connecté
-        let userGames = user?.userGames ?? [] // Les jeux liés au user
-        let displayedGames = selectedSection == 0 ? userGames : allGames // Liste affichée selon l'onglet choisi
+        let user = connectedUsers.first
+        let userGames = user?.userGames ?? []
+        let baseGames = selectedSection == 0 ? userGames : allGames
+        let searchedGames = baseGames.filter { game in
+            searchText.isEmpty || game.gameName.localizedCaseInsensitiveContains(searchText)
+        }
+        let displayedGames = filterVM.filteredGames(searchedGames)
 
         NavigationStack {
-            VStack(spacing: 12) {
-                // Bibliothèque perso + le catalogue complet selection
-                Picker("Affichage", selection: $selectedSection) {
-                    Text("Mes jeux").tag(0)
-                    Text("Tous les jeux").tag(1)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
+            ZStack {
+                Color.bg
+                    .ignoresSafeArea()
 
-                ScrollView {
-                    LazyVGrid(columns: columns, spacing: 16) {
-                        ForEach(displayedGames) { game in
-                            // Vérifie si le jeu est déjà dans la liste perso du user
-                            let isInLibrary = userGames.contains { $0.id == game.id }
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack {
+                            Text("Bibliothèque")
+                                .font(.system(size: 35, weight: .bold))
+                                .foregroundStyle(.darkwhite)
 
-                            VStack(alignment: .leading, spacing: 8) {
-                                NavigationLink {
-                                    LibraryDetailView(game: game)
-                                } label: {
-                                    AsyncImage(url: game.gameImage) { image in
-                                        image
-                                            .resizable()
-                                            .scaledToFill()
-                                    } placeholder: {
-                                        ProgressView()
-                                    }
-                                    .frame(width: 150, height: 210)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                                }
-                                .buttonStyle(.plain)
+                            Spacer()
 
-                                Text(game.gameName)
-                                    .font(.subheadline.weight(.semibold))
-                                    .lineLimit(2)
-
-                                // Bouton pour ajouter ou retirer le jeu (Mes jeux)
-                                if let user {
-                                    Button(isInLibrary ? "Retirer" : "Ajouter") {
-                                        if isInLibrary {
-                                            // Retire le lien entre ce jeu et l'utilisateur
-                                            user.userGames.removeAll { $0.id == game.id }
+                            Menu {
+                                ForEach(LibrarySortOption.allCases, id: \.self) { option in
+                                    Button {
+                                        filterVM.sortOption = option
+                                    } label: {
+                                        if filterVM.sortOption == option {
+                                            Label(option.rawValue, systemImage: "checkmark")
                                         } else {
-                                            // Ajoute le jeu dans la liste perso de l'utilisateur
-                                            user.userGames.append(game)
+                                            Text(option.rawValue)
                                         }
-                                        // Sauvegarde le changement dans SwiftData
-                                        try? modelContext.save()
                                     }
-                                    .buttonStyle(.borderedProminent)
-                                    .tint(isInLibrary ? .red : .blue)
-                                    .controlSize(.small)
                                 }
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "arrow.up.arrow.down")
+                                        .font(.caption.bold())
+                                    Text(filterVM.sortOption.rawValue)
+                                        .font(.caption.bold())
+                                }
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(Capsule().fill(Color.darkpurple))
+                                .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
                             }
                         }
+                        .padding(.horizontal)
+
+                        HStack(spacing: 8) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.subheadline)
+                                .foregroundStyle(.darkwhite.opacity(0.75))
+
+                            ZStack(alignment: .leading) {
+                                if searchText.isEmpty {
+                                    Text("Recherche de jeux...")
+                                        .font(.subheadline)
+                                        .foregroundStyle(.darkwhite.opacity(0.7))
+                                }
+
+                                TextField("", text: $searchText)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.darkwhite)
+                                    .tint(.darkpurple)
+                            }
+
+                            if !searchText.isEmpty {
+                                Button {
+                                    searchText = ""
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.subheadline)
+                                        .foregroundStyle(.darkwhite.opacity(0.7))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Color.gray.opacity(0.25))
+                        .foregroundStyle(.darkwhite)
+                        .clipShape(Capsule())
+                        .padding(.horizontal)
+
+                        Picker("Affichage", selection: $selectedSection) {
+                            Text("Mes jeux").tag(0)
+                            Text("Tous les jeux").tag(1)
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal)
+
+                        if displayedGames.isEmpty {
+                            Text("Aucun jeu trouvé.")
+                                .foregroundStyle(.darkwhite.opacity(0.75))
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, 32)
+                        } else {
+                            LazyVGrid(columns: columns, spacing: 16) {
+                                ForEach(displayedGames) { game in
+                                    let isInLibrary = userGames.contains { $0.id == game.id }
+
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        NavigationLink {
+                                            LibraryDetailView(game: game)
+                                        } label: {
+                                            ZStack(alignment: .topTrailing) {
+                                                Color.black.opacity(0.3)
+
+                                                AsyncImage(url: game.gameImage) { phase in
+                                                    if let image = phase.image {
+                                                        image
+                                                            .resizable()
+                                                            .interpolation(.high)
+                                                            .scaledToFit()
+                                                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                                                            .padding(8)
+                                                    } else if phase.error != nil {
+                                                        Image(systemName: "photo")
+                                                            .font(.title2)
+                                                            .foregroundStyle(.darkwhite.opacity(0.6))
+                                                    } else {
+                                                        ProgressView()
+                                                            .tint(.darkpurple)
+                                                    }
+                                                }
+                                                .frame(maxWidth: 155, maxHeight: .infinity)
+                                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                                                RatingBadgeView(rating: game.gameRating)
+                                                    .padding(8)
+                                            }
+                                            .frame(maxWidth: .infinity)
+                                            .frame(height: 225)
+                                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(.white.opacity(0.12), lineWidth: 1))
+                                        }
+                                        .buttonStyle(.plain)
+
+                                        Text(game.gameName)
+                                            .font(.subheadline.bold())
+                                            .foregroundStyle(.darkwhite)
+                                            .lineLimit(1)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                                        if let user {
+                                            Button {
+                                                if isInLibrary {
+                                                    user.userGames.removeAll { $0.id == game.id }
+                                                } else {
+                                                    user.userGames.append(game)
+                                                }
+                                                try? modelContext.save()
+                                            } label: {
+                                                Text(isInLibrary ? "Retirer" : "Ajouter")
+                                                    .font(.caption.bold())
+                                                    .foregroundStyle(.white)
+                                                    .frame(maxWidth: .infinity)
+                                                    .padding(.vertical, 7)
+                                                    .background(
+                                                        Capsule()
+                                                            .fill(isInLibrary ? Color.red.opacity(0.75) : Color.darkpurple)
+                                                    )
+                                                    .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(.horizontal)
+                            .padding(.bottom, 20)
+                        }
                     }
-                    .padding()
                 }
             }
-            .navigationTitle("Bibliothèque")
         }
     }
 }
