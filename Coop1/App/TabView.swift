@@ -6,13 +6,16 @@
 //
 
 import SwiftUI
-import UIKit
+import SwiftData
 
 struct TabuView: View {
     @State private var selectedTab = 2 // Affiche Hub en 1er
-
+    
+    // Récupère l'utilisateur connecté
+    @Query(filter: #Predicate<User> { $0.userIsConnected == true })
+    private var connectedUsers: [User]
+    
     var body: some View {
-        //Relie l'onglet selectionné à la variable : selectedTab
         TabView(selection: $selectedTab) {
             DiscoverView()
                 .tabItem {
@@ -20,35 +23,45 @@ struct TabuView: View {
                     Text("Découvrir")
                 }
                 .tag(0)
-            // Associe une valeur unique, permet d'identitifier chaque vue
-
+            
             SocialView()
                 .tabItem {
                     Image(systemName: "person.3")
                     Text("Social")
                 }
                 .tag(1)
-            // Ici je passe selectedTab à HubView pour quelle puisse l'utiliser et le transmettre
+            
             HubView(selectedTab: $selectedTab)
                 .tabItem {
                     Image(systemName: "house")
                     Text("Hub")
                 }
                 .tag(2)
-
+            
             LibraryView()
                 .tabItem {
                     Image(systemName: "gamecontroller")
                     Text("Jeux")
                 }
                 .tag(3)
-
-            ProfileView()
-                .tabItem {
-                    Image(systemName: "person")
-                    Text("Profil")
-                }
-                .tag(4)
+            
+            // Remplace ProfileView() par OwnerProfileView(user:)
+            if let currentUser = connectedUsers.first {
+                OwnerProfileView(user: currentUser)
+                    .tabItem {
+                        Image(systemName: "person")
+                        Text("Profil")
+                    }
+                    .tag(4)
+            } else {
+                // Sécurité au cas où personne n'est connecté
+                SignInView()
+                    .tabItem {
+                        Image(systemName: "person")
+                        Text("Profil")
+                    }
+                    .tag(4)
+            }
         }
         .tint(.darkpurple)
     }
