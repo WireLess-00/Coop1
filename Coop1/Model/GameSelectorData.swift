@@ -26,6 +26,23 @@ import Foundation
              return false
          }
      }
+     
+     var missingFields : [String] { // permet d'afficher un message d'erreur à l'utilisateur en fonction du critère obligatoire qu'il a oublié de remplir
+         var missing : [String] = []
+         if selectedMoods.isEmpty {
+             missing.append("mood")
+         }
+         if selectedPlayMode == nil {
+             missing.append("solo ou multi")
+         }
+         if selectedPlatformGroup == nil {
+             missing.append("plateforme")
+         }
+         if selectedAvailableTime == 0 {
+             missing.append("temps disponible")
+         }
+         return missing
+     }
 }
 
 // Une struct pour les résultats de la recommandation de jeu :

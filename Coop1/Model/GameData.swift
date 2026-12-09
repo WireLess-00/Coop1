@@ -41,6 +41,30 @@ final class Game: Identifiable {
     }
 }
 
+// Fonction pour convertir l'affichage du temps de jeu en "X heure X minutes"
+func formattedTime (minutes:Int) -> String {
+    if minutes == 0 {
+        return "0 min"
+    }
+    if minutes >= 240 {
+        return "4 h ou +"
+    }
+    
+    let hours = minutes / 60 // pour que chaque intervalle de 60min devienne 1h
+    let rest = minutes % 60 // L'opérateur % donne le reste d'une division entière, ici on récupère les minutes restantes (en dessous de 60) pour les rajouter à nos heures
+    
+    if hours == 0 {
+        return "\(rest) min"
+    }
+    if rest == 0 {
+        return "\(hours) h"
+    }
+    else {
+        return "\(hours) h \(rest)"
+    }
+}
+
+
 // Fonction pour ajouter nos jeux de base dans la base de données SwiftData
 func addGames(contextgame: ModelContext) {
     // On va chercher tous les jeux déjà enregistrés dans SwiftData, si pas trouvé, rend un tab vide
@@ -49,6 +73,7 @@ func addGames(contextgame: ModelContext) {
     if !existingGames.isEmpty {
         return
     }
+    
 
     // Liste 55 jeux
     let initialGames: [Game] = [
