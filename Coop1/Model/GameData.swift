@@ -215,7 +215,7 @@ func addGames(contextgame: ModelContext) {
             gameGenres: [.survival, .adventure, .simulation],
             gameReleaseYear: 2021,
             gameStudio: "Iron Gate Studio",
-            gameMood: [.immersive],
+            gameMood: [.immersive, .challenge],
             gameMultiOrSolo: [.solo, .multi],
             gameEstimatedTime: 75,
             gameRating: 8.9

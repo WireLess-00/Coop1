@@ -47,7 +47,7 @@ let audrey = User(
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
-    userTitle: [.comp],
+    userTitle: [.chill],
     userEndorse: 45,
     userBio: "miaou"
 )
