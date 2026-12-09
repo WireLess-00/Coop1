@@ -17,9 +17,12 @@ struct QuizChipView: View {
                         HStack(spacing: 4) {
                             if chipIsSelected { Image(systemName: "checkmark") } // Ajoute un checkmark en plus du changement de couleur pour bien montrer que le bouton est sélectionné
                             Text(title)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)  // si ça ne rentre pas, le texte peut rétrécir jusqu'à 80 % de sa taille
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity) // élargis la taille de la pastille au maximum d'espace disponible, donc elle prendra le maximum d'espace qu'elle peut dans la LazyVGrid
                         .background(chipIsSelected ? Color.darkpurple : Color.darkwhite)
                         .foregroundStyle(chipIsSelected ? .darkwhite : .darkpurple)
                         .clipShape(Capsule())
