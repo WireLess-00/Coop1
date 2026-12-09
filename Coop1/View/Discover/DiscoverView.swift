@@ -51,8 +51,10 @@ struct DiscoverView: View {
                             .foregroundStyle(.darkwhite)
                             .font(.system(size: 24, weight: .bold))
                         HStack (spacing: 20) {
-                            /*  ForEach(PlayMode.allCases) mode in
-                             QuizChipView(title: mode.rawValue, chipIsSelected: <#T##Bool#>, action: <#T##() -> Void#>) */
+                             /* ForEach(PlayMode.allCases) mode in
+                            QuizChipView(title: mode.rawValue, chipIsSelected: criteria.selectedPlayMode == mode) {
+                                criteria.selectedPlayMode = mode
+                            } */
                              }
                             
                             
