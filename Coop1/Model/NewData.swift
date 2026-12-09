@@ -67,7 +67,7 @@ let newsList: [New] = [
 
         Prêt à grimper le ladder dès cette saison ?
         """,
-        newGameName: "League of Legends",
+        newGameName: "League Of Legends",
         newURL: "https://www.leagueoflegends.com/fr-fr/download/"
     ),
     New(
