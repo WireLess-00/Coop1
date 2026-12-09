@@ -116,7 +116,7 @@ struct SocialView: View {
                             }
                         }
                         .padding()
-                        .shadow(color: .darkpurple.opacity(0.8), radius: 8, x: 0, y: 6)
+                        .shadow(color: .darkpurple.opacity(0.7), radius: 2, y: 4)
                     }
 
                     // Bouton de création
