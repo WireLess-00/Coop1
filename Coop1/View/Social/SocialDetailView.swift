@@ -56,6 +56,9 @@ struct SocialDetailView: View {
         //Renvoie true si c'est français
     }
     
+    // Afficher la pop-up d'endorsement
+    @State private var showEndorsement = false
+    
     var body: some View {
         
         ZStack {
@@ -147,8 +150,7 @@ struct SocialDetailView: View {
                                             }//Fin de mon group
                                             .frame(width: 20, height: 20)
                                             .clipShape(Circle())
-                                            .overlay(Circle().stroke(Color.darkpurple, lineWidth: 1))
-                                            .shadow(color: .darkpurple, radius: 2, x: 2, y: 2)
+                                            .shadow(color: .darkpurple, radius: 2, y: 4)
                                             
                                         }//Fin de mon foreach
                                         
@@ -162,8 +164,7 @@ struct SocialDetailView: View {
                                                 .frame(width: 20, height: 20)
                                                 .background(Color.darkpurple)
                                                 .clipShape(Circle())
-                                                .overlay {Circle().stroke(Color.darkpurple, lineWidth: 1)}
-                                                .shadow(color: .darkpurple, radius: 2, x: 2, y: 2)
+                                                .shadow(color: .darkpurple, radius: 2, y: 4)
                                             
                                         }
                                     }
@@ -188,37 +189,6 @@ struct SocialDetailView: View {
                                     
                                 }
                                 
-                                Menu {
-                                    
-                                    //Bouton poubelle : quitte définitivement le salon
-                                    Button (role: .destructive) {
-                                        
-                                        if let utilisateur = utilisateursConnectes.first {
-                                            
-                                            leaveSalon(
-                                                salon: salon,
-                                                utilisateur: utilisateur,
-                                                context: context
-                                            )
-                                            
-                                            dismiss()
-                                            
-                                        }
-                                        
-                                    } label: {
-                                        
-                                        Label(isFrench ? "Quitter le salon" : "Leave the room", systemImage: "trash")
-                                        
-                                    }
-                                } label: {
-                                    
-                                        Image(systemName: "ellipsis")
-                                            .font(.title3)
-                                            .foregroundStyle(.darkpurple)
-                                            .padding(6)
-                                        
-                                    }
-                                
                             }
                             
                         }//Fin de mon entete
@@ -227,23 +197,60 @@ struct SocialDetailView: View {
                     .padding(6)
                     .background(Color.darkwhite)
                     .clipShape(RoundedRectangle(cornerRadius: 24))
-                    .shadow(color: .darkpurple, radius: 8, y: 5)
+                    .shadow(color: .darkpurple, radius: 2, y: 4)
                     
-                    //Message auto quand on rejoint
-                    VStack (spacing: 4) {
+                    ZStack {
                         
-                        //Choisit le texte en fonction de la langue du salon
-                        Text(isFrench ? "Salon rejoint" : "Room Joinded")
-                            .font(.caption)
-                            .foregroundStyle(.green)
+                        //Message auto quand on rejoint
+                        VStack (spacing: 4) {
+                            
+                            //Choisit le texte en fonction de la langue du salon
+                            Text(isFrench ? "Salon rejoint" : "Room Joinded")
+                                .font(.caption)
+                                .foregroundStyle(.green)
+                            
+                            Text(isFrench ? "Vous avez rejoint ce salon !" : "You have joined this room !")
+                                .font(.caption2)
+                                .foregroundStyle(.darkwhite)
+                            
+                        }
+                        .frame(maxWidth: .infinity)
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 8)
                         
-                        Text(isFrench ? "Vous avez rejoint ce salon !" : "You have joined this room !")
-                            .font(.caption2)
-                            .foregroundStyle(.darkwhite)
+                        HStack {
+                            
+                            Spacer()
+                            
+                            Menu {
+                                
+                                //Bouton poubelle : quitte définitivement le salon
+                                Button (role: .destructive) {
+                                    
+                                    //Affiche la pop up
+                                    showEndorsement = true
+                                    
+                                } label: {
+                                    
+                                    Label(isFrench ? "Quitter le salon" : "Leave the room", systemImage: "trash")
+                                        .tint(.red)
+                                    
+                                }
+                                
+                            } label: {
+                                
+                                Image(systemName: "trash")
+                                    .font(.subheadline)
+                                    .padding(4)
+                                    .foregroundStyle(.red)
+                                
+                            }
+                            .tint(.red)
+                        }
                         
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(4)
                     
                     //Bloc de bienvenue + lien discord (pour le moment renvoie sur la page principale de discord)
                     VStack(alignment: .leading, spacing: 8) {
@@ -289,7 +296,7 @@ struct SocialDetailView: View {
                     .padding()
                     .background(Color.darkwhite)
                     .clipShape(RoundedRectangle(cornerRadius: 24))
-                    .shadow(color: .darkpurple, radius: 8, y: 5)
+                    .shadow(color: .darkpurple, radius: 2, y: 4)
                     
                     //Bloc de disuccion
                     VStack(alignment: .leading, spacing: 8) {
@@ -310,7 +317,7 @@ struct SocialDetailView: View {
                                     .padding(12)
                                     .background(Color.darkwhite)
                                     .clipShape(RoundedRectangle(cornerRadius: 24))
-                                    .shadow(color: .darkpurple, radius: 8, y: 5)
+                                    .shadow(color: .darkpurple, radius: 2, y: 4)
                                 
                             }
                             .frame(maxWidth: .infinity, alignment: message.user.userId == joueursDuSalon.first(where: { $0.userIsConnected })?.userId ? .trailing : .leading)
@@ -355,59 +362,264 @@ struct SocialDetailView: View {
                             for autreMembre in joueursDuSalon where autreMembre.userId != utilisateurConnecte.userId {
 
                                 var reponse = ""
+                                
+                                let reponsesFR: [String]
+                                let reponsesEN: [String]
+                                
+                                switch autreMembre.userPseudo.lowercased() {
 
-                                if autreMembre.userPseudo == "audrey" {
+                                    case "audrey":
+                                        reponsesFR = [
+                                            "Coucou tout le monde ! 🦋",
+                                            "Trop bien, je suis partante !",
+                                            "On commence quand ?",
+                                            "J'arrive avec mes petites ailes !",
+                                            "Ça promet une super soirée !",
+                                            "Hâte de jouer avec vous !",
+                                            "Quelqu'un veut faire équipe avec moi ?"
+                                        ]
 
-                                    let reponsesFR = [
-                                        "Coucou tout le monde !",
-                                        "Trop bien, je suis partante !",
-                                        "On commence quand ?",
-                                        "J'arrive !",
-                                        "Ça promet !"
-                                    ]
+                                        reponsesEN = [
+                                            "Hey everyone! 🦋",
+                                            "Sounds great, I'm in!",
+                                            "When do we start?",
+                                            "I'm coming!",
+                                            "This is going to be a great evening!",
+                                            "Can't wait to play with you!",
+                                            "Anyone want to team up with me?"
+                                        ]
 
-                                    let reponsesEN = [
-                                        "Hey everyone!",
-                                        "Sounds great, I'm in!",
-                                        "When do we start?",
-                                        "I'm coming!",
-                                        "This is going to be fun!"
-                                    ]
+                                    case "marjorie":
+                                        reponsesFR = [
+                                            "On se donne des personnages à jouer ?",
+                                            "Ça me tente bien !",
+                                            "Je suis disponible !",
+                                            "Vous avez besoin d'un petit conseil ?",
+                                            "Je peux vous aider si besoin !",
+                                            "On devrait préparer une petite stratégie.",
+                                            "Pas de panique, on va gérer ça !"
+                                        ]
 
-                                    reponse = (isFrench ? reponsesFR : reponsesEN).randomElement()!
+                                        reponsesEN = [
+                                            "Should we choose characters?",
+                                            "Sounds fun!",
+                                            "I'm available!",
+                                            "Need a little advice?",
+                                            "I can help if needed!",
+                                            "We should prepare a strategy.",
+                                            "Don't worry, we'll handle it!"
+                                        ]
 
-                                } else if autreMembre.userPseudo == "marjorie" {
+                                    case "ben":
+                                        reponsesFR = [
+                                            "J'arrive !",
+                                            "Attendez-moi !",
+                                            "C'est parti !",
+                                            "Je suis chaud pour cette partie !",
+                                            "On va tout casser !",
+                                            "Qui lance la partie ?",
+                                            "Prêts à gagner ?"
+                                        ]
 
-                                    let reponsesFR = [
-                                        "On se donne des personnages à jouer ?",
-                                        "Ça me tente bien !",
-                                        "Je suis disponible !"
-                                    ]
+                                        reponsesEN = [
+                                            "I'm coming!",
+                                            "Wait for me!",
+                                            "Let's go!",
+                                            "I'm ready for this game!",
+                                            "Let's crush it!",
+                                            "Who's starting the game?",
+                                            "Ready to win?"
+                                        ]
 
-                                    let reponsesEN = [
-                                        "Should we choose characters?",
-                                        "Sounds fun!",
-                                        "I'm available!"
-                                    ]
+                                    case "yves":
+                                        reponsesFR = [
+                                            "On devrait rester groupés pour cette partie !",
+                                            "Je suis toujours partant pour jouer en équipe !",
+                                            "On va relever ce défi ensemble !",
+                                            "Quelqu'un a une stratégie en tête ?",
+                                            "Je peux prendre un rôle de soutien si besoin.",
+                                            "Le travail d'équipe, c'est la clé !",
+                                            "Allez, on se motive !"
+                                        ]
 
-                                    reponse = (isFrench ? reponsesFR : reponsesEN).randomElement()!
+                                        reponsesEN = [
+                                            "We should stick together this game!",
+                                            "I'm always up for team play!",
+                                            "Let's take on this challenge together!",
+                                            "Anyone got a strategy in mind?",
+                                            "I can take a support role if needed.",
+                                            "Teamwork is the key!",
+                                            "Come on, let's get motivated!"
+                                        ]
 
-                                } else if autreMembre.userPseudo == "ben" {
+                                    case "maiwenn":
+                                        reponsesFR = [
+                                            "Coucou ! Ça va être sympa ici ! 🌸",
+                                            "Je suis partante pour une petite session chill.",
+                                            "On joue tranquillement, sans pression !",
+                                            "J'espère qu'on va bien rigoler !",
+                                            "Je prépare mon petit setup !",
+                                            "Trop contente de vous retrouver !",
+                                            "On prend notre temps, pas de stress !"
+                                        ]
 
-                                    let reponsesFR = [
-                                        "J'arrive !",
-                                        "Attendez-moi !",
-                                        "C'est parti !"
-                                    ]
+                                        reponsesEN = [
+                                            "Hey! This is going to be fun! 🌸",
+                                            "I'm up for a chill gaming session.",
+                                            "Let's play without any pressure!",
+                                            "Hope we'll have a good laugh!",
+                                            "Getting my setup ready!",
+                                            "So happy to see you all!",
+                                            "No rush, no stress!"
+                                        ]
 
-                                    let reponsesEN = [
-                                        "I'm coming!",
-                                        "Wait for me!",
-                                        "Let's go!"
-                                    ]
+                                    case "claudine":
+                                        reponsesFR = [
+                                            "Bienvenue à tous ! 😊",
+                                            "N'hésitez pas si vous avez besoin d'aide !",
+                                            "Je peux vous partager quelques astuces.",
+                                            "On va prendre le temps de bien s'organiser.",
+                                            "Quelqu'un découvre le jeu ?",
+                                            "Je connais quelques petites techniques utiles !",
+                                            "Le principal, c'est de s'amuser ensemble."
+                                        ]
 
-                                    reponse = (isFrench ? reponsesFR : reponsesEN).randomElement()!
-                                }
+                                        reponsesEN = [
+                                            "Welcome everyone! 😊",
+                                            "Let me know if you need any help!",
+                                            "I can share a few tips.",
+                                            "Let's take some time to get organized.",
+                                            "Is anyone new to the game?",
+                                            "I know a few useful tricks!",
+                                            "The main thing is to have fun together."
+                                        ]
+
+                                    case "aleesha":
+                                        reponsesFR = [
+                                            "Coucou ! Trop contente d'être là ! 💜",
+                                            "Moi, je suis là pour m'amuser !",
+                                            "Ça va être une bonne soirée !",
+                                            "On lance une petite partie ?",
+                                            "Je sens qu'on va bien rigoler !",
+                                            "Peu importe le résultat, amusons-nous !",
+                                            "Quelqu'un veut jouer avec moi ?"
+                                        ]
+
+                                        reponsesEN = [
+                                            "Hey! So happy to be here! 💜",
+                                            "I'm just here to have fun!",
+                                            "It's going to be a great evening!",
+                                            "Shall we start a game?",
+                                            "I feel like we're going to have fun!",
+                                            "Whatever the result, let's enjoy ourselves!",
+                                            "Anyone want to play with me?"
+                                        ]
+
+                                    case "aya":
+                                        reponsesFR = [
+                                            "Bon, on est là pour gagner ! 🔥",
+                                            "Je ne compte pas perdre aujourd'hui !",
+                                            "On se concentre et on donne tout !",
+                                            "Qui est prêt pour un défi ?",
+                                            "J'espère que vous êtes entraînés !",
+                                            "Allez, on passe à l'action !",
+                                            "Je veux voir du niveau !"
+                                        ]
+
+                                        reponsesEN = [
+                                            "Alright, we're here to win! 🔥",
+                                            "I'm not planning to lose today!",
+                                            "Let's focus and give it our all!",
+                                            "Who's ready for a challenge?",
+                                            "Hope you've been practicing!",
+                                            "Come on, let's get moving!",
+                                            "I want to see some skills!"
+                                        ]
+
+                                    case "litan":
+                                        reponsesFR = [
+                                            "Moi ça me va !",
+                                            "On verra bien ce que ça donne.",
+                                            "Je suis là, tranquille.",
+                                            "Pas besoin de trop réfléchir, on lance !",
+                                            "Ça marche pour moi.",
+                                            "Je vais jouer à ma façon comme d'habitude.",
+                                            "Allez, pourquoi pas !"
+                                        ]
+
+                                        reponsesEN = [
+                                            "Works for me!",
+                                            "Let's see how it goes.",
+                                            "I'm here, just chilling.",
+                                            "No need to overthink it, let's play!",
+                                            "Sounds good to me.",
+                                            "I'll play my own way as usual.",
+                                            "Sure, why not!"
+                                        ]
+
+                                    case "josé":
+                                        reponsesFR = [
+                                            "Ravi de faire une partie avec vous !",
+                                            "J'adore rencontrer de nouveaux joueurs !",
+                                            "Vous jouez souvent ensemble ?",
+                                            "Quelqu'un veut me faire découvrir une nouvelle technique ?",
+                                            "Je suis curieux de voir comment vous jouez !",
+                                            "Ça fait plaisir de rencontrer de nouvelles personnes.",
+                                            "Alors, qu'est-ce qu'on joue ?"
+                                        ]
+
+                                        reponsesEN = [
+                                            "Happy to play with you all!",
+                                            "I love meeting new players!",
+                                            "Do you often play together?",
+                                            "Anyone want to show me a new technique?",
+                                            "I'm curious to see how you play!",
+                                            "It's nice meeting new people.",
+                                            "So, what are we playing?"
+                                        ]
+
+                                    case "alex":
+                                        reponsesFR = [
+                                            "Je suis posé, prêt à jouer !",
+                                            "On peut discuter pendant la partie aussi.",
+                                            "Ça fait plaisir de retrouver du monde !",
+                                            "Une petite session tranquille, ça fait du bien.",
+                                            "Je suis disponible si quelqu'un veut faire équipe.",
+                                            "On lance quand vous voulez !",
+                                            "Vous avez passé une bonne journée ?"
+                                        ]
+
+                                        reponsesEN = [
+                                            "I'm chilling and ready to play!",
+                                            "We can chat while playing too.",
+                                            "Nice to see everyone again!",
+                                            "A relaxing gaming session sounds great.",
+                                            "I'm available if anyone wants to team up.",
+                                            "I'm ready whenever you are!",
+                                            "Did you all have a good day?"
+                                        ]
+
+                                    default:
+                                        // Pour les utilisateurs qui n'ont pas encore de réponses personnalisées
+                                        reponsesFR = [
+                                            "Je suis partant !",
+                                            "Ça marche pour moi !",
+                                            "On commence quand ?",
+                                            "Bien joué !",
+                                            "Quelqu'un veut faire équipe ?"
+                                        ]
+
+                                        reponsesEN = [
+                                            "I'm in!",
+                                            "Sounds good to me!",
+                                            "When do we start?",
+                                            "Well played!",
+                                            "Anyone want to team up?"
+                                        ]
+                                    }
+
+                                //Choisir une réponse selon la langue
+                                reponse = (isFrench ? reponsesFR : reponsesEN).randomElement() ?? ""
 
                                 //Vérifie qu'une réponse a bien été trouvée
                                 if !reponse.isEmpty {
@@ -434,6 +646,37 @@ struct SocialDetailView: View {
             }
             
         }//Fin de ma zstack
+        .sheet(isPresented: $showEndorsement, onDismiss: {
+            
+            //Quand la pop up se ferme, on quitte le salon
+            if let utilisateur = utilisateursConnectes.first {
+                
+                leaveSalon(salon: salon, utilisateur: utilisateur, context: context)
+                
+                dismiss()
+                
+            }
+            
+        }) {
+            
+            EndorsementView(
+                    joueurs: joueursDuSalon.filter {
+                        $0.userId != utilisateursConnectes.first?.userId
+                    },
+                    isFrench: isFrench,
+                    onEndorse: { utilisateur in
+
+                        // Ajouter 1 endorsement au joueur sélectionné
+                        utilisateur.userEndorse += 1
+
+                        // Sauvegarder dans SwiftData
+                        try? context.save()
+                    }
+                )
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+            
+        }
         .task {
             guard let utilisateur = utilisateursConnectes.first else {
                 return

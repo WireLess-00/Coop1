@@ -46,6 +46,13 @@ struct HistoryView: View {
         }
     }
     
+    var historiquesParJeu: [String: [Salon]] {
+        
+        Dictionary(grouping: salonsHistorique) {
+            $0.salonGame.gameName
+        }
+    }
+    
     var body: some View {
         
         ZStack {
@@ -84,126 +91,167 @@ struct HistoryView: View {
                     
                     ScrollView {
                         
-                        VStack (spacing: 12) {
+                        VStack (alignment: .leading, spacing: 12) {
                             
                             //salonID sert d'identifiant unique pour différencier les cartes
-                            ForEach(salonsHistorique, id: \.salonID) { salon in
+                            ForEach(historiquesParJeu.keys.sorted(), id: \.self) { nomJeu in
                             
-                                VStack (alignment: .leading, spacing: 12){
+                                VStack (alignment: .leading, spacing: 12) {
                                     
-                                    HStack (spacing: 12) {
+                                    HStack {
                                         
-                                        AsyncImage(url: salon.salonGame.gameLogo) { image in
-                                            
-                                            image
-                                                .resizable()
-                                                .scaledToFit()
-
-                                        } placeholder: {
-                                            
-                                            Image(systemName: "gamecontroller.fill")
-                                                .foregroundStyle(.darkpurple)
-                                            
-                                        }
-                                        .frame(width: 50, height: 50)
+                                        Text(nomJeu)
+                                            .font(.headline)
+                                            .foregroundStyle(.darkwhite)
                                         
-                                        VStack (alignment: .leading, spacing: 4) {
-                                            
-                                            Text(salon.salonGame.gameName)
-                                                .font(.headline)
-                                                .foregroundStyle(.bg)
-                                            
-                                            Text(salon.salonName)
-                                                .font(.caption)
-                                                .foregroundStyle(.bg.opacity(0.7))
-                                            
-                                        }
-                                    
                                         Spacer()
                                         
-                                    }
-                                    
-                                    Divider()
-                                        .overlay(Color.darkpurple)
-                                    
-                                    //Afficher les joueurs du salon
-                                    Text(isFrench(salon) ? "Vous avez joué avec:" : "You played with:")
-                                        .font(.subheadline)
-                                        .bold()
-                                        .foregroundStyle(.bg)
-                                    
-                                    //Récup les autres participants du salon
-                                    let autresJoueurs = salon.salonUserIDs
-                                        .filter { $0 != utilisateursConnectes.first?.userId } //exclusion de l'user connecté
-                                        .compactMap { id in
-                                            utilisateurs.first(where: { $0.userId == id }) //transforme chaque UUID en utilisateur, en recherchant son profil dans swiftData
-                                        }
-                                    
-                                    //Si personne n'a été trouvé
-                                    if autresJoueurs.isEmpty {
-                                        
-                                        Text(isFrench(salon) ? "Vous étiez seul(e) dans ce salon." : "You were alone in this room.")
+                                        Text("\(historiquesParJeu[nomJeu]?.count ?? 0) salons")
                                             .font(.caption)
-                                            .foregroundStyle(.bg)
+                                            .foregroundStyle(.darkwhite.opacity(0.7))
+                                    }
+                                    .padding(.horizontal, 4)
+                                    
+                                    ForEach(historiquesParJeu[nomJeu] ?? [], id: \.salonID) { salon in
                                         
-                                    } else {
-                                        
-                                        ForEach (autresJoueurs, id: \.userId) { joueur in
+                                        NavigationLink {
                                             
-                                            HStack (spacing: 12) {
+                                            SocialDetailView(salon: salon)
+                                            
+                                        } label: {
+                                            
+                                            VStack (alignment: .leading, spacing: 12){
                                                 
-                                                if joueur.userAvatar.hasPrefix("http"),
-                                                    let url = URL(string: joueur.userAvatar) {
+                                                HStack (spacing: 12) {
                                                     
-                                                    AsyncImage(url: url) { image in
+                                                    AsyncImage(url: salon.salonGame.gameLogo) { image in
+                                                        
                                                         image
                                                             .resizable()
-                                                            .scaledToFill()
-                                                            .frame(width: 25, height: 25)
-                                                            .clipShape(Circle())
+                                                            .scaledToFit()
                                                         
                                                     } placeholder: {
                                                         
-                                                        Image(systemName: "person.fill")
+                                                        Image(systemName: "gamecontroller.fill")
                                                             .foregroundStyle(.darkpurple)
-                                                            .frame(width: 25, height: 25)
-                                                            .clipShape(Circle())
+                                                        
+                                                    }
+                                                    .frame(width: 50, height: 50)
+                                                    
+                                                    VStack (alignment: .leading, spacing: 4) {
+                                                        
+                                                        Text(salon.salonGame.gameName)
+                                                            .font(.headline)
+                                                            .foregroundStyle(.bg)
+                                                        
+                                                        Text(salon.salonName)
+                                                            .font(.caption)
+                                                            .foregroundStyle(.bg.opacity(0.7))
                                                         
                                                     }
                                                     
-                                                } else {
-                                                    
-                                                    Image(systemName: joueur.userAvatar.isEmpty ? "person.fill" : joueur.userAvatar)
-                                                        .resizable()
-                                                        .scaledToFill()
-                                                        .foregroundStyle(.darkpurple)
-                                                        .frame(width: 25, height: 25)
-                                                        .clipShape(Circle())
-                                                        
+                                                    Spacer()
                                                     
                                                 }
                                                 
-                                                Text(joueur.userPseudo)
+                                                Divider()
+                                                    .overlay(Color.darkpurple)
+                                                
+                                                
+                                                //Afficher les joueurs du salon
+                                                Text(isFrench(salon) ? "Vous avez joué avec:" : "You played with:")
                                                     .font(.subheadline)
+                                                    .bold()
                                                     .foregroundStyle(.bg)
                                                 
-                                                Spacer()
+                                                //Récup les autres participants du salon
+                                                let autresJoueurs = salon.salonUserIDs
+                                                    .filter { $0 != utilisateursConnectes.first?.userId } //exclusion de l'user connecté
+                                                    .compactMap { id in
+                                                        utilisateurs.first(where: { $0.userId == id }) //transforme chaque UUID en utilisateur, en recherchant son profil dans swiftData
+                                                    }
+                                                
+                                                //Si personne n'a été trouvé
+                                                if autresJoueurs.isEmpty {
+                                                    
+                                                    Text(isFrench(salon) ? "Vous étiez seul(e) dans ce salon." : "You were alone in this room.")
+                                                        .font(.caption)
+                                                        .foregroundStyle(.bg)
+                                                    
+                                                } else {
+                                                    
+                                                    ForEach (autresJoueurs, id: \.userId) { joueur in
+                                                        
+                                                        NavigationLink {
+                                                            
+                                                            FriendProfileView(friend: joueur)
+                                                            
+                                                        } label: {
+                                                            
+                                                            HStack (spacing: 12) {
+                                                                
+                                                                if joueur.userAvatar.hasPrefix("http"),
+                                                                   let url = URL(string: joueur.userAvatar) {
+                                                                    
+                                                                    AsyncImage(url: url) { image in
+                                                                        image
+                                                                            .resizable()
+                                                                            .scaledToFill()
+                                                                            .frame(width: 25, height: 25)
+                                                                            .clipShape(Circle())
+                                                                        
+                                                                    } placeholder: {
+                                                                        
+                                                                        Image(systemName: "person.fill")
+                                                                            .foregroundStyle(.darkpurple)
+                                                                            .frame(width: 25, height: 25)
+                                                                            .clipShape(Circle())
+                                                                        
+                                                                    }
+                                                                    
+                                                                } else {
+                                                                    
+                                                                    Image(systemName: joueur.userAvatar.isEmpty ? "person.fill" : joueur.userAvatar)
+                                                                        .resizable()
+                                                                        .scaledToFill()
+                                                                        .foregroundStyle(.darkpurple)
+                                                                        .frame(width: 25, height: 25)
+                                                                        .clipShape(Circle())
+                                                                    
+                                                                    
+                                                                }
+                                                                
+                                                                Text(joueur.userPseudo)
+                                                                    .font(.subheadline)
+                                                                    .foregroundStyle(.bg)
+                                                                
+                                                                Spacer()
+                                                                
+                                                                Image(systemName: "chevron.right")
+                                                                    .font(.subheadline)
+                                                                    .foregroundStyle(.darkpurple.opacity(0.7))
+                                                                
+                                                            }
+                                                            .contentShape(Rectangle())
+                                                        }
+                                                        .buttonStyle(.plain)
+                                                    }
+                                                    
+                                                }
                                                 
                                             }
+                                            .padding()
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .background(Color.darkwhite)
+                                            .clipShape(RoundedRectangle(cornerRadius: 24))
+                                            .shadow(color: .darkpurple, radius: 2, y: 4)
                                         }
-                                        
                                     }
-                                    
                                 }
-                                .padding()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.darkwhite)
-                                .clipShape(RoundedRectangle(cornerRadius: 24))
-                                .shadow(color: .darkpurple, radius: 6, y: 4)
-                                
                             }
                             
                         }//Fin de ma vstack
+                        .padding(12)
                         
                     }//Fin de ma scrollview
                     

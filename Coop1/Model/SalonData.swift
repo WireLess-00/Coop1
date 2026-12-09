@@ -58,7 +58,7 @@ final class Salon: Identifiable {
     
     //Variable calculée pour la disponibilité de notre salon
     var isOpen: Bool {
-        !salonUsers.isEmpty && placesDisponibles > 0
+        placesDisponibles > 0
         //le salon est open si et seulement si le salon n'est pas vide (pas possible faut bien que qqn l'ait créer) et qu'il reste de la place
     }
 }
@@ -82,7 +82,13 @@ func addSalons(context: ModelContext) {
     // Récupérer les jeux nécessaires
     guard
         let overwatch = jeux.first(where: { $0.gameName == "Overwatch" }),
-        let stardew = jeux.first(where: { $0.gameName == "Stardew Valley" })
+        let stardew = jeux.first(where: { $0.gameName == "Stardew Valley" }),
+        let minecraft = jeux.first(where: { $0.gameName == "Minecraft" }),
+            let lol = jeux.first(where: { $0.gameName == "League Of Legends" }),
+        let rocket = jeux.first(where: { $0.gameName == "Rocket League" }),
+        let phasmo = jeux.first(where: { $0.gameName == "Phasmophobia" }),
+        let baldurs = jeux.first(where: { $0.gameName == "Baldur's Gate 3" }),
+        let mario = jeux.first(where: { $0.gameName == "Mario Kart 8 Deluxe" })
     else {
         print("Erreur : jeu manquant")
         return
@@ -93,14 +99,24 @@ func addSalons(context: ModelContext) {
         let lulu = users.first(where: { $0.userPseudo == "Lulubellule" }),
         let audrey = users.first(where: { $0.userPseudo == "audrey" }),
         let marjorie = users.first(where: { $0.userPseudo == "marjorie" }),
-        let ben = users.first(where: { $0.userPseudo == "ben" })
+        let ben = users.first(where: { $0.userPseudo == "ben" }),
+        
+        let yves = users.first(where: { $0.userPseudo == "Yves" }),
+        let maiwenn = users.first(where: { $0.userPseudo == "Maiwenn" }),
+        let claudine = users.first(where: { $0.userPseudo == "Claudine" }),
+        let aleesha = users.first(where: { $0.userPseudo == "Aleesha" }),
+        let aya = users.first(where: { $0.userPseudo == "Aya" }),
+        let litan = users.first(where: { $0.userPseudo == "Litan" }),
+        let jose = users.first(where: { $0.userPseudo == "José" }),
+        let alex = users.first(where: { $0.userPseudo == "Alex" })
+            
     else {
         print("Erreur : utilisateur manquant")
         print("Utilisateurs trouvés :", users.map { $0.userPseudo })
         return
     }
 
-    // Création du premier salon
+    // Création des salons
     let salon1 = Salon(
         salonName: "Let's talk about our crushes :)",
         salonLanguage: "Anglais",
@@ -110,8 +126,7 @@ func addSalons(context: ModelContext) {
         salonCreator: ben,
         salonGame: stardew
     )
-
-    // Création du deuxième salon
+    
     let salon3 = Salon(
         salonName: "Emeraude/Diams player",
         salonLanguage: "Français",
@@ -121,13 +136,112 @@ func addSalons(context: ModelContext) {
         salonCreator: lulu,
         salonGame: overwatch
     )
-
+    
+    let salon4 = Salon(
+        salonName: "Chill farm 🌻",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 4,
+        salonUsers: [audrey, maiwenn],
+        salonCreator: audrey,
+        salonGame: stardew
+    )
+    
+    let salon5 = Salon(
+        salonName: "Let's build together!",
+        salonLanguage: "Anglais",
+        salonMood: "Chill",
+        salonMaxPlayers: 8,
+        salonUsers: [ben, alex],
+        salonCreator: ben,
+        salonGame: minecraft
+    )
+    
+    let salon6 = Salon(
+        salonName: "Need a duo 🎮",
+        salonLanguage: "Français",
+        salonMood: "Compétitif",
+        salonMaxPlayers: 2,
+        salonUsers: [litan],
+        salonCreator: litan,
+        salonGame: lol
+    )
+    
+    let salon7 = Salon(
+        salonName: "Rocket League team",
+        salonLanguage: "Français",
+        salonMood: "Compétitif",
+        salonMaxPlayers: 5,
+        salonUsers: [yves, aya, jose],
+        salonCreator: yves,
+        salonGame: rocket
+    )
+    
+    let salon8 = Salon(
+        salonName: "Phasmo hunters 👻",
+        salonLanguage: "Anglais",
+        salonMood: "Fun",
+        salonMaxPlayers: 4,
+        salonUsers: [claudine, aleesha],
+        salonCreator: claudine,
+        salonGame: phasmo
+    )
+    
+    let salon9 = Salon(
+        salonName: "Adventure time ✨",
+        salonLanguage: "Anglais",
+        salonMood: "Immersif",
+        salonMaxPlayers: 4,
+        salonUsers: [marjorie, jose],
+        salonCreator: marjorie,
+        salonGame: baldurs
+    )
+    
+    let salon10 = Salon(
+        salonName: "Mario Kart evening 🏎️",
+        salonLanguage: "Français",
+        salonMood: "Fun",
+        salonMaxPlayers: 8,
+        salonUsers: [audrey, lulu, maiwenn, aleesha, ben],
+        salonCreator: audrey,
+        salonGame: mario
+    )
+    
+    let salon11 = Salon(
+        salonName: "Overwatch chill session",
+        salonLanguage: "Anglais",
+        salonMood: "Chill",
+        salonMaxPlayers: 5,
+        salonUsers: [aya],
+        salonCreator: aya,
+        salonGame: overwatch
+    )
+    
+    let salon12 = Salon(
+        salonName: "Stardew friends 🌱",
+        salonLanguage: "Français",
+        salonMood: "Chill",
+        salonMaxPlayers: 4,
+        salonUsers: [yves, alex, claudine],
+        salonCreator: yves,
+        salonGame: stardew
+    )
+    
     // Les UUID sont déjà initialisés dans l'init de Salon
     // grâce à salonUsers.map { $0.userId }
 
     context.insert(salon1)
     context.insert(salon3)
-
+    context.insert(salon4)
+    context.insert(salon5)
+    context.insert(salon6)
+    context.insert(salon7)
+    context.insert(salon8)
+    context.insert(salon9)
+    context.insert(salon10)
+    context.insert(salon11)
+    context.insert(salon12)
+    
     // Sauvegarde
     do {
         try context.save()
@@ -207,8 +321,21 @@ func leaveSalon(
     context: ModelContext
 ) {
 
+    //Retire le joueur du salon
     salon.salonUserIDs.removeAll {
         $0 == utilisateur.userId
+    }
+    
+    //Vérifie sir le salon est vide
+    if salon.salonUserIDs.isEmpty {
+        
+        //Si le salon est vide on le supprime définitivement de swiftData
+        context.delete(salon)
+        
+    } else {
+        
+        print("Utilisateur retiré:", utilisateur.userPseudo)
+        
     }
 
     do {

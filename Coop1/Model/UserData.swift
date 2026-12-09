@@ -93,3 +93,116 @@ let ben = User(
     userEndorse: -5,
     userBio: "Hacker et cheater pro"
 )
+
+//Users pour remplir mes salons
+let yves = User(
+    userMail: "yves@mail.com",
+    userPseudo: "Yves",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Yves",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.comp],
+    userEndorse: 25,
+    userBio: "J'aime jouer en équipe et relever des défis !"
+)
+
+let maiwenn = User(
+    userMail: "maiwenn@mail.com",
+    userPseudo: "Maiwenn",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Maiwenn",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.chill],
+    userEndorse: 48,
+    userBio: "Toujours partante pour une petite session chill."
+)
+
+let claudine = User(
+    userMail: "claudine@mail.com",
+    userPseudo: "Claudine",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Claudine",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.mentor],
+    userEndorse: 89,
+    userBio: "J'aime aider les autres et partager mes astuces."
+)
+
+let aleesha = User(
+    userMail: "aleesha@mail.com",
+    userPseudo: "Aleesha",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Aleesha",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.chill],
+    userEndorse: 12,
+    userBio: "Je joue avant tout pour passer un bon moment !"
+)
+
+let aya = User(
+    userMail: "aya@mail.com",
+    userPseudo: "Aya",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Aya",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.comp],
+    userEndorse: -8,
+    userBio: "Compétitive dans l'âme, je ne lâche jamais !"
+)
+
+let litan = User(
+    userMail: "litan@mail.com",
+    userPseudo: "Litan",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Litan",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.comp],
+    userEndorse: -15,
+    userBio: "Je joue à ma façon, sans trop me prendre la tête."
+)
+
+let jose = User(
+    userMail: "jose@mail.com",
+    userPseudo: "José",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Jose",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.mentor],
+    userEndorse: 67,
+    userBio: "J'adore découvrir de nouveaux jeux et rencontrer du monde."
+)
+
+let alex = User(
+    userMail: "alex2@mail.com",
+    userPseudo: "Alex",
+    userPassword: "1234",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Alex2",
+    userIsConnected: false,
+    userGames: [],
+    userConnectedGame: [],
+    userFriends: [],
+    userTitle: [.chill],
+    userEndorse: -3,
+    userBio: "Un joueur tranquille qui aime discuter pendant les parties."
+)
