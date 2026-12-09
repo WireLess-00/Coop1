@@ -80,6 +80,31 @@ struct HubView: View {
                                 .padding(.vertical, 12)
                             }
                         }
+                        
+                        // Amis en jeu
+                        if let user = currentUser {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Amis en jeu")
+                                    .font(.title2)
+                                    .fontWeight(.bold)
+                                    .foregroundStyle(.darkwhite)
+                                    .padding(.horizontal)
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 16) {
+                                        ForEach(user.userFriends) { friend in
+                                            if !friend.userConnectedGame.isEmpty {
+                                                CardFriendView(
+                                                    friend: friend,
+                                                    game: friend.userConnectedGame[0]
+                                                )
+                                            }
+                                        }
+                                    }
+                                    .padding(.horizontal)
+                                    .padding(.vertical, 12)
+                                }
+                            }
+                        }
                         Spacer()
                     }
                 }
@@ -92,9 +117,26 @@ struct HubView: View {
     @Previewable @State var selectedTab = 0
     let container = try! ModelContainer(for: User.self, Game.self, configurations: .init(isStoredInMemoryOnly: true))
     
-    audrey.userIsConnected = true
-    container.mainContext.insert(audrey)
     addGames(contextgame: container.mainContext)
+    container.mainContext.insert(audrey)
+    container.mainContext.insert(lulu)
+    container.mainContext.insert(marjorie)
+    container.mainContext.insert(ben)
+    
+    let allGames = (try? container.mainContext.fetch(FetchDescriptor<Game>())) ?? []
+
+    marjorie.userIsConnected = true
+    
+    if allGames.count >= 3 {
+        audrey.userConnectedGame = [allGames[0]]
+        lulu.userConnectedGame = [allGames[0]]
+        marjorie.userConnectedGame = [allGames[1]]
+        ben.userConnectedGame = [allGames[2]]
+    }
+    audrey.userFriends = [lulu, marjorie, ben]
+    lulu.userFriends = [audrey, marjorie, ben]
+    marjorie.userFriends = [audrey, lulu, ben]
+    ben.userFriends = [audrey, lulu, marjorie]
 
     return HubView(selectedTab: $selectedTab)
         .modelContainer(container)

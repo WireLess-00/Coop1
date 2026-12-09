@@ -57,4 +57,25 @@ struct ButtonProfileView: View {
     }
 }
 
-// j'ai enlever le preview car se me casser les couilles a mettre une erreur pour rien 
+#Preview {
+    @Previewable @State var selectedTab = 2
+    
+    let previewUser = User(
+        userMail: "lulu@mail.com",
+        userPseudo: "Lulubellule",
+        userPassword: "1234",
+        userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+        userIsConnected: true,
+        userGames: [],
+        userFriends: [],
+        userTitle: [.chill],
+        userEndorse: 12,
+        userBio: "Joueuse chill"
+    )
+    
+    ZStack {
+        Color.bg.ignoresSafeArea()
+        ButtonProfileView(user: previewUser, selectedTab: $selectedTab)
+    }
+    .modelContainer(for: [User.self, Game.self], inMemory: true)
+}

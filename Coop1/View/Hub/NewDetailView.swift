@@ -61,8 +61,6 @@ struct DetailNewView: View {
                 Text(news.newDescription)
                     .font(.subheadline)
                     .foregroundStyle(.darkwhite.opacity(0.9))
-
-                // Lien vers la LibraryDetailView
                 NavigationLink {
                     if let game {
                         LibraryDetailView(game: game)

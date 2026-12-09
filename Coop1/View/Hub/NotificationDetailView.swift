@@ -19,7 +19,7 @@ struct NotificationDetailView: View {
             List {
                 ForEach(presentNotifications) { notif in
                     CardNotifView(notif: notif)
-                        .frame(maxWidth: .infinity, alignment: .center)
+                    .frame(maxWidth: .infinity, alignment: .center)
                     // Rend le fond de la liste transparent
                     .listRowBackground(Color.clear)
                     // Supprime la ligne grise de séparation par défaut entre les éléments de la liste
@@ -34,21 +34,31 @@ struct NotificationDetailView: View {
                             withAnimation {
                                 // Retire la notification correspondante du tableau local (de cette vue) grâce à son id
                                 presentNotifications.removeAll { $0.id == notif.id }
-                                }
-                            } label: {
-                                Image(systemName: "trash")
                             }
-                            .tint(.darkpurple)
+                        } label: {
+                            Image(systemName: "trash")
                         }
+                        .tint(.darkpurple)
+                    }
                 }
             }
-           
             // Cache le fond par défaut de la List
             .scrollContentBackground(.hidden)
-            .padding(.top, 12)
+            .contentMargins(.top, 0, for: .scrollContent)
         }
-        .navigationTitle("Notifications")
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .background(Color.bg.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                HStack {
+                    Text("Notifications")
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(.darkwhite)
+                    Spacer()
+                }
+                .padding(.trailing, 150)
+            }
+        }
     }
 }
 

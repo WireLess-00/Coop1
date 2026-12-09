@@ -30,6 +30,20 @@ struct RootView: View {
                 context.insert(lulu)
                 context.insert(marjorie)
                 context.insert(ben)
+                        
+                // Ajouter des amis
+                marjorie.userFriends = [audrey, lulu]
+                audrey.userFriends = [marjorie]
+                lulu.userFriends = [marjorie]
+                
+                // Récupère tous les jeux dans SwiftData
+                let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
+                //Vérifie qu'il à bien récup
+                if allGames.count >= 2 {
+                    //Vérifie les jeux dispo et les stocks
+                    audrey.userConnectedGame = [allGames[0]]
+                    lulu.userConnectedGame = [allGames[1]]
+                }
                 
                 do {
                     try context.save()
