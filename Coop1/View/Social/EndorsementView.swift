@@ -38,14 +38,14 @@ struct EndorsementView: View {
                     VStack(alignment: .leading, spacing: 4) {
 
                         Text(isFrench
-                             ? "Souhaites-tu endors­er un joueur ?"
+                             ? "Souhaites-tu recommander un joueur ?"
                              : "Would you like to endorse a player?")
                             .font(.subheadline)
                             .foregroundStyle(.darkwhite)
                         
                         // Texte facultatif
                         Text(isFrench
-                             ? "L'endorsement est facultatif. Tu peux fermer cette fenêtre pour quitter le salon."
+                             ? "Les recommandations sont facultatives. Tu peux fermer cette fenêtre pour quitter le salon."
                              : "Endorsements are optional. Close this window to leave the room.")
                             .font(.caption2)
                             .foregroundStyle(.darkwhite.opacity(0.7))
@@ -104,7 +104,7 @@ struct EndorsementView: View {
                                         .bold()
                                         .foregroundStyle(.bg)
 
-                                    Text("\(joueur.userEndorse) endorsements")
+                                    Text(isFrench ? "\(joueur.userEndorse) recommandations" : "\(joueur.userEndorse) endorsements")
                                         .font(.caption2)
                                         .foregroundStyle(.bg.opacity(0.6))
                                 }

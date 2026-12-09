@@ -67,7 +67,7 @@ struct OwnerProfileView: View {
 
                         HStack(spacing: 40) {
                             friendsStatButton(user: user)
-                            statBlock(user.userEndorse, "Endorsements")
+                            statBlock(user.userEndorse, "Recommandations")
                             statBlock(user.userGames.count, "Jeux")
                         }
 
