@@ -21,7 +21,7 @@ struct DiscoverView: View {
                     VStack (alignment: .leading) {
                         Text("À quoi on joue ?")
                             .font(.system(size: 35, weight: .bold))
-                            .foregroundStyle(.darkwhite)
+                            .foregroundStyle(.darkpurple).shadow(radius: 9)
                             .padding(.vertical, 20)
                         
                         Text("En panne d'inspiration ? ")
