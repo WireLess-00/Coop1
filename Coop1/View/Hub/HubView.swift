@@ -100,12 +100,18 @@ struct HubView: View {
                                     .padding(.horizontal)
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 16) {
-                                        ForEach(user.userFriends) { friend in
-                                            if !friend.userConnectedGame.isEmpty {
-                                                CardFriendView(
-                                                    friend: friend,
-                                                    game: friend.userConnectedGame[0]
-                                                )
+                                        if user.userFriends.isEmpty {
+                                            Text("Ajoute des amis pour les voir en jeu !")
+                                                .foregroundStyle(.darkwhite.opacity(0.7))
+                                                .padding(.vertical, 8)
+                                        } else {
+                                            ForEach(user.userFriends) { friend in
+                                                if !friend.userConnectedGame.isEmpty {
+                                                    CardFriendView(
+                                                        friend: friend,
+                                                        game: friend.userConnectedGame[0]
+                                                    )
+                                                }
                                             }
                                         }
                                     }

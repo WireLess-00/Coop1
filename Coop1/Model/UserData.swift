@@ -16,9 +16,16 @@ final class User: Identifiable {
     var userPassword: String
     var userAvatar: String
     var userIsConnected: Bool
+    
+    @Relationship(deleteRule: .nullify)
     var userGames: [Game]
+    
+    @Relationship(deleteRule: .nullify)
     var userConnectedGame: [Game]
+    
+    @Relationship(deleteRule: .nullify, inverse: nil)
     var userFriends: [User]
+    
     var userTitle: [Title]
     var userEndorse: Int
     var userBio: String
@@ -225,17 +232,18 @@ func addUsers(context: ModelContext) {
     }
 
     let usersByMail: [String: User] = Dictionary(
-        uniqueKeysWithValues: dbUsers.map { ($0.userMail, $0) }
+        dbUsers.map { ($0.userMail.lowercased(), $0) },
+        uniquingKeysWith: { first, _ in first }
     )
 
     func user(for mail: String) -> User? {
-        usersByMail[mail]
+        usersByMail[mail.lowercased()]
     }
 
     func setFriends(_ mails: [String], for ownerMail: String) {
-        guard let owner = user(for: ownerMail) else { return }
-        owner.userFriends = mails.compactMap { user(for: $0) }
-    }
+            guard let owner = user(for: ownerMail) else { return }
+            owner.userFriends = mails.compactMap { user(for: $0) }
+        }
 
     // Réseau d'amis
     setFriends(["lulu@mail.com", "marjorie@mail.com", "maiwenn@mail.com", "jose@mail.com"], for: "audrey@mail.com")
@@ -251,30 +259,33 @@ func addUsers(context: ModelContext) {
     setFriends(["audrey@mail.com", "marjorie@mail.com", "claudine@mail.com", "yves@mail.com"], for: "jose@mail.com")
     setFriends(["lulu@mail.com", "aleesha@mail.com", "litan@mail.com"], for: "alex2@mail.com")
 
-    // Bibliothèques (userGames) et jeu connecté (userConnectedGame)
+    // Jeux choisis 
     let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
-    if !allGames.isEmpty {
-        let n = allGames.count
 
-        func setGames(_ indices: [Int], connectedIndex: Int, for ownerMail: String) {
-            guard let owner = user(for: ownerMail) else { return }
-            owner.userGames = indices.map { allGames[$0 % n] }
-            owner.userConnectedGame = [allGames[connectedIndex % n]]
+    func findGame(_ keyword: String) -> Game? {
+            allGames.first { $0.gameName.localizedCaseInsensitiveContains(keyword) }
         }
 
-        setGames([0, 1, 2, 3], connectedIndex: 0, for: "audrey@mail.com")
-        setGames([1, 3, 5], connectedIndex: 1, for: "lulu@mail.com")
-        setGames([2, 4, 5, 6], connectedIndex: 2, for: "marjorie@mail.com")
-        setGames([0, 3, 6], connectedIndex: 3, for: "ben@mail.com")
-        setGames([1, 4, 7, 8], connectedIndex: 4, for: "yves@mail.com")
-        setGames([2, 5, 7], connectedIndex: 5, for: "maiwenn@mail.com")
-        setGames([0, 6, 9, 10], connectedIndex: 6, for: "claudine@mail.com")
-        setGames([3, 7, 8], connectedIndex: 7, for: "aleesha@mail.com")
-        setGames([1, 8, 10, 11], connectedIndex: 8, for: "aya@mail.com")
-        setGames([4, 9, 11], connectedIndex: 9, for: "litan@mail.com")
-        setGames([2, 5, 10, 0], connectedIndex: 10, for: "jose@mail.com")
-        setGames([0, 11, 4], connectedIndex: 11, for: "alex2@mail.com")
+    func setGames(_ keywords: [String], connectedGame: String, for ownerMail: String) {
+        guard let owner = user(for: ownerMail) else { return }
+        owner.userGames = keywords.compactMap { findGame($0) }
+        if let connected = findGame(connectedGame) {
+            owner.userConnectedGame = [connected]
+        }
     }
+
+    setGames(["Minecraft", "Portal 2", "Zelda", "Firewatch"], connectedGame: "Portal 2", for: "audrey@mail.com")
+    setGames(["Alien : Isolation", "Baldur's Gate 3", "Apex Legends", "Clair Obscur: Expedition 33", "Mario Kart 8 Deluxe", "Minecraft", "Rocket League"], connectedGame: "Stardew Valley", for: "lulu@mail.com")
+    setGames(["Baldur's Gate 3", "Portal 2", "Witcher 3", "Spiritfarer"], connectedGame: "Baldur's Gate 3", for: "marjorie@mail.com")
+    setGames(["Call of Duty", "Apex Legends", "Rocket League", "Team Fortress 2"], connectedGame: "Apex Legends", for: "ben@mail.com")
+    setGames(["Overwatch", "Rocket League", "Age of Empires", "Civilization VI"], connectedGame: "Overwatch", for: "yves@mail.com")
+    setGames(["Minecraft", "Stardew Valley", "Sims 4", "GRIS"], connectedGame: "Minecraft", for: "maiwenn@mail.com")
+    setGames(["Baldur's Gate 3", "Portal 2", "Clair Obscur", "Kingdom Hearts"], connectedGame: "Portal 2", for: "claudine@mail.com")
+    setGames(["Overcooked", "Fall Guys", "Mario Kart 8", "Mario Bros. Wonder"], connectedGame: "Overcooked", for: "aleesha@mail.com")
+    setGames(["Apex Legends", "Overwatch", "League Of Legends", "Destiny 2"], connectedGame: "Apex Legends", for: "aya@mail.com")
+    setGames(["Valheim", "The Forest", "Phasmophobia", "Elden Ring"], connectedGame: "Phasmophobia", for: "litan@mail.com")
+    setGames(["Outer Wilds", "Hollow Knight", "Hades II", "Monkey Island"], connectedGame: "Outer Wilds", for: "jose@mail.com")
+    setGames(["Minecraft", "Terraria", "No Man's Sky", "Don't Starve"], connectedGame: "Terraria", for: "alex2@mail.com")
 
     try? context.save()
 }

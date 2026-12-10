@@ -22,8 +22,8 @@ struct RootView: View {
                 TabuView()
             }
         }
-        .task { // Remplit Swift Data
-            addGames(contextgame: context) // Charge tous les jeux
+        .task { //Remplit Swift Data
+            addGames(contextgame: context) // Charge tout les jeux
             addUsers(context: context)       // Charge les users, amis et jeux
         }
     }
