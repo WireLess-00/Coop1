@@ -26,6 +26,7 @@ struct QuizChipView: View {
                         .background(chipIsSelected ? Color.darkpurple : Color.darkwhite)
                         .foregroundStyle(chipIsSelected ? .darkwhite : .darkpurple)
                         .clipShape(Capsule())
+                        .shadow(color: .darkpurple, radius: 2, y: 4)
                     }
                     .accessibilityAddTraits(chipIsSelected ? .isSelected : []) // permet aux personnes malvoyantes qui utilisent VoiceOver d'avoir l'info quand le bouton est sélectionné "Title, bouton, sélectionné"
                 }
