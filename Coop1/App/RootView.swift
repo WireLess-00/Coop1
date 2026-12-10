@@ -22,46 +22,9 @@ struct RootView: View {
                 TabuView()
             }
         }
-        .task { //Remplit Swift Data
-            addGames(contextgame: context) // Charge tout les jeux
-            
-            if allUsers.isEmpty {
-                context.insert(audrey)
-                context.insert(lulu)
-                context.insert(marjorie)
-                context.insert(ben)
-                
-                context.insert(yves)
-                context.insert(maiwenn)
-                context.insert(claudine)
-                context.insert(aleesha)
-                context.insert(aya)
-                context.insert(litan)
-                context.insert(jose)
-                context.insert(alex)
-                        
-                // Ajouter des amis
-                marjorie.userFriends = [audrey, lulu]
-                audrey.userFriends = [marjorie]
-                lulu.userFriends = [marjorie]
-                ben.userFriends = []
-                
-                // Récupère tous les jeux dans SwiftData
-                let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
-                //Vérifie qu'il à bien récup
-                if allGames.count >= 2 {
-                    //Vérifie les jeux dispo et les stocks
-                    audrey.userConnectedGame = [allGames[0]]
-                    lulu.userConnectedGame = [allGames[1]]
-                }
-                
-                do {
-                    try context.save()
-                    print("Utilisateurs de démonstration enregistrés !")
-                } catch {
-                    print("Erreur lors de l'enregistrement : \(error.localizedDescription)")
-                }
-            }
+        .task { // Remplit Swift Data
+            addGames(contextgame: context) // Charge tous les jeux
+            addUsers(context: context)       // Charge les users, amis et jeux
         }
     }
 }

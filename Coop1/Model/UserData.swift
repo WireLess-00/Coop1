@@ -42,59 +42,59 @@ let audrey = User(
     userMail: "audrey@mail.com",
     userPseudo: "audrey",
     userPassword: "1234",
-    userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Audrey",
     userIsConnected: false,
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
-    userTitle: [.chill],
+    userTitle: [.chill, .mentor],
     userEndorse: 45,
-    userBio: "miaou"
+    userBio: "Soirées co-op du jeudi soir et conseils sur les jeux d'aventure. Micro ok !"
 )
 
 let lulu = User(
     userMail: "lulu@mail.com",
     userPseudo: "Lulubellule",
     userPassword: "1234",
-    userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Lulubellule",
     userIsConnected: false,
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.chill],
-    userEndorse: 12,
-    userBio: "Joueuse chill en général, mais parfois je fait du compétitif !"
+    userEndorse: 18,
+    userBio: "Joueuse chill en général, mais parfois je fais du compétitif quand l'équipe est chaude !"
 )
 
 let marjorie = User(
     userMail: "marjorie@mail.com",
     userPseudo: "marjorie",
     userPassword: "1234",
-    userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Marjorie",
     userIsConnected: false,
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.mentor],
     userEndorse: 89,
-    userBio: "meow"
+    userBio: "Toujours partante pour guider les débutants et expliquer les mécaniques sans prise de tête."
 )
 
 let ben = User(
     userMail: "ben@mail.com",
     userPseudo: "ben",
     userPassword: "1234",
-    userAvatar: "https://static.vecteezy.com/ti/vecteur-libre/p1/26310904-vecteur-de-une-colore-libellule-dessin-sur-une-vibrant-bleu-contexte-gratuit-vectoriel.jpg",
+    userAvatar: "https://api.dicebear.com/9.x/adventurer/png?seed=Ben",
     userIsConnected: false,
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.comp],
     userEndorse: -5,
-    userBio: "Hacker et cheater pro"
+    userBio: "Tryharder assumé le week-end, parfois un peu trop impulsif en vocal."
 )
 
-//Users pour remplir mes salons
+// Users pour remplir mes salons
 let yves = User(
     userMail: "yves@mail.com",
     userPseudo: "Yves",
@@ -104,9 +104,9 @@ let yves = User(
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
-    userTitle: [.comp],
-    userEndorse: 25,
-    userBio: "J'aime jouer en équipe et relever des défis !"
+    userTitle: [.comp, .mentor],
+    userEndorse: 34,
+    userBio: "J'aime jouer en équipe, faire des callouts propres et relever des défis !"
 )
 
 let maiwenn = User(
@@ -119,8 +119,8 @@ let maiwenn = User(
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.chill],
-    userEndorse: 48,
-    userBio: "Toujours partante pour une petite session chill."
+    userEndorse: 52,
+    userBio: "Toujours partante pour une petite session chill après le boulot."
 )
 
 let claudine = User(
@@ -133,8 +133,8 @@ let claudine = User(
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.mentor],
-    userEndorse: 89,
-    userBio: "J'aime aider les autres et partager mes astuces."
+    userEndorse: 94,
+    userBio: "J'aime aider les autres, partager mes astuces et lancer des parties accueillantes."
 )
 
 let aleesha = User(
@@ -147,8 +147,8 @@ let aleesha = User(
     userConnectedGame: [],
     userFriends: [],
     userTitle: [.chill],
-    userEndorse: 12,
-    userBio: "Je joue avant tout pour passer un bon moment !"
+    userEndorse: 21,
+    userBio: "Je joue avant tout pour rigoler et passer un bon moment en vocal !"
 )
 
 let aya = User(
@@ -162,7 +162,7 @@ let aya = User(
     userFriends: [],
     userTitle: [.comp],
     userEndorse: -8,
-    userBio: "Compétitive dans l'âme, je ne lâche jamais !"
+    userBio: "Compétitive dans l'âme, je ne lâche jamais une game avant la fin !"
 )
 
 let litan = User(
@@ -174,9 +174,9 @@ let litan = User(
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
-    userTitle: [.comp],
+    userTitle: [.chill, .comp],
     userEndorse: -15,
-    userBio: "Je joue à ma façon, sans trop me prendre la tête."
+    userBio: "Je joue à ma façon, souvent tard le soir, sans trop me prendre la tête."
 )
 
 let jose = User(
@@ -188,9 +188,9 @@ let jose = User(
     userGames: [],
     userConnectedGame: [],
     userFriends: [],
-    userTitle: [.mentor],
-    userEndorse: 67,
-    userBio: "J'adore découvrir de nouveaux jeux et rencontrer du monde."
+    userTitle: [.mentor, .chill],
+    userEndorse: 73,
+    userBio: "J'adore découvrir de nouveaux jeux indé et rencontrer du monde en co-op."
 )
 
 let alex = User(
@@ -204,5 +204,77 @@ let alex = User(
     userFriends: [],
     userTitle: [.chill],
     userEndorse: -3,
-    userBio: "Un joueur tranquille qui aime discuter pendant les parties."
+    userBio: "Un joueur tranquille qui aime discuter pendant les parties et explorer."
 )
+
+@MainActor
+func addUsers(context: ModelContext) {
+    let allUsers = [
+        audrey, lulu, marjorie, ben,
+        yves, maiwenn, claudine, aleesha,
+        aya, litan, jose, alex
+    ]
+
+    var dbUsers = (try? context.fetch(FetchDescriptor<User>())) ?? []
+    if dbUsers.isEmpty {
+        for user in allUsers {
+            context.insert(user)
+        }
+        try? context.save()
+        dbUsers = (try? context.fetch(FetchDescriptor<User>())) ?? allUsers
+    }
+
+    let usersByMail: [String: User] = Dictionary(
+        uniqueKeysWithValues: dbUsers.map { ($0.userMail, $0) }
+    )
+
+    func user(for mail: String) -> User? {
+        usersByMail[mail]
+    }
+
+    func setFriends(_ mails: [String], for ownerMail: String) {
+        guard let owner = user(for: ownerMail) else { return }
+        owner.userFriends = mails.compactMap { user(for: $0) }
+    }
+
+    // Réseau d'amis
+    setFriends(["lulu@mail.com", "marjorie@mail.com", "maiwenn@mail.com", "jose@mail.com"], for: "audrey@mail.com")
+    setFriends(["audrey@mail.com", "marjorie@mail.com", "aleesha@mail.com", "alex2@mail.com"], for: "lulu@mail.com")
+    setFriends(["audrey@mail.com", "lulu@mail.com", "claudine@mail.com", "jose@mail.com"], for: "marjorie@mail.com")
+    setFriends(["yves@mail.com", "aya@mail.com", "litan@mail.com"], for: "ben@mail.com")
+    setFriends(["ben@mail.com", "aya@mail.com", "jose@mail.com"], for: "yves@mail.com")
+    setFriends(["audrey@mail.com", "claudine@mail.com", "aleesha@mail.com"], for: "maiwenn@mail.com")
+    setFriends(["marjorie@mail.com", "maiwenn@mail.com", "jose@mail.com"], for: "claudine@mail.com")
+    setFriends(["lulu@mail.com", "maiwenn@mail.com", "alex2@mail.com"], for: "aleesha@mail.com")
+    setFriends(["ben@mail.com", "yves@mail.com", "litan@mail.com"], for: "aya@mail.com")
+    setFriends(["ben@mail.com", "aya@mail.com", "alex2@mail.com"], for: "litan@mail.com")
+    setFriends(["audrey@mail.com", "marjorie@mail.com", "claudine@mail.com", "yves@mail.com"], for: "jose@mail.com")
+    setFriends(["lulu@mail.com", "aleesha@mail.com", "litan@mail.com"], for: "alex2@mail.com")
+
+    // Bibliothèques (userGames) et jeu connecté (userConnectedGame)
+    let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
+    if !allGames.isEmpty {
+        let n = allGames.count
+
+        func setGames(_ indices: [Int], connectedIndex: Int, for ownerMail: String) {
+            guard let owner = user(for: ownerMail) else { return }
+            owner.userGames = indices.map { allGames[$0 % n] }
+            owner.userConnectedGame = [allGames[connectedIndex % n]]
+        }
+
+        setGames([0, 1, 2, 3], connectedIndex: 0, for: "audrey@mail.com")
+        setGames([1, 3, 5], connectedIndex: 1, for: "lulu@mail.com")
+        setGames([2, 4, 5, 6], connectedIndex: 2, for: "marjorie@mail.com")
+        setGames([0, 3, 6], connectedIndex: 3, for: "ben@mail.com")
+        setGames([1, 4, 7, 8], connectedIndex: 4, for: "yves@mail.com")
+        setGames([2, 5, 7], connectedIndex: 5, for: "maiwenn@mail.com")
+        setGames([0, 6, 9, 10], connectedIndex: 6, for: "claudine@mail.com")
+        setGames([3, 7, 8], connectedIndex: 7, for: "aleesha@mail.com")
+        setGames([1, 8, 10, 11], connectedIndex: 8, for: "aya@mail.com")
+        setGames([4, 9, 11], connectedIndex: 9, for: "litan@mail.com")
+        setGames([2, 5, 10, 0], connectedIndex: 10, for: "jose@mail.com")
+        setGames([0, 11, 4], connectedIndex: 11, for: "alex2@mail.com")
+    }
+
+    try? context.save()
+}

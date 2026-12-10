@@ -9,7 +9,6 @@ struct OwnerProfileView: View {
     private var connectedUsers: [User]
 
     @State private var showEdit = false
-    @State private var showBadges = false
     @State private var showFriends = false
     @State private var showLogoutAlert = false
     @State private var selectedFriend: User?
@@ -18,149 +17,148 @@ struct OwnerProfileView: View {
         connectedUsers.first
     }
 
+    // Grille de 3 colonnes pour l'affichage vertical des jeux
+    private let gameColumns = [
+        GridItem(.flexible(), spacing: 12),
+        GridItem(.flexible(), spacing: 12),
+        GridItem(.flexible(), spacing: 12)
+    ]
+
     var body: some View {
-        ZStack {
-            Color.bg.ignoresSafeArea()
-            ScrollView {
-                VStack(spacing: 24) {
+        NavigationStack {
+            ZStack {
+                Color.bg.ignoresSafeArea()
+                ScrollView {
+                    VStack(spacing: 24) {
 
-                    // Boutons en haut : déconnexion (gauche) + modifier (droite)
-                    HStack {
-                        Button {
-                            showLogoutAlert = true
-                        } label: {
-                            Image(systemName: "arrow.right.square")
-                                .font(.system(size: 18))
+                        // Bouton "Modifier le profil" en haut à droite
+                        HStack {
+                            Spacer()
+
+                            Button {
+                                showEdit = true
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "person.crop.circle.badge.checkmark")
+                                        .font(.system(size: 14, weight: .semibold))
+                                    Text("Modifier le profil")
+                                        .font(.system(size: 13, weight: .semibold))
+                                }
                                 .foregroundColor(.darkwhite)
-                                .frame(width: 40, height: 40)
-                                .background(Color.red.opacity(0.6))
-                                .clipShape(Circle())
-                        }
-
-                        Spacer()
-
-                        Button {
-                            showEdit = true
-                        } label: {
-                            Image(systemName: "person.crop.circle.badge.checkmark")
-                                .font(.system(size: 18))
-                                .foregroundColor(.darkwhite)
-                                .frame(width: 40, height: 40)
-                                .background(Color.darkpurple.opacity(0.4))
-                                .clipShape(Circle())
-                        }
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 10)
-
-                    if let user = user {
-                        VStack(spacing: 16) {
-                            avatarView(for: user)
-                                .frame(width: 110, height: 110)
-                                .clipShape(Circle())
-                                .overlay(Circle().stroke(Color.darkwhite.opacity(0.2), lineWidth: 2))
-
-                            Text(user.userPseudo)
-                                .font(.system(size: 32, weight: .bold))
-                                .foregroundColor(.darkwhite)
-                        }
-
-                        HStack(spacing: 40) {
-                            friendsStatButton(user: user)
-                            statBlock(user.userEndorse, "Recommandations")
-                            statBlock(user.userGames.count, "Jeux")
-                        }
-
-                        if showFriends && !user.userFriends.isEmpty {
-                            friendsSection(user: user)
-                        }
-
-                        if !user.userBio.isEmpty {
-                            VStack(spacing: 8) {
-                                Text("Bio")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundColor(.darkwhite)
-                                Text(user.userBio)
-                                    .font(.system(size: 14))
-                                    .foregroundColor(.darkwhite.opacity(0.85))
-                                    .multilineTextAlignment(.center)
-                                    .lineSpacing(4)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.horizontal, 40)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 9)
+                                .background(Color.darkpurple.opacity(0.6))
+                                .clipShape(Capsule())
+                                .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
                             }
                         }
+                        .padding(.horizontal, 24)
+                        .padding(.top, 10)
 
-                        VStack(spacing: 12) {
-                            HStack(spacing: 8) {
-                                Spacer()
+                        if let user = user {
+                            VStack(spacing: 16) {
+                                avatarView(for: user)
+                                    .frame(width: 110, height: 110)
+                                    .clipShape(Circle())
+                                    .overlay(Circle().stroke(Color.darkwhite.opacity(0.2), lineWidth: 2))
+
+                                Text(user.userPseudo)
+                                    .font(.system(size: 32, weight: .bold))
+                                    .foregroundColor(.darkwhite)
+                            }
+
+                            HStack(spacing: 40) {
+                                friendsStatButton(user: user)
+                                statBlock(user.userEndorse, "Recommandations")
+                                statBlock(user.userGames.count, "Jeux")
+                            }
+
+                            if showFriends && !user.userFriends.isEmpty {
+                                friendsSection(user: user)
+                            }
+
+                            if !user.userBio.isEmpty {
+                                VStack(spacing: 8) {
+                                    Text("Bio")
+                                        .font(.system(size: 18, weight: .semibold))
+                                        .foregroundColor(.darkwhite)
+                                    Text(user.userBio)
+                                        .font(.system(size: 14))
+                                        .foregroundColor(.darkwhite.opacity(0.85))
+                                        .multilineTextAlignment(.center)
+                                        .lineSpacing(4)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.horizontal, 40)
+                                }
+                            }
+
+                            VStack(spacing: 12) {
                                 Text("Badges")
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.darkwhite)
-                                Button {
-                                    showBadges = true
-                                } label: {
-                                    Image(systemName: "pencil")
-                                        .font(.system(size: 12))
-                                        .foregroundColor(.darkpurple)
-                                        .padding(6)
-                                        .background(Color.darkpurple.opacity(0.15))
-                                        .clipShape(Circle())
-                                }
-                                Spacer()
-                            }
 
-                            if user.userTitle.isEmpty {
-                                Text("Aucun badge")
-                                    .font(.system(size: 13))
-                                    .foregroundColor(.gray)
-                            } else {
-                                HStack(spacing: 8) {
-                                    ForEach(user.userTitle, id: \.self) { title in
-                                        badgeView(title: title)
-                                    }
-                                }
-                                .frame(maxWidth: .infinity)
-                            }
-                        }
-
-                        VStack(spacing: 12) {
-                            Text("Biblioth\u{E8}que")
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundColor(.darkwhite)
-                                .frame(maxWidth: .infinity)
-
-                            if !user.userGames.isEmpty {
-                                if user.userGames.count <= 3 {
-                                    HStack(spacing: 14) {
-                                        ForEach(user.userGames) { game in
-                                            gameCard(game)
+                                if user.userTitle.isEmpty {
+                                    Text("Aucun badge")
+                                        .font(.system(size: 13))
+                                        .foregroundColor(.gray)
+                                } else {
+                                    HStack(spacing: 8) {
+                                        ForEach(user.userTitle, id: \.self) { title in
+                                            badgeView(title: title)
                                         }
                                     }
                                     .frame(maxWidth: .infinity)
-                                } else {
-                                    ScrollView(.horizontal, showsIndicators: false) {
-                                        HStack(spacing: 14) {
-                                            ForEach(user.userGames) { game in
+                                }
+                            }
+
+                            // Section "Mes Jeux" en affichage vertical (grille 3 colonnes)
+                            VStack(spacing: 12) {
+                                Text("Mes Jeux")
+                                    .font(.system(size: 18, weight: .semibold))
+                                    .foregroundColor(.darkwhite)
+                                    .frame(maxWidth: .infinity)
+
+                                if !user.userGames.isEmpty {
+                                    LazyVGrid(columns: gameColumns, spacing: 14) {
+                                        ForEach(user.userGames) { game in
+                                            NavigationLink {
+                                                LibraryDetailView(game: game)
+                                            } label: {
                                                 gameCard(game)
                                             }
+                                            .buttonStyle(.plain)
                                         }
-                                        .padding(.horizontal, 24)
                                     }
+                                    .padding(.horizontal, 24)
                                 }
                             }
                         }
-                    }
 
-                    Spacer().frame(height: 40)
+                        // Bouton Déconnexion en grand tout en bas
+                        Button {
+                            showLogoutAlert = true
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "arrow.right.square")
+                                Text("Déconnexion")
+                            }
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.darkwhite)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color.red.opacity(0.6))
+                            .clipShape(Capsule())
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.top, 12)
+                        .padding(.bottom, 30)
+                    }
+                    .padding(.top, 20)
                 }
-                .padding(.top, 20)
             }
         }
         .sheet(isPresented: $showEdit) {
             if let user = user { EditProfileSheet(user: user) }
-        }
-        .sheet(isPresented: $showBadges) {
-            if let user = user { TitlePickerSheet(user: user) }
         }
         .sheet(item: $selectedFriend) { friend in
             FriendProfileView(friend: friend)
@@ -276,6 +274,7 @@ struct OwnerProfileView: View {
         }
     }
 
+    // Carte adaptée à la largeur de la colonne
     private func gameCard(_ game: Game) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             AsyncImage(url: game.gameImage) { phase in
@@ -285,14 +284,15 @@ struct OwnerProfileView: View {
                     Color.darkpurple.opacity(0.3)
                 }
             }
-            .frame(width: 110, height: 150)
+            .frame(height: 140)
+            .frame(maxWidth: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: 14))
 
             Text(game.gameName)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(.darkwhite)
                 .lineLimit(2)
-                .frame(width: 110, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -334,13 +334,15 @@ struct EditProfileSheet: View {
     let user: User
 
     @State private var bio = ""
+    @State private var selectedTitles: [Title] = []
     @State private var picker: PhotosPickerItem?
     @State private var img: UIImage?
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 28) {
+                VStack(spacing: 24) {
+                    // 1. Photo de profil
                     Text("Photo de profil")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.darkwhite)
@@ -364,6 +366,7 @@ struct EditProfileSheet: View {
                     Divider()
                         .background(Color.darkwhite.opacity(0.1))
 
+                    // 2. Bio
                     Text("Bio")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.darkwhite)
@@ -375,12 +378,50 @@ struct EditProfileSheet: View {
                             .multilineTextAlignment(.center)
                             .scrollContentBackground(.hidden)
                             .padding(12)
-                            .frame(height: 140)
+                            .frame(height: 120)
+                    }
+                    .padding(.horizontal, 20)
+
+                    Divider()
+                        .background(Color.darkwhite.opacity(0.1))
+
+                    // 3. Badges
+                    Text("Badges")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.darkwhite)
+
+                    VStack(spacing: 10) {
+                        ForEach(Title.allCases, id: \.self) { title in
+                            let isSelected = selectedTitles.contains(title)
+                            Button {
+                                if let idx = selectedTitles.firstIndex(of: title) {
+                                    selectedTitles.remove(at: idx)
+                                } else {
+                                    selectedTitles.append(title)
+                                }
+                            } label: {
+                                HStack {
+                                    Text(title.rawValue.capitalized)
+                                        .font(.system(size: 14, weight: .medium))
+                                        .foregroundColor(.darkwhite)
+                                    Spacer()
+                                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                        .foregroundColor(isSelected ? .darkpurple : .gray)
+                                }
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 12)
+                                .background(Color.gray.opacity(0.12))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                     .padding(.horizontal, 20)
                 }
+                .padding(.top, 16)
                 .padding(.bottom, 30)
             }
+            .background(Color.bg.ignoresSafeArea())
             .navigationTitle("Modifier le profil")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -394,7 +435,10 @@ struct EditProfileSheet: View {
                     }
                 }
             }
-            .onAppear { bio = user.userBio }
+            .onAppear {
+                bio = user.userBio
+                selectedTitles = user.userTitle
+            }
             .onChange(of: picker) { _, newItem in
                 Task {
                     if let data = try? await newItem?.loadTransferable(type: Data.self) {
@@ -407,6 +451,7 @@ struct EditProfileSheet: View {
 
     private func save() {
         user.userBio = bio
+        user.userTitle = selectedTitles
         if let img, let data = img.jpegData(compressionQuality: 0.7) {
             user.userAvatar = data.base64EncodedString()
         }
@@ -440,43 +485,5 @@ struct EditProfileSheet: View {
                     .font(.system(size: 52, weight: .bold))
                     .foregroundColor(.darkwhite)
             )
-    }
-}
-
-struct TitlePickerSheet: View {
-    @Environment(\.modelContext) var context
-    @Environment(\.dismiss) var dismiss
-    let user: User
-
-    var body: some View {
-        NavigationStack {
-            List(Title.allCases, id: \.self) { title in
-                Button {
-                    if let idx = user.userTitle.firstIndex(of: title) {
-                        user.userTitle.remove(at: idx)
-                    } else {
-                        user.userTitle.append(title)
-                    }
-                    try? context.save()
-                } label: {
-                    HStack {
-                        Text(title.rawValue.capitalized)
-                            .foregroundColor(.darkwhite)
-                        Spacer()
-                        Image(systemName: user.userTitle.contains(title) ? "checkmark.circle.fill" : "circle")
-                            .foregroundColor(user.userTitle.contains(title) ? .darkpurple : .gray)
-                    }
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background(Color.bg)
-            .navigationTitle("Badges")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("OK") { dismiss() }
-                }
-            }
-        }
     }
 }

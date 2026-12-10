@@ -81,14 +81,21 @@ struct LibraryDetailView: View {
                             .font(.headline.bold())
                             .foregroundStyle(.darkwhite)
 
-                        HStack(spacing: 8) {
-                            ForEach(values, id: \.self) { item in
-                                Text(item)
-                                    .font(.subheadline.bold())
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 7)
-                                    .background(.darkpurple, in: Capsule())
+                        // Lignes de 3 badges maximum
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(Array(stride(from: 0, to: values.count, by: 3)), id: \.self) { start in
+                                HStack(spacing: 8) {
+                                    ForEach(values[start..<min(start + 3, values.count)], id: \.self) { item in
+                                        Text(item)
+                                            .font(.subheadline.bold())
+                                            .foregroundStyle(.white)
+                                            .lineLimit(1)
+                                            .minimumScaleFactor(0.8)
+                                            .padding(.horizontal, 14)
+                                            .padding(.vertical, 7)
+                                            .background(.darkpurple, in: Capsule())
+                                    }
+                                }
                             }
                         }
                     }
