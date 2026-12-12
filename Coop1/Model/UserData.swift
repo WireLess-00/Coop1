@@ -259,7 +259,7 @@ func addUsers(context: ModelContext) {
     setFriends(["audrey@mail.com", "marjorie@mail.com", "claudine@mail.com", "yves@mail.com"], for: "jose@mail.com")
     setFriends(["lulu@mail.com", "aleesha@mail.com", "litan@mail.com"], for: "alex2@mail.com")
 
-    // Jeux choisis 
+    // Jeux choisis parmi tes 55 jeux (recherche souple par mot-clé)
     let allGames = (try? context.fetch(FetchDescriptor<Game>())) ?? []
 
     func findGame(_ keyword: String) -> Game? {

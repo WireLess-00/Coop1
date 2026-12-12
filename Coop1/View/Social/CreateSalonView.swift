@@ -1,5 +1,5 @@
 //
-//  createSalonView.swift
+//  CreateSalonView.swift
 //  Coop1
 //
 //  Created by Apprenant 29 on 04/12/2026.

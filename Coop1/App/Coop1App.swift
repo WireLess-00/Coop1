@@ -16,6 +16,6 @@ struct Coop1App: App {
             RootView()
                 .preferredColorScheme(.dark)
         }
-        .modelContainer(for: [User.self, Game.self, Salon.self]) // Permet à toute les vues d'avoir accès à la base données, À mettre aussi dans les preview
+        .modelContainer(for: [User.self, Game.self, Salon.self]) // Permet à toute les vues d'avoir accès à la base données, donc à mettre aussi dans les preview
     }
 }
