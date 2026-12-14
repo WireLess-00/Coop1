@@ -1,7 +1,5 @@
-# macOS
 .DS_Store
 
-# Xcode - état utilisateur et fichiers temporaires
 **/xcuserdata/
 **/*.xcuserstate
 *.moved-aside
@@ -11,7 +9,6 @@
 *.dSYM.zip
 *.dSYM
 
-# Builds et caches
 DerivedData/
 build/
 .build/
